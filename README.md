@@ -28,6 +28,7 @@ animations/            motion studies (loaders, session states, light effects)
 | `apps/agent-teams/screens/` | 12 interactive screens: agent builder, session chat, team graph, swimlanes, skills, connectors, launcher, team space, board, 3 compaction studies | https://claude.ai/artifact/NaBZvNXBYvMsXdRmX34362 |
 | `mockups/agent-turn-capsules/` | Two directions for collapsing an agent's turn into one row; the capsule anatomy the system adopted | https://claude.ai/artifact/7984nwgZoW7KB1GmfjrwuF |
 | `mockups/primepaw/` | Primepaw, the chat app, as a paper diorama: app shell, Agents, Workspaces, Skills, Memory, MCP servers, Kanban + cork board and Background, each interactive in light and dark, plus the Kraft design system under `design-system-kraft/` | https://claude.ai/artifact/MLf5TQAHibwnnTJ7KyUvqm |
+| `mockups/primepaw-sirius/` | Primepaw's chat and factory screens as a test skin in Sirius, a night-sky system: parallax star layers behind dark glass, light as the only accent, progress as constellations. Three interactive boards, `DESIGN.md`, and the system under `design-system-sirius/` | https://claude.ai/artifact/JhjasdfCuoasDj6kMdQLLD |
 | `animations/` | Chat loading indicators, session card states, aurora and signal-field light effects | — |
 
 `animations/*/_ds/meridian-exposure-design-system-*` is an older financial-dashboard system embedded by the canvas export; it belongs under `design-systems/meridian-exposure/` when it is next touched.

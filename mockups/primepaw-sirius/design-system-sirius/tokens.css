@@ -1,0 +1,65 @@
+/* Sirius — generated from tokens.json */
+:root, [data-theme="night"] {
+  --sky-000: #05070d;
+  --sky-100: #0a0e19;
+  --sky-200: #111727;
+  --sky-300: #1a2237;
+  --sky-400: #28324d;
+  --pane: rgba(15, 20, 35, 0.66);
+  --pane-raised: rgba(26, 34, 55, 0.78);
+  --veil: rgba(5, 7, 13, 0.62);
+  --line: rgba(190, 205, 255, 0.13);
+  --line-strong: rgba(190, 205, 255, 0.26);
+  --constellation: rgba(200, 214, 255, 0.42);
+  --starlight: #eef2ff;
+  --moonlight: #b9c3de;
+  --dust: #8a95b3;
+  --sirius: #a9c8ff;
+  --sirius-bright: #d6e4ff;
+  --sirius-wash: rgba(169, 200, 255, 0.11);
+  --sol: #ffd27a;
+  --sol-wash: rgba(255, 210, 122, 0.12);
+  --antares: #ff7d6b;
+  --antares-wash: rgba(255, 125, 107, 0.12);
+  --aurora: #62d6a6;
+  --aurora-wash: rgba(98, 214, 166, 0.11);
+  --comet: #86d6ea;
+  --comet-wash: rgba(134, 214, 234, 0.11);
+  --ink-on-light: #0a0e19;
+  --pane-edge: inset 0 1px 0 rgba(214, 228, 255, 0.07), 0 24px 60px rgba(0, 0, 0, 0.45);
+  --glow-sirius: 0 0 0 1px rgba(169, 200, 255, 0.5), 0 0 22px rgba(169, 200, 255, 0.32);
+  --glow-sol: 0 0 0 1px rgba(255, 210, 122, 0.5), 0 0 22px rgba(255, 210, 122, 0.28);
+  --glow-antares: 0 0 0 1px rgba(255, 125, 107, 0.45), 0 0 18px rgba(255, 125, 107, 0.22);
+  --glow-aurora: 0 0 0 1px rgba(98, 214, 166, 0.45), 0 0 18px rgba(98, 214, 166, 0.2);
+  --halo: 0 0 6px rgba(238, 242, 255, 0.8);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+  --depth-far: 8px;
+  --depth-mid: 20px;
+  --depth-near: 44px;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+.display-xl { font-family: var(--font-display); font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: -0.01em; }
+.display { font-family: var(--font-display); font-size: 40px; line-height: 1.05; font-weight: 400; }
+.title { font-family: var(--font-display); font-size: 26px; line-height: 1.15; font-weight: 400; }
+.voice { font-family: var(--font-display); font-size: 19px; line-height: 28px; font-weight: 400; }
+.heading { font-family: var(--font-sans); font-size: 16px; line-height: 22px; font-weight: 600; }
+.body { font-family: var(--font-sans); font-size: 15px; line-height: 23px; font-weight: 400; }
+.body-sm { font-family: var(--font-sans); font-size: 13px; line-height: 19px; font-weight: 400; }
+.label { font-family: var(--font-mono); font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.14em; }
+.code { font-family: var(--font-mono); font-size: 12.5px; line-height: 18px; font-weight: 400; }

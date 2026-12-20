@@ -1,0 +1,57 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-19T13:45:00Z"
+  },
+  "title": "Primepaw in Sirius",
+  "launch": {
+    "view": "focused",
+    "file": "Main.dc.html"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Chat: Home with Jarvis, in Sirius",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Factory.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Factory page, Tasks, in Sirius",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "FactoryOverview.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Factory page, Overview, in Sirius",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Factory.dc.html",
+    "FactoryOverview.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "Sirius",
+      "namespace": "sirius",
+      "artifact": "https://claude.ai/artifact/5vAF71yx5VsCEUqdMw4P7K",
+      "version": "1797687774-19f9",
+      "copiedAt": "2026-12-19T13:45:00Z"
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Factory page, Tasks, in Sirius</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="design-system-sirius/tokens.css">
+<link rel="stylesheet" href="design-system-sirius/components/bundle.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#05070d}
+a{color:#a9c8ff}a:hover{color:#d6e4ff}
+</style>
+</helmet>
+<div class="si-root" ref="{{rootRef}}" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}">
+<div class="si-sky" aria-hidden="true">
+  <div class="si-layer far"><sc-for list="{{sky.far}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+  <div class="si-layer mid"><sc-for list="{{sky.mid}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for>
+    <svg class="si-fig" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><line x1="1010" y1="150" x2="1110" y2="215"></line><line x1="1110" y1="215" x2="1215" y2="180"></line><line x1="1110" y1="215" x2="1150" y2="345"></line><line x1="1150" y1="345" x2="1290" y2="400"></line><line x1="1150" y1="345" x2="1075" y2="440"></line><line x1="1215" y1="180" x2="1300" y2="120"></line><circle cx="1010" cy="150" r="2"></circle><circle cx="1110" cy="215" r="3"></circle><circle cx="1215" cy="180" r="2"></circle><circle cx="1150" cy="345" r="2.5"></circle><circle cx="1290" cy="400" r="2"></circle><circle cx="1075" cy="440" r="2"></circle><circle cx="1300" cy="120" r="1.5"></circle><line x1="120" y1="640" x2="210" y2="700"></line><line x1="210" y1="700" x2="300" y2="665"></line><line x1="210" y1="700" x2="230" y2="800"></line><circle cx="120" cy="640" r="2"></circle><circle cx="210" cy="700" r="2.5"></circle><circle cx="300" cy="665" r="2"></circle><circle cx="230" cy="800" r="2"></circle></svg>
+  </div>
+  <div class="si-layer near"><sc-for list="{{sky.near}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+</div>
+
+<div class="app">
+<nav class="rail" aria-label="Primary">
+  <a class="rb paw {{railJ}}" href="Main.dc.html" aria-label="Jarvis, your main agent" title="Jarvis, your main agent"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="paw-l" fill="none" d="M7 13L12.5 7L19.5 7L25 13M7 13L16 21L25 13M12.5 7L16 21L19.5 7"></path><g class="paw-s"><circle cx="7" cy="13" r="2"></circle><circle cx="12.5" cy="7" r="2"></circle><circle cx="19.5" cy="7" r="2"></circle><circle cx="25" cy="13" r="2"></circle><circle cx="16" cy="21" r="3.6"></circle></g></svg><span class="si-badge" aria-hidden="true">2</span></a>
+  <sc-for list="{{nav}}" as="n" hint-placeholder-count="10"><button class="rb" aria-label="{{n.label}}" title="{{n.label}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"></path></svg><sc-if value="{{n.hasBadge}}" hint-placeholder-val="{{false}}"><span class="si-badge" aria-hidden="true">{{n.badge}}</span></sc-if></button></sc-for>
+  <a class="rb {{railF}}" href="Factory.dc.html" aria-label="Factory" title="Factory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V5h3v7l5-3v3l5-3v3l5-3v11zM7.5 16h1M12.5 16h1M17.5 16h1"></path></svg></a>
+  <button class="rb" aria-label="PRs" title="PRs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v6M18 15V9a3 3 0 0 0-3-3h-3M13 3l-3 3 3 3"></path></svg><span class="si-badge" aria-hidden="true">7</span></button>
+  <span class="sp"></span>
+  <button class="rb" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.5 1.5M16.2 16.2l1.5 1.5M6.3 17.7l1.5-1.5M16.2 7.8l1.5-1.5"></path></svg></button>
+</nav>
+
+<div class="fmain">
+  <div class="fbar si-pane">
+    <button class="fpick" aria-label="Factory: PrimePaw. Choose a factory" aria-haspopup="menu"><i class="si-star {{facStar}}" aria-hidden="true"></i>PrimePaw<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <span class="fsep" aria-hidden="true"></span>
+    <div class="ftabs" role="tablist" aria-label="Factory views"><sc-for list="{{views}}" as="v" hint-placeholder-count="2"><button class="si-btn {{v.cls}}" role="tab" aria-selected="{{v.on}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for></div>
+    <span class="grow"></span>
+    <span class="slotline"><span><b>{{inflight}}</b> of 6 slots in flight</span><span class="si-slots" aria-hidden="true"><sc-for list="{{slots}}" as="s" hint-placeholder-count="6"><i class="{{s.cls}}"></i></sc-for></span></span>
+    <button class="si-btn" onClick="{{toggleOn}}">{{onLabel}}</button>
+  </div>
+  <div class="frow">
+    <sc-if value="{{isTasks}}" hint-placeholder-val="{{true}}"><aside class="panel si-pane" aria-label="Tasks in the factory">
+      <div class="ptop">
+        <label class="si-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5"></path></svg><input type="search" placeholder="Search tasks…" aria-label="Search tasks" onInput="{{onFind}}"></label>
+        <div class="filters" role="group" aria-label="Filter tasks"><sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button class="si-btn is-sm {{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div>
+      </div>
+      <div class="plist">
+        <sc-if value="{{showAct}}" hint-placeholder-val="{{true}}">
+          <sc-for list="{{tks}}" as="g" hint-placeholder-count="5"><button class="si-row {{g.cls}}" onClick="{{g.pick}}" aria-current="{{g.cur}}" aria-label="{{g.aria}}">
+            <span class="tk-1"><span class="tk-key">{{g.id}}</span><span class="tr-t">{{g.title}}</span><sc-if value="{{g.needs}}" hint-placeholder-val="{{false}}"><span class="si-badge" aria-hidden="true">1</span></sc-if></span>
+            <span class="tk-2"><span class="tk-1"><i class="si-star {{g.stCls}}" aria-hidden="true"></i><span class="tk-now {{g.stCls}}">{{g.now}}</span></span><span class="si-const" aria-hidden="true"><sc-for list="{{g.nodes}}" as="n" hint-placeholder-count="6"><sc-if value="{{n.link}}" hint-placeholder-val="{{true}}"><i class="si-link {{n.linkCls}}"></i></sc-if><i class="si-node {{n.cls}}"></i></sc-for></span></span>
+          </button></sc-for>
+        </sc-if>
+        <sc-if value="{{showQ}}" hint-placeholder-val="{{true}}">
+          <div class="sec-h" style="padding-left: 12px; padding-right: 12px"><span class="si-label">Queue</span><small>{{qSub}}</small></div>
+          <sc-for list="{{qs}}" as="g" hint-placeholder-count="4"><button class="si-row {{g.cls}}" onClick="{{g.pick}}" aria-current="{{g.cur}}" aria-label="{{g.aria}}"><span class="tk-1"><span class="qn" aria-hidden="true">{{g.n}}</span><span class="tk-key">{{g.id}}</span><span class="tr-t">{{g.title}}</span></span></button></sc-for>
+        </sc-if>
+        <sc-if value="{{showD}}" hint-placeholder-val="{{true}}">
+          <div class="sec-h" style="padding-left: 12px; padding-right: 12px"><span class="si-label">Done</span><small>{{dSub}}</small></div>
+          <sc-for list="{{ds}}" as="g" hint-placeholder-count="4"><button class="si-row {{g.cls}}" onClick="{{g.pick}}" aria-current="{{g.cur}}" aria-label="{{g.aria}}"><span class="tk-1"><i class="si-star is-done" aria-hidden="true"></i><span class="tk-key">{{g.id}}</span><span class="tr-t">{{g.title}}</span><span class="tr-tm">{{g.when}}</span></span></button></sc-for>
+        </sc-if>
+        <sc-if value="{{noTks}}" hint-placeholder-val="{{false}}"><p class="sum" style="padding: 12px">No task like that.</p></sc-if>
+      </div>
+    </aside></sc-if>
+
+    <main class="sheet si-pane">
+      <sc-if value="{{isTasks}}" hint-placeholder-val="{{true}}">
+        <header class="top">
+          <h1 class="si-title">{{tk.title}}</h1>
+          <span class="si-chip">{{tk.id}}</span>
+          <span class="si-pill {{tk.stCls}}"><i class="si-star {{tk.stCls}}" aria-hidden="true"></i>{{tk.stLabel}}</span>
+          <span class="grow"></span>
+          <span class="si-label">{{tk.stepLine}}</span>
+        </header>
+        <div class="content" onScroll="{{onScroll}}" ref="{{scrollRef}}"><div class="col" style="padding-left: 0">
+          <sc-if value="{{tk.hasJourney}}" hint-placeholder-val="{{true}}"><section class="si-card journey" aria-label="The sessions this task has been through">
+            <span class="si-label">Journey</span>
+            <ol class="si-trail" style="margin-top: 4px"><sc-for list="{{tk.journey}}" as="s" hint-placeholder-count="3"><li><i class="si-node {{s.cls}}" aria-hidden="true"></i><span class="k">{{s.step}}</span><span class="jt"><b>{{s.title}}</b><span>{{s.line}}</span></span><span class="tm">{{s.took}}</span></li></sc-for></ol>
+          </section></sc-if>
+          <sc-if value="{{tk.plain}}" hint-placeholder-val="{{false}}"><p class="si-voice">{{tk.line}}</p></sc-if>
+          <sc-if value="{{tk.blocked}}" hint-placeholder-val="{{false}}"><section class="si-card is-fail ask" aria-label="Why this task is blocked">
+            <div class="ask-top"><span class="si-pill is-fail"><i class="si-star is-fail" aria-hidden="true"></i>Blocked</span><span class="si-label">After fix round 3 of 3</span></div>
+            <p class="ask-p" style="font-size: 14px; line-height: 21px">{{tk.why}}</p>
+            <div class="ask-f"><button class="si-btn" onClick="{{tk.retry}}">Retry the task</button><span>or answer below</span></div>
+          </section></sc-if>
+          <sc-for list="{{tk.items}}" as="it" hint-placeholder-count="3"><div class="turn {{it.turnCls}}">
+            <sc-if value="{{it.isUser}}" hint-placeholder-val="{{false}}"><div class="si-card note">{{it.text}}</div></sc-if>
+            <sc-if value="{{it.isReply}}" hint-placeholder-val="{{true}}"><div class="reply"><p class="si-voice">{{it.text}}</p><sc-if value="{{it.hasList}}" hint-placeholder-val="{{false}}"><ol><sc-for list="{{it.list}}" as="l" hint-placeholder-count="3"><li>{{l.t}}</li></sc-for></ol></sc-if></div></sc-if>
+            <sc-if value="{{it.isCap}}" hint-placeholder-val="{{false}}"><section class="si-card" aria-label="What the agent did">
+              <button class="cap" onClick="{{it.toggle}}" aria-expanded="{{it.open}}"><span class="tb">{{it.time}}</span><span class="ct"><strong>{{it.title}}</strong><small>{{it.sub}}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+              <sc-if value="{{it.open}}" hint-placeholder-val="{{false}}"><div class="capbody"><ol class="si-trail"><sc-for list="{{it.steps}}" as="s" hint-placeholder-count="3"><li><i class="si-node is-past" aria-hidden="true"></i><span class="k">{{s.label}}</span><span class="si-code">{{s.detail}}</span><span class="tm">{{s.time}}</span></li></sc-for></ol></div></sc-if>
+            </section></sc-if>
+            <sc-if value="{{it.isAsk}}" hint-placeholder-val="{{false}}"><section class="si-card is-wait ask" aria-label="The task waits on you">
+              <div class="ask-top"><span class="si-pill is-wait"><i class="si-star is-wait" aria-hidden="true"></i>Waiting on you</span><span class="si-label">{{it.sub}}</span></div>
+              <h2 class="ask-q">{{it.title}}</h2>
+              <p class="ask-p" style="font-size: 14px; line-height: 21px; white-space: pre-line">{{it.text}}</p>
+              <div class="ask-f"><sc-for list="{{it.opts}}" as="o" hint-placeholder-count="2"><button class="si-btn is-sol" onClick="{{o.pick}}">{{o.label}}</button></sc-for><span>{{it.or}}</span></div>
+            </section></sc-if>
+            <sc-if value="{{it.isDone}}" hint-placeholder-val="{{false}}"><p class="dline"><span class="si-pill is-done"><i class="si-star is-done" aria-hidden="true"></i>Answered</span><span class="dt">{{it.text}}</span></p></sc-if>
+          </div></sc-for>
+        </div></div>
+        <footer class="foot"><div class="comp">
+  <label class="si-sr" for="ta">{{compLabel}}</label>
+  <textarea id="ta" rows="2" placeholder="{{placeholder}}" ref="{{taRef}}" onInput="{{onInput}}" onKeyDown="{{onKey}}"></textarea>
+  <div class="bar">
+    <button class="si-btn is-sm" aria-label="Model and effort: Sonnet 5.5, high">Sonnet 5.5 <span class="ebars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></button>
+    <span class="si-chip" title="Context window left">{{ctxLeft}} left</span>
+    <button class="si-switch" role="switch" aria-checked="{{yolo}}" onClick="{{toggleYolo}}" aria-label="YOLO: skip permission prompts"><i></i>YOLO</button>
+    <span class="si-chip">{{chat.ws}}</span><span class="si-chip">{{chat.branch}}</span>
+    
+    <button class="si-ibtn mic" aria-label="Dictate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+    <button class="si-ibtn is-light {{sendCls}}" onClick="{{send}}" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+  </div>
+</div>
+</footer>
+      </sc-if>
+
+      <sc-if value="{{isOverview}}" hint-placeholder-val="{{false}}">
+        <header class="top">
+          <h1 class="si-display">PrimePaw factory</h1>
+          <span class="si-pill {{facPill}}"><i class="si-star {{facPill}}" aria-hidden="true"></i>{{facState}}</span>
+          <span class="grow"></span>
+          <div class="meta"><span class="si-chip">primepaw issues</span><span>{{metaLine}}</span></div>
+        </header>
+        <div class="content" onScroll="{{onScroll}}"><div class="col wide">
+          <div class="ocards">
+            <section class="si-card ocard" aria-label="In flight"><span class="si-label">In flight</span><span class="n">{{inflight}}<small> of 6</small></span><span class="si-slots" aria-hidden="true"><sc-for list="{{slots}}" as="s" hint-placeholder-count="6"><i class="{{s.cls}}"></i></sc-for></span><p>{{capLine}}</p></section>
+            <section class="si-card ocard {{waitCard}}" aria-label="Waiting on you"><span class="si-label">Waiting on you</span><span class="n {{waitN}}">{{waiting}}</span><p>{{waitLine}}</p><sc-if value="{{hasWait}}" hint-placeholder-val="{{true}}"><button class="si-btn is-sol is-sm" style="align-self: flex-start" onClick="{{openWait}}">Open the task</button></sc-if></section>
+            <section class="si-card ocard" aria-label="Blocked"><span class="si-label">Blocked</span><span class="n {{blkN}}">{{blocked}}</span><p>{{blkLine}}</p><sc-if value="{{hasBlk}}" hint-placeholder-val="{{true}}"><button class="si-btn is-sm" style="align-self: flex-start" onClick="{{openBlk}}">Open the task</button></sc-if></section>
+            <section class="si-card ocard" aria-label="Merged"><span class="si-label">Merged</span><span class="n is-done">12</span><p>Since 28 October. 2 merged yesterday, after one review round each.</p></section>
+          </div>
+          <section class="si-card chart" aria-label="The factory line: each task at its step">
+            <div class="chart-h"><span class="si-label">The line</span><small>{{chartSub}}</small></div>
+            <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="9" y1="58" x2="25.4" y2="70"></line><line x1="25.4" y1="70" x2="41.8" y2="56"></line><line x1="41.8" y1="56" x2="58.2" y2="70"></line><line x1="58.2" y1="70" x2="74.6" y2="58"></line><line x1="74.6" y1="58" x2="91" y2="70"></line></svg>
+            <sc-for list="{{csteps}}" as="s" hint-placeholder-count="6"><div class="cstep {{s.cls}}" style="left: {{s.x}}; top: {{s.y}}"><i class="core" aria-hidden="true"></i><span class="lb si-label">{{s.label}}<small>{{s.count}}</small></span></div></sc-for>
+            <sc-for list="{{ctasks}}" as="t" hint-placeholder-count="5"><button class="ctask {{t.stCls}}" style="left: {{t.x}}; top: {{t.y}}" onClick="{{t.pick}}" aria-label="{{t.aria}}"><i class="si-star {{t.stCls}}" aria-hidden="true"></i>{{t.id}}</button></sc-for>
+          </section>
+          <div class="osec-h"><h2>Factory ledger</h2><small>what the curator and the gates did since Monday</small></div>
+          <ol class="ledg"><sc-for list="{{events}}" as="e" hint-placeholder-count="5"><li><time>{{e.when}}</time><span><span class="si-pill {{e.cls}}"><i class="si-star {{e.cls}}" aria-hidden="true"></i>{{e.kind}}</span></span><span>{{e.text}}<span class="who">{{e.sess}}</span></span></li></sc-for></ol>
+        </div></div>
+      </sc-if>
+    </main>
+  </div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","default":"tasks","options":["tasks","overview"]},"$preview":{"width":1440,"height":900}}'>
+// the sky: the same seeded stars on every load, in three layers
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function layer(n, seed) {
+  const r = rng(seed), out = [];
+  for (let i = 0; i < n; i++) {
+    let c = ''; const k = r();
+    if (k > .93) c = 'warm'; else if (k > .86) c = 'cool'; else if (k > .83) c = 'red';
+    if (r() > .7) c += ' b';
+    let d = '0s'; if (r() > .86) { c += ' tw'; d = (-r() * 5).toFixed(2) + 's'; }
+    out.push({ c, x: (r() * 100).toFixed(2) + '%', y: (r() * 100).toFixed(2) + '%', d });
+  }
+  return out;
+}
+const SKY = { far: layer(170, 7), mid: layer(60, 19), near: layer(14, 31) };
+// parallax: the pointer and the scroll set three numbers on the root; the stylesheet moves each layer by its depth. Nothing re-renders.
+function skyVals(self) {
+  const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const set = (k, v) => { if (self.rootEl) self.rootEl.style.setProperty(k, v); };
+  return {
+    sky: SKY,
+    rootRef: (el) => { self.rootEl = el; },
+    onMove: (e) => { const r = self.rootEl; if (!r || still()) return; const b = r.getBoundingClientRect(); set('--px', (((e.clientX - b.left) / b.width - .5) * 2).toFixed(3)); set('--py', (((e.clientY - b.top) / b.height - .5) * 2).toFixed(3)); },
+    onLeave: () => { set('--px', 0); set('--py', 0); },
+    onScroll: (e) => { if (still()) return; set('--sy', Math.min(1.5, e.currentTarget.scrollTop / 400).toFixed(3)); }
+  };
+}
+const NAV = [
+  { label: 'Action Center', icon: 'M13 2L4 14h7l-1 8 9-12h-7z', badge: 6 },
+  { label: 'Sessions', icon: 'M21 12a8 8 0 0 1-11.6 7.1L4 21l1.4-4.9A8 8 0 1 1 21 12z', badge: 1 },
+  { label: 'Workspaces', icon: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z' },
+  { label: 'Memory', icon: 'M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18ZM12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18ZM12 5v13' },
+  { label: 'Notes', icon: 'M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20M9 6h7M9 10h5' },
+  { label: 'Artifacts', icon: 'M8 3h8v4H8zM8 5H5v16h14V5h-3M9 12h6M9 16h6' },
+  { label: 'Workflows', icon: 'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9' },
+  { label: 'Idea board', icon: 'M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4' },
+  { label: 'Tasks', icon: 'M3.5 3.5h17v17h-17zM6.5 9H15v8.5H6.5zM9 12.5h3.5V15H9z' },
+  { label: 'Kanban', icon: 'M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v7h-4z' }
+].map((n) => ({ ...n, hasBadge: !!n.badge }));
+function segs(text) { return String(text).split('`').map((t, i) => ({ t, code: i % 2 === 1, plain: i % 2 === 0 })).filter((g) => g.t); }
+function plainOf(text) { return String(text).replace(/`/g, ''); }
+// ---------- Factory: PrimePaw's line of six steps, the tasks on it, and what the curator did. Everything here is made up. ----------
+const STEPS = [['planning', 'Planning'], ['plan_review', 'Plan review'], ['implementation', 'Implementation'], ['testing', 'Testing'], ['code_review', 'Code review'], ['merge', 'Merge']];
+const STEP_I = Object.fromEntries(STEPS.map((s, i) => [s[0], i]));
+const AGENTS = { implementer: 'Implementer', reviewer: 'Reviewer', planner: 'Planner', release: 'Release' };
+// a ticket's state in the factory, and the star it wears
+const FST = { running: ['In flight', 'is-run'], waiting: ['Waiting on you', 'is-wait'], blocked: ['Blocked', 'is-fail'], planning: ['Planning', 'is-plan'], toplan: ['To plan', 'is-plan'], queued: ['Queued', 'is-idle'], merged: ['Merged', 'is-done'], paused: ['Paused', 'is-idle'] };
+const T = (id, title, st, step, when, line, extra) => Object.assign({ id, title, st, step, when, line }, extra || {});
+const TICKETS = [
+  T('PP-118', 'Trial banner copy', 'waiting', 'plan_review', '9:35', 'Two wordings are ready. Pick one and the task goes on.'),
+  T('PP-141', 'Session replay', 'blocked', 'implementation', '8:05', 'The replay migration needs a database the runner cannot reach.', { why: 'The replay migration needs a database the factory runner cannot reach. Give the task a staging DATABASE_URL, or run the migration yourself and say so.' }),
+  T('PP-138', 'Session search across workspaces', 'running', 'implementation', '41 min', 'Writing the search index for titles and last lines.'),
+  T('PP-129', 'Rail badges from the inbox count', 'running', 'code_review', '12 min', 'Second look after the archived-threads fix.'),
+  T('PP-144', 'Keyboard map for the composer', 'planning', 'planning', '6 min', 'The planner is reading how the composer handles keys.'),
+  T('PP-147', 'Archive threads after 30 days', 'toplan', 'planning', 'Mon', 'Split off PP-144 by the curator. No plan yet.'),
+  T('PP-151', 'Pin a session to the top', 'queued', '', 'today', 'Queued first. Sized as one session.'),
+  T('PP-152', 'Export a session as markdown', 'queued', '', 'yesterday', 'Queued second.'),
+  T('PP-153', 'Workspace colour in the composer', 'queued', '', 'yesterday', 'Queued third.'),
+  T('PP-150', 'Dark mode for the question sheet', 'queued', '', 'today', 'Queued fourth, off the ready label this morning.'),
+  T('PP-131', 'Composer gauge shows context left', 'merged', 'merge', 'Mon', 'Merged PR #912 after one review round.'),
+  T('PP-127', 'Threads board search', 'merged', 'merge', 'Mon', 'Merged PR #905.'),
+  T('PP-125', 'Jarvis tile badge', 'merged', 'merge', 'Fri', 'Merged PR #899.'),
+  T('PP-122', 'Capsule time badges', 'merged', 'merge', 'Thu', 'Merged PR #891 after two review rounds.'),
+  T('PP-120', 'Voice input in the composer', 'merged', 'merge', 'Wed', 'Merged PR #884.'),
+  T('PP-117', 'Workspace groups collapse', 'merged', 'merge', 'Tue', 'Merged PR #877.')
+];
+const KINDS = { digest: ['Daily digest sent', 'is-idle'], decision: ['Curator decision', 'is-plan'], woke: ['Curator woke', 'is-idle'], gate: ['Gate refused', 'is-fail'] };
+const EVENTS = [
+  { when: 'Today 9:52', kind: 'decision', text: 'Took PP-150 off the ready label and queued it fourth. Sized as one session.', sess: 'Curator · 9:52' },
+  { when: 'Today 9:40', kind: 'gate', text: 'Code review sent PP-129 back once: the badge count ignored archived threads. Fix round 1 of 3.', sess: 'PP-129 · Code review' },
+  { when: 'Today 9:35', kind: 'woke', text: 'Woke on the hour: 2 ready tickets, 3 of 6 slots free. Started nothing; PP-118 still waits on you.', sess: 'Curator · 9:35' },
+  { when: 'Today 8:30', kind: 'digest', text: 'Yesterday: 2 merged, 1 blocked, 14 fix rounds across 6 tickets. Sent to #primepaw.', sess: 'Curator · 8:30' },
+  { when: 'Today 8:05', kind: 'gate', text: 'Testing refused PP-141: the migration cannot reach a database. Marked Blocked after round 3 of 3.', sess: 'PP-141 · Testing' },
+  { when: 'Yesterday 17:10', kind: 'decision', text: 'Merged PP-131 and closed its ticket. Moved PP-129 into Code review.', sess: 'Curator · 17:10' },
+  { when: 'Yesterday 16:00', kind: 'woke', text: 'Woke on the hour: nothing ready, 3 in flight. Went back to sleep.', sess: 'Curator · 16:00' },
+  { when: 'Mon 11:20', kind: 'decision', text: 'Split PP-144 in two after sizing; the second half is PP-147.', sess: 'Curator · 11:20' }
+];
+const CAP = (time, title, sub, steps) => ({ k: 'cap', time, title, sub, steps: steps.map(([label, detail, t]) => ({ label, detail, time: t })) });
+const CHATS = {
+  'PP-118': [{ k: 'user', text: 'Ticket PP-118 · Trial banner copy\nWrite the banner that tells trial users how many days they have left. Two wordings to choose from, then the chosen one goes on the onboarding page.' },
+    CAP('3m', 'Read the onboarding page and the trial copy', '3 files · 2 searches', [['Read', 'apps/web/onboarding/page.tsx', '0:12'], ['Searched', 'trial days left', '0:30'], ['Read', 'copy/trial.md', '0:41']]),
+    { k: 'reply', text: 'Two wordings are ready. A counts down plainly; B leads with what they keep.' },
+    { k: 'ask', title: 'Pick the wording', sub: 'Plan review', text: 'A: “12 days left in your trial.”\nB: “Your trial has 12 days to go. Everything stays as it is until then.”', opts: ['Use A', 'Use B'], or: 'or write a third one below' }],
+  'PP-144': [{ k: 'user', text: 'Ticket PP-144 · Keyboard map for the composer\nOne place that lists every key the composer answers to, and a way for a skill to add its own.' },
+    CAP('5m', 'Read how the composer handles keys', '4 files · 1 search', [['Read', 'apps/web/composer/composer.tsx', '0:08'], ['Read', 'apps/web/composer/keys.ts', '0:21'], ['Searched', 'onKeyDown', '0:40'], ['Read', 'skills/manifest.ts', '1:02']]),
+    { k: 'reply', text: 'A plan in four steps across three files. Nothing is written yet.', list: ['Move the key handling out of composer.tsx into keys.ts, as one table.', 'Let a skill register keys through the skill manifest it already has.', 'Show the table on a sheet from the composer’s ⌘/ hint.', 'Tests for the table, and for two skills claiming one key.'] }],
+  'PP-147': [{ k: 'user', text: 'Ticket PP-147 · Archive threads after 30 days\nThreads nobody has opened in 30 days leave the board on their own, and come back when searched for.' },
+    { k: 'reply', text: 'No planning session has started on this one. The planner picks it up on the next wake, or you can write what the plan should cover below.' }]
+};
+// the sessions a task has been through so far, one per step: step, title, agent, how long it ran, and the line it ended on
+const SESS = {
+  'PP-118': [['planning', 'Plan the trial banner', 'planner', '4:10', 'A plan in two steps: write two wordings, then put the chosen one on the onboarding page.'], ['plan_review', 'Review the banner plan', 'reviewer', '2:05', '']],
+  'PP-141': [['planning', 'Plan session replay', 'planner', '7:30', 'A plan in five steps across four files, with a migration for the replay table.'], ['plan_review', 'Review the replay plan', 'reviewer', '1:50', 'The plan holds. One note: the migration has to run before the worker ships.'], ['implementation', 'Build session replay', 'implementer', '31:12', '']],
+  'PP-138': [['planning', 'Plan session search', 'planner', '6:12', 'A plan in four steps: an index of titles and last lines, a query, the field on the board, tests.'], ['plan_review', 'Review the search plan', 'reviewer', '1:40', 'Approved as written.'], ['implementation', 'Build session search', 'implementer', '41:02', '']],
+  'PP-129': [['planning', 'Plan the rail badges', 'planner', '3:48', 'A plan in three steps: read the inbox count, draw it on the tile, keep it fresh.'], ['plan_review', 'Review the badge plan', 'reviewer', '1:12', 'Approved as written.'], ['implementation', 'Build the rail badges', 'implementer', '22:40', 'Built in two files, with the count read from the inbox store.'], ['testing', 'Test the badge counts', 'implementer', '8:15', '11 tests pass, one of them new, for archived threads.'], ['code_review', 'Review PR #921', 'reviewer', '12:04', '']],
+  'PP-144': [['planning', 'Plan the keyboard map', 'planner', '6:00', '']]
+};
+const LEFT = { 'PP-118': '77%', 'PP-141': '34%', 'PP-138': '56%', 'PP-129': '14%', 'PP-144': '90%' };
+const ORDER = ['waiting', 'blocked', 'running', 'planning', 'toplan'];
+const slugOf = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 4).join('-');
+// where each step star sits on the chart, in percent: a zig-zag, so the line reads as a constellation
+const CX = [9, 25.4, 41.8, 58.2, 74.6, 91], CY = [58, 70, 56, 70, 58, 70];
+
+class Component extends DCLogic {
+  state = { rev: 0, view: null, sel: 'PP-118', find: '', filter: 'all', open: {}, on: true, hasText: false, yolo: false };
+  componentDidMount() { this.toEnd(); }
+  toEnd() { setTimeout(() => { if (this.scrollEl) this.scrollEl.scrollTop = this.scrollEl.scrollHeight; }, 40); }
+  list() { if (!this.ts) { this.ts = TICKETS.map((t) => ({ ...t })); this.chats = JSON.parse(JSON.stringify(CHATS)); } return this.ts; }
+  bump() { this.setState({ rev: this.state.rev + 1 }); }
+  view() { return this.state.view ?? this.props.view ?? 'tasks'; }
+  nodes(t) {
+    const now = t.st === 'toplan' ? -1 : STEP_I[t.step], c = FST[t.st][1];
+    return STEPS.map((s, i) => ({ link: i > 0, linkCls: i <= now ? 'is-past' : '', cls: i < now ? 'is-past' : i === now ? 'is-now ' + (c === 'is-run' ? '' : c) : '' }));
+  }
+  pickWording(t, label) {
+    const items = this.chats[t.id]; const i = items.findIndex((x) => x.k === 'ask');
+    items[i] = { k: 'done', text: 'Pick the wording: ' + label };
+    items.push({ k: 'reply', text: 'Going with ' + label.slice(-1) + '. The plan is approved, so the task moves on to Implementation.' });
+    t.st = 'running'; t.step = 'implementation'; t.line = 'Putting the banner on the onboarding page.';
+    SESS[t.id] = SESS[t.id].slice(0, 2).map((s, k) => k === 1 ? [s[0], s[1], s[2], s[3], 'Approved with wording ' + label.slice(-1) + '.'] : s).concat([['implementation', 'Build the trial banner', 'implementer', '0:04', '']]);
+    this.bump(); this.toEnd();
+  }
+  send() {
+    const ta = this.ta, text = ta ? ta.value.trim() : ''; if (!text) return;
+    const id = this.state.sel; this.list(); (this.chats[id] = this.chats[id] || []).push({ k: 'user', text });
+    ta.value = ''; this.setState({ hasText: false, rev: this.state.rev + 1 });
+    this.toEnd();
+  }
+  renderVals() {
+    const st = this.state, all = this.list(), view = this.view(), on = st.on;
+    const by = (s) => all.filter((t) => t.st === s);
+    const active = ORDER.flatMap(by), queue = by('queued'), done = by('merged');
+    const flying = all.filter((t) => t.st === 'running' || t.st === 'waiting');
+    const waiting = by('waiting'), blocked = by('blocked');
+    const slots = STEPS.map((_, i) => ({ cls: i < flying.length ? (flying[i].st === 'waiting' ? 'wait' : 'on') : '' }));
+    const q = st.find.trim().toLowerCase(), hit = (t) => !q || (t.id + ' ' + t.title).toLowerCase().includes(q);
+    const f = st.filter, pick = (t) => () => { this.setState({ sel: t.id, view: 'tasks' }); this.toEnd(); };
+    const row = (t) => ({ id: t.id, title: t.title, when: t.when, cls: t.id === st.sel ? 'is-on' : '', cur: t.id === st.sel ? 'true' : undefined, pick: pick(t), stCls: FST[t.st][1],
+      now: t.st === 'toplan' ? 'To plan' : STEPS[STEP_I[t.step]] ? STEPS[STEP_I[t.step]][1] : '', needs: t.st === 'waiting', nodes: t.step ? this.nodes(t) : [],
+      aria: t.id + ', ' + t.title + ', ' + FST[t.st][0] });
+    const tks = active.filter(hit).filter((t) => f === 'all' || (f === 'needs' && (t.st === 'waiting' || t.st === 'blocked')) || (f === 'flight' && t.st === 'running')).map(row);
+    const qs = (f === 'all' || f === 'queue') ? queue.filter(hit).map((t, i) => ({ ...row(t), n: i + 1 })) : [];
+    const ds = (f === 'all' || f === 'done') ? done.filter(hit).map(row) : [];
+    // the open task
+    const t = all.find((x) => x.id === st.sel) || active[0], sess = SESS[t.id] || [], chat = (this.chats[t.id] || []);
+    const stepN = STEP_I[t.step];
+    const tk = { id: t.id, title: t.title, stLabel: FST[t.st][0], stCls: FST[t.st][1],
+      stepLine: t.st === 'queued' ? 'In the queue' : t.st === 'merged' ? 'Merged ' + t.when : 'Step ' + (stepN + 1) + ' of 6 · ' + STEPS[stepN][1],
+      hasJourney: sess.length > 0,
+      journey: sess.map(([step, title, agent, took, line], i) => { const last = i === sess.length - 1 && !line; return { step: STEPS[STEP_I[step]][1], title, took, line: last ? AGENTS[agent] + ' · ' + t.line : AGENTS[agent] + ' · ' + line, cls: last ? 'is-now ' + (FST[t.st][1] === 'is-run' ? '' : FST[t.st][1]) : 'is-past' }; }),
+      plain: chat.length === 0 && t.st !== 'blocked', line: t.line, blocked: t.st === 'blocked', why: t.why || '',
+      retry: () => { t.st = 'running'; t.line = 'Retrying the migration against staging.'; this.bump(); },
+      items: chat.map((x, i) => {
+        const v = { turnCls: x.k === 'user' ? 'me' : '', isUser: x.k === 'user', isReply: x.k === 'reply', isCap: x.k === 'cap', isAsk: x.k === 'ask', isDone: x.k === 'done', text: x.text };
+        if (x.k === 'reply') Object.assign(v, { hasList: !!x.list, list: (x.list || []).map((l) => ({ t: l })) });
+        if (x.k === 'cap') { const key = t.id + i, open = !!st.open[key]; Object.assign(v, { time: x.time, title: x.title, sub: x.sub, steps: x.steps, open, toggle: () => this.setState({ open: { ...st.open, [key]: !open } }) }); }
+        if (x.k === 'ask') Object.assign(v, { title: x.title, sub: x.sub, or: x.or, opts: x.opts.map((label) => ({ label, pick: () => this.pickWording(t, label) })) });
+        return v;
+      }) };
+    // the chart: each step a star, each task in flight a light above its step
+    const onStep = (i) => active.filter((x) => x.step === STEPS[i][0]);
+    const csteps = STEPS.map((s, i) => { const n = onStep(i).length; return { label: s[1], x: CX[i] + '%', y: CY[i] + '%', cls: (n || i === 5 ? '' : 'empty') + (i % 2 === 0 ? ' hi' : ''), count: i === 5 ? '12 merged' : n === 1 ? '1 task' : n ? n + ' tasks' : 'clear' }; });
+    const ctasks = STEPS.flatMap((s, i) => onStep(i).map((x, k) => ({ id: x.id, stCls: FST[x.st][1], x: CX[i] + '%', y: 'calc(' + CY[i] + '% - ' + (34 + k * 36) + 'px)', pick: pick(x), aria: x.id + ', ' + x.title + ', ' + FST[x.st][0] + ', in ' + s[1] })));
+    return {
+      ...skyVals(this), nav: NAV, railJ: '', railF: 'on',
+      facStar: on ? 'is-run' : 'is-idle', facPill: on ? 'is-run' : '', facState: on ? 'Running' : 'Paused', onLabel: on ? 'Stop factory' : 'Start factory', toggleOn: () => this.setState({ on: !on }),
+      views: [['overview', 'Overview'], ['tasks', 'Tasks']].map(([id, label]) => ({ label, on: view === id, cls: view === id ? 'is-on' : '', pick: () => this.setState({ view: id }) })),
+      isTasks: view === 'tasks', isOverview: view === 'overview',
+      inflight: String(flying.length), slots,
+      onFind: (e) => this.setState({ find: e.target.value }),
+      filters: [['all', 'All'], ['needs', 'Needs you'], ['flight', 'In flight'], ['queue', 'Queue'], ['done', 'Done']].map(([id, label]) => ({ label, on: f === id, cls: f === id ? 'is-on' : '', pick: () => this.setState({ filter: id }) })),
+      tks, qs, ds, showAct: tks.length > 0, showQ: qs.length > 0, showD: ds.length > 0, noTks: !tks.length && !qs.length && !ds.length,
+      qSub: queue.length + ' in line', dSub: '12 merged',
+      tk, scrollRef: (el) => { this.scrollEl = el; },
+      chat: { ws: 'primepaw', branch: t.id.toLowerCase() + '-' + slugOf(t.title) },
+      compLabel: 'Write to the session', placeholder: t.st === 'waiting' ? 'Answer, or write a third wording…' : 'Write to the session…',
+      ctxLeft: LEFT[t.id] || '98%', yolo: st.yolo, toggleYolo: () => this.setState({ yolo: !st.yolo }),
+      taRef: (el) => { this.ta = el; }, onInput: (e) => { const has = !!e.target.value.trim(); if (has !== st.hasText) this.setState({ hasText: has }); },
+      onKey: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.send(); } }, send: () => this.send(), sendCls: st.hasText ? '' : 'is-dim',
+      // overview
+      metaLine: flying.length + ' in flight · ' + waiting.length + ' waiting on you · ' + blocked.length + ' blocked',
+      capLine: (6 - flying.length) + ' slots free. The curator starts up to 2 tasks each time it wakes.',
+      waiting: String(waiting.length), hasWait: waiting.length > 0, waitN: waiting.length ? 'is-wait' : '', waitCard: waiting.length ? 'is-wait' : '',
+      waitLine: waiting.length ? waiting[0].id + ' · ' + waiting[0].title + '. ' + waiting[0].line : 'Nothing waits on you.', openWait: waiting.length ? pick(waiting[0]) : () => {},
+      blocked: String(blocked.length), hasBlk: blocked.length > 0, blkN: blocked.length ? 'is-fail' : '',
+      blkLine: blocked.length ? blocked[0].id + ' · ' + blocked[0].title + '. ' + blocked[0].line : 'Nothing is blocked.', openBlk: blocked.length ? pick(blocked[0]) : () => {},
+      chartSub: active.length + ' tasks on the line · ' + queue.length + ' queued behind Planning',
+      csteps, ctasks,
+      events: EVENTS.map((e) => ({ ...e, kind: KINDS[e.kind][0], cls: KINDS[e.kind][1] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

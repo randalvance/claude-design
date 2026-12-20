@@ -1,0 +1,47 @@
+<!-- @dsCard group="Sky" height=340 subtitle="Parallax sky" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%}
+body{background:var(--sky-000)}
+.stage{box-sizing:border-box;min-height:100%;padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.col{display:flex;flex-direction:column;gap:12px}
+.rowx{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+.sky-demo{height:340px;display:flex;align-items:center;padding:0 40px}
+.demo-pane{max-width:420px;padding:24px;display:flex;flex-direction:column;gap:12px}
+
+</style>
+</head>
+<body>
+
+<div class="si-root sky-demo" id="root">
+  <div class="si-sky" aria-hidden="true">
+    <div class="si-layer far" id="far"></div>
+    <div class="si-layer mid" id="mid">
+      <svg class="si-fig" viewBox="0 0 1000 340" preserveAspectRatio="none"><line x1="640" y1="70" x2="720" y2="120"></line><line x1="720" y1="120" x2="790" y2="96"></line><line x1="720" y1="120" x2="744" y2="210"></line><line x1="744" y1="210" x2="840" y2="250"></line><line x1="744" y1="210" x2="690" y2="270"></line></svg>
+    </div>
+    <div class="si-layer near" id="near"></div>
+  </div>
+  <div class="si-pane demo-pane">
+    <span class="si-label">Move the pointer</span>
+    <p class="si-voice">Three layers of stars, each moving by its depth. The glass stays still.</p>
+    <div class="rowx"><span class="si-chip">far · 8px</span><span class="si-chip">mid · 20px</span><span class="si-chip">near · 44px</span></div>
+  </div>
+</div>
+
+<script>
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function stars(layer,n,seed){var r=rng(seed);for(var i=0;i<n;i++){var s=document.createElement('i');var c='si-s';var k=r();if(k>.93)c+=' warm';else if(k>.86)c+=' cool';else if(k>.83)c+=' red';if(r()>.7)c+=' b';if(r()>.86){c+=' tw';s.style.animationDelay=(-r()*5).toFixed(2)+'s'}s.className=c;s.style.left=(r()*100).toFixed(2)+'%';s.style.top=(r()*100).toFixed(2)+'%';layer.appendChild(s)}}
+
+stars(document.getElementById('far'),150,7);stars(document.getElementById('mid'),50,19);stars(document.getElementById('near'),12,31);
+var root=document.getElementById('root'),still=matchMedia('(prefers-reduced-motion: reduce)');
+root.addEventListener('pointermove',function(e){if(still.matches)return;var b=root.getBoundingClientRect();root.style.setProperty('--px',(((e.clientX-b.left)/b.width-.5)*2).toFixed(3));root.style.setProperty('--py',(((e.clientY-b.top)/b.height-.5)*2).toFixed(3))});
+root.addEventListener('pointerleave',function(){root.style.setProperty('--px',0);root.style.setProperty('--py',0)});
+still.addEventListener('change',function(){root.style.setProperty('--px',0);root.style.setProperty('--py',0)});
+</script>
+</body>
+</html>

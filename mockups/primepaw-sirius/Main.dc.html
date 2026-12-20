@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home with Jarvis, a thread open, in Sirius</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="design-system-sirius/tokens.css">
+<link rel="stylesheet" href="design-system-sirius/components/bundle.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#05070d}
+a{color:#a9c8ff}a:hover{color:#d6e4ff}
+</style>
+</helmet>
+<div class="si-root" ref="{{rootRef}}" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}">
+<div class="si-sky" aria-hidden="true">
+  <div class="si-layer far"><sc-for list="{{sky.far}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+  <div class="si-layer mid"><sc-for list="{{sky.mid}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for>
+    <svg class="si-fig" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><line x1="1010" y1="150" x2="1110" y2="215"></line><line x1="1110" y1="215" x2="1215" y2="180"></line><line x1="1110" y1="215" x2="1150" y2="345"></line><line x1="1150" y1="345" x2="1290" y2="400"></line><line x1="1150" y1="345" x2="1075" y2="440"></line><line x1="1215" y1="180" x2="1300" y2="120"></line><circle cx="1010" cy="150" r="2"></circle><circle cx="1110" cy="215" r="3"></circle><circle cx="1215" cy="180" r="2"></circle><circle cx="1150" cy="345" r="2.5"></circle><circle cx="1290" cy="400" r="2"></circle><circle cx="1075" cy="440" r="2"></circle><circle cx="1300" cy="120" r="1.5"></circle><line x1="120" y1="640" x2="210" y2="700"></line><line x1="210" y1="700" x2="300" y2="665"></line><line x1="210" y1="700" x2="230" y2="800"></line><circle cx="120" cy="640" r="2"></circle><circle cx="210" cy="700" r="2.5"></circle><circle cx="300" cy="665" r="2"></circle><circle cx="230" cy="800" r="2"></circle></svg>
+  </div>
+  <div class="si-layer near"><sc-for list="{{sky.near}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+</div>
+
+<div class="app">
+<nav class="rail" aria-label="Primary">
+  <a class="rb paw {{railJ}}" href="Main.dc.html" aria-label="Jarvis, your main agent" title="Jarvis, your main agent"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="paw-l" fill="none" d="M7 13L12.5 7L19.5 7L25 13M7 13L16 21L25 13M12.5 7L16 21L19.5 7"></path><g class="paw-s"><circle cx="7" cy="13" r="2"></circle><circle cx="12.5" cy="7" r="2"></circle><circle cx="19.5" cy="7" r="2"></circle><circle cx="25" cy="13" r="2"></circle><circle cx="16" cy="21" r="3.6"></circle></g></svg><span class="si-badge" aria-hidden="true">2</span></a>
+  <sc-for list="{{nav}}" as="n" hint-placeholder-count="10"><button class="rb" aria-label="{{n.label}}" title="{{n.label}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"></path></svg><sc-if value="{{n.hasBadge}}" hint-placeholder-val="{{false}}"><span class="si-badge" aria-hidden="true">{{n.badge}}</span></sc-if></button></sc-for>
+  <a class="rb {{railF}}" href="Factory.dc.html" aria-label="Factory" title="Factory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V5h3v7l5-3v3l5-3v3l5-3v11zM7.5 16h1M12.5 16h1M17.5 16h1"></path></svg></a>
+  <button class="rb" aria-label="PRs" title="PRs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v6M18 15V9a3 3 0 0 0-3-3h-3M13 3l-3 3 3 3"></path></svg><span class="si-badge" aria-hidden="true">7</span></button>
+  <span class="sp"></span>
+  <button class="rb" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.5 1.5M16.2 16.2l1.5 1.5M6.3 17.7l1.5-1.5M16.2 7.8l1.5-1.5"></path></svg></button>
+</nav>
+
+<aside class="panel si-pane" aria-label="Threads with Jarvis">
+  <div class="ptop">
+    <div class="jhead"><span class="av"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="paw-l" fill="none" d="M7 13L12.5 7L19.5 7L25 13M7 13L16 21L25 13M12.5 7L16 21L19.5 7"></path><g class="paw-s"><circle cx="7" cy="13" r="2"></circle><circle cx="12.5" cy="7" r="2"></circle><circle cx="19.5" cy="7" r="2"></circle><circle cx="25" cy="13" r="2"></circle><circle cx="16" cy="21" r="3.6"></circle></g></svg></span><div><b>Jarvis</b><small>{{agentSub}}</small></div></div>
+    <div class="rowx">
+      <label class="si-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5"></path></svg><input type="search" placeholder="Search threads…" aria-label="Search threads" onInput="{{onFind}}"></label>
+      <button class="si-btn is-light" onClick="{{newThread}}">New thread</button>
+    </div>
+  </div>
+  <div class="sec-h"><span class="si-label">Factories</span><small>2 on</small></div>
+  <div class="pfix">
+    <a class="si-row" href="Factory.dc.html" aria-label="PrimePaw factory, running, 3 of 6 in flight, 1 waiting on you">
+      <span class="tr-1"><i class="si-star is-run" aria-hidden="true"></i><span class="tr-t">PrimePaw</span><span class="si-slots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="wait"></i><i></i><i></i><i></i></span><span class="si-badge" aria-hidden="true">1</span></span>
+      <span class="tr-l">PP-138 in Implementation · PP-118 waits on you</span>
+    </a>
+    <a class="si-row" href="Factory.dc.html" aria-label="Cerebro factory, idle">
+      <span class="tr-1"><i class="si-star is-idle" aria-hidden="true"></i><span class="tr-t">Cerebro</span><span class="tr-tm">idle</span></span>
+      <span class="tr-l">Nothing ready. The curator wakes on the hour.</span>
+    </a>
+  </div>
+  <div class="sec-h"><span class="si-label">Threads</span><small>{{threadsSub}}</small></div>
+  <div class="plist">
+    <sc-for list="{{threads}}" as="t" hint-placeholder-count="5"><button class="si-row {{t.cls}}" onClick="{{t.pick}}" aria-current="{{t.cur}}" aria-label="{{t.aria}}">
+      <span class="tr-1"><span class="tr-t">{{t.title}}</span><sc-if value="{{t.hasBadge}}" hint-placeholder-val="{{false}}"><span class="si-badge" aria-hidden="true">{{t.badge}}</span></sc-if><span class="tr-tm">{{t.time}}</span></span>
+      <span class="tr-l">{{t.last}}</span>
+    </button></sc-for>
+    <sc-if value="{{noThreads}}" hint-placeholder-val="{{false}}"><p class="sum" style="padding: 12px">No thread like that.</p></sc-if>
+  </div>
+</aside>
+
+<main class="sheet si-pane">
+  <sc-if value="{{showThread}}" hint-placeholder-val="{{true}}">
+    <header class="top">
+      <h1 class="si-title">{{th.title}}</h1>
+      <div class="meta"><span>with Jarvis</span><span class="si-chip">{{th.sessCount}}</span></div>
+      <span class="grow"></span>
+      <sc-if value="{{yolo}}" hint-placeholder-val="{{false}}"><span class="si-pill is-wait"><i class="si-star is-wait" aria-hidden="true"></i>YOLO on: Jarvis answers its own prompts</span></sc-if>
+    </header>
+    <div class="content" onScroll="{{onScroll}}" ref="{{scrollRef}}"><div class="col">
+      <sc-for list="{{items}}" as="it" hint-placeholder-count="4"><div class="turn {{it.turnCls}}">
+        <sc-if value="{{it.face}}" hint-placeholder-val="{{false}}"><span class="face"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="paw-l" fill="none" d="M7 13L12.5 7L19.5 7L25 13M7 13L16 21L25 13M12.5 7L16 21L19.5 7"></path><g class="paw-s"><circle cx="7" cy="13" r="2"></circle><circle cx="12.5" cy="7" r="2"></circle><circle cx="19.5" cy="7" r="2"></circle><circle cx="25" cy="13" r="2"></circle><circle cx="16" cy="21" r="3.6"></circle></g></svg></span></sc-if>
+        <sc-if value="{{it.isMe}}" hint-placeholder-val="{{false}}"><div class="si-card note">{{it.text}}</div></sc-if>
+        <sc-if value="{{it.isJ}}" hint-placeholder-val="{{true}}"><p class="si-voice">{{it.text}}</p></sc-if>
+        <sc-if value="{{it.isHelp}}" hint-placeholder-val="{{false}}"><section class="si-card" aria-label="Research answer">
+          <button class="helper-h" onClick="{{it.toggle}}" aria-expanded="{{it.open}}"><span class="si-label">Research</span><span class="t">{{it.title}}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+          <sc-if value="{{it.closed}}" hint-placeholder-val="{{true}}"><p class="helper-p">{{it.peek}}</p></sc-if>
+          <sc-if value="{{it.open}}" hint-placeholder-val="{{false}}"><div class="helper-b"><ul><sc-for list="{{it.body}}" as="b" hint-placeholder-count="3"><li>{{b.t}}</li></sc-for></ul><p class="files"><span class="si-label">Read</span><sc-for list="{{it.files}}" as="f" hint-placeholder-count="2"><span class="si-chip">{{f.t}}</span></sc-for></p></div></sc-if>
+        </section></sc-if>
+        <sc-if value="{{it.isSess}}" hint-placeholder-val="{{false}}">
+          <p class="scap">Started <b>{{it.title}}</b> in {{it.wsName}} on a new worktree</p>
+          <section class="si-card {{it.cardCls}}" aria-label="Session {{it.title}}">
+            <div class="card-h"><i class="wsd {{it.wsCls}}" aria-hidden="true"></i><span class="nm">{{it.wsName}}</span><span class="si-chip">{{it.branch}}</span><span class="smod">{{it.model}}</span><span class="si-pill {{it.stCls}}"><i class="si-star {{it.stCls}}" aria-hidden="true"></i>{{it.stLabel}}</span></div>
+            <div class="card-b"><div class="stx"><strong>{{it.title}}</strong><p class="sum"><sc-for list="{{it.segs}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.code}}" hint-placeholder-val="{{false}}"><code>{{g.t}}</code></sc-if><sc-if value="{{g.plain}}" hint-placeholder-val="{{true}}">{{g.t}}</sc-if></sc-for></p></div><button class="si-btn {{it.openCls}}" onClick="{{it.openSess}}">Open</button></div>
+          </section>
+        </sc-if>
+        <sc-if value="{{it.isDec}}" hint-placeholder-val="{{false}}"><p class="dline"><span class="ytag" aria-label="YOLO decision">YOLO</span><span class="dt"><sc-for list="{{it.segs}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.code}}" hint-placeholder-val="{{false}}"><code>{{g.t}}</code></sc-if><sc-if value="{{g.plain}}" hint-placeholder-val="{{true}}">{{g.t}}</sc-if></sc-for></span><time>{{it.time}}</time></p></sc-if>
+        <sc-if value="{{it.isRep}}" hint-placeholder-val="{{false}}"><section class="si-card is-done report" aria-label="Finish report">
+          <p class="si-voice">{{it.text}}</p>
+          <div class="report-f"><span class="si-pill is-done"><i class="si-star is-done" aria-hidden="true"></i>Done</span><span class="si-chip">PR {{it.pr}}</span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{it.checks}}</span><span class="grow" style="flex: 1"></span><button class="si-btn is-sm">Open PR</button></div>
+        </section></sc-if>
+        <sc-if value="{{it.isAsk}}" hint-placeholder-val="{{false}}"><section class="si-card is-wait ask" aria-label="Jarvis asks which workspace">
+          <div class="ask-top"><span class="si-pill is-wait"><i class="si-star is-wait" aria-hidden="true"></i>Waiting on you</span><span class="si-label">Workspace</span></div>
+          <h2 class="ask-q">Which workspace should I start this in?</h2>
+          <p class="ask-p">The banner belongs in the web app, but the trial length comes from billing. Starting in the wrong one means a second session later, so it is worth a quick check.</p>
+          <div class="opts" role="radiogroup" aria-label="Which workspace should I start this in?"><sc-for list="{{it.opts}}" as="o" hint-placeholder-count="3"><button class="opt {{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}"><span class="rd" aria-hidden="true"></span><span><b>{{o.name}}</b><sc-if value="{{o.rec}}" hint-placeholder-val="{{false}}"><span class="si-chip">Recommended</span></sc-if><small>{{o.desc}}</small></span></button></sc-for></div>
+          <div class="ask-f"><button class="si-btn is-sol" onClick="{{it.answer}}">Answer</button><span>or tell Jarvis below</span></div>
+        </section></sc-if>
+        <sc-if value="{{it.isAskDone}}" hint-placeholder-val="{{false}}"><p class="dline"><span class="si-pill is-done"><i class="si-star is-done" aria-hidden="true"></i>Answered</span><span class="dt">Workspace: {{it.answerName}}</span></p></sc-if>
+      </div></sc-for>
+      <sc-if value="{{thinking}}" hint-placeholder-val="{{false}}"><div class="turn"><p class="think" role="status"><i class="si-star is-run" aria-hidden="true"></i>Jarvis is thinking…</p></div></sc-if>
+    </div></div>
+  </sc-if>
+
+  <sc-if value="{{showHello}}" hint-placeholder-val="{{false}}">
+    <section class="hello" aria-label="Start a thread with Jarvis">
+      <span class="si-label">A new thread with Jarvis</span>
+      <h1>What should we work on?</h1>
+      <p>Jarvis starts the sessions, watches them, and reports back here. You can leave once it has the job.</p>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{showComposer}}" hint-placeholder-val="{{true}}">
+    <footer class="foot"><div class="comp">
+  <label class="si-sr" for="ta">{{compLabel}}</label>
+  <textarea id="ta" rows="2" placeholder="{{placeholder}}" ref="{{taRef}}" onInput="{{onInput}}" onKeyDown="{{onKey}}"></textarea>
+  <div class="bar">
+    <button class="si-btn is-sm" aria-label="Model and effort: Sonnet 5.5, high">Sonnet 5.5 <span class="ebars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></button>
+    <span class="si-chip" title="Context window left">{{ctxLeft}} left</span>
+    <button class="si-switch" role="switch" aria-checked="{{yolo}}" onClick="{{toggleYolo}}" aria-label="YOLO: skip permission prompts"><i></i>YOLO</button>
+    
+    <span class="hint" aria-hidden="true">↵ send · ⇧↵ newline</span>
+    <button class="si-ibtn mic" aria-label="Dictate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+    <button class="si-ibtn is-light {{sendCls}}" onClick="{{send}}" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+  </div>
+</div>
+</footer>
+  </sc-if>
+
+  <sc-if value="{{showSess}}" hint-placeholder-val="{{false}}">
+    <header class="top">
+      <button class="back" onClick="{{sv.back}}" aria-label="{{sv.backAria}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>{{sv.from}}</button>
+      <h1 class="si-title">{{sv.title}}</h1>
+      <div class="meta"><span class="si-label">Session</span><span>{{sv.when}}</span></div>
+      <span class="grow"></span>
+      <button class="si-btn">Open in Sessions</button>
+    </header>
+    <div class="content" onScroll="{{onScroll}}"><div class="col">
+      <section class="si-card {{sv.cardCls}}" aria-label="Session {{sv.title}}">
+        <div class="card-h"><i class="wsd {{sv.wsCls}}" aria-hidden="true"></i><span class="nm">{{sv.wsName}}</span><span class="si-chip">{{sv.branch}}</span><span class="smod">{{sv.model}}</span><span class="si-pill {{sv.stCls}}"><i class="si-star {{sv.stCls}}" aria-hidden="true"></i>{{sv.stLabel}}</span></div>
+        <div class="brief"><span class="si-label">Jarvis asked</span>{{sv.brief}}</div>
+      </section>
+      <section class="si-card trailbox" aria-label="What the session did">
+        <ol class="si-trail"><sc-for list="{{sv.steps}}" as="s" hint-placeholder-count="4"><li><i class="si-node {{s.cls}}" aria-hidden="true"></i><span class="k">{{s.label}}</span><span class="si-code">{{s.detail}}</span><time>{{s.time}}</time></li></sc-for></ol>
+      </section>
+      <sc-if value="{{sv.hasSay}}" hint-placeholder-val="{{true}}"><p class="si-voice {{sv.sayCls}}">{{sv.say}}</p></sc-if>
+      <sc-if value="{{sv.asks}}" hint-placeholder-val="{{false}}"><section class="si-card is-wait svask" aria-label="The session asks to run a command">
+        <div class="ask-top"><span class="si-pill is-wait"><i class="si-star is-wait" aria-hidden="true"></i>Waiting on you</span></div>
+        <h2 class="ask-q">May I run <code>{{sv.cmd}}</code>?</h2>
+        <p class="ask-p">{{sv.why}}</p>
+        <div class="svask-b"><button class="si-btn is-sol" onClick="{{sv.allow}}">Allow</button><button class="si-btn" onClick="{{sv.deny}}">Don’t allow</button></div>
+      </section></sc-if>
+    </div></div>
+    <footer class="foot"><div class="comp" style="display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px">
+      <label class="si-sr" for="svin">Write to the session</label>
+      <input id="svin" placeholder="Write to the session…" style="flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #eef2ff; font: inherit; font-size: 15px">
+      <button class="si-ibtn is-light is-dim" aria-label="Send to the session"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+    </div></footer>
+  </sc-if>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"open":{"editor":"enum","default":"t2","options":["new","t1","t2","t3","t4","t5","t6"]},"$preview":{"width":1440,"height":900}}'>
+// the sky: the same seeded stars on every load, in three layers
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function layer(n, seed) {
+  const r = rng(seed), out = [];
+  for (let i = 0; i < n; i++) {
+    let c = ''; const k = r();
+    if (k > .93) c = 'warm'; else if (k > .86) c = 'cool'; else if (k > .83) c = 'red';
+    if (r() > .7) c += ' b';
+    let d = '0s'; if (r() > .86) { c += ' tw'; d = (-r() * 5).toFixed(2) + 's'; }
+    out.push({ c, x: (r() * 100).toFixed(2) + '%', y: (r() * 100).toFixed(2) + '%', d });
+  }
+  return out;
+}
+const SKY = { far: layer(170, 7), mid: layer(60, 19), near: layer(14, 31) };
+// parallax: the pointer and the scroll set three numbers on the root; the stylesheet moves each layer by its depth. Nothing re-renders.
+function skyVals(self) {
+  const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const set = (k, v) => { if (self.rootEl) self.rootEl.style.setProperty(k, v); };
+  return {
+    sky: SKY,
+    rootRef: (el) => { self.rootEl = el; },
+    onMove: (e) => { const r = self.rootEl; if (!r || still()) return; const b = r.getBoundingClientRect(); set('--px', (((e.clientX - b.left) / b.width - .5) * 2).toFixed(3)); set('--py', (((e.clientY - b.top) / b.height - .5) * 2).toFixed(3)); },
+    onLeave: () => { set('--px', 0); set('--py', 0); },
+    onScroll: (e) => { if (still()) return; set('--sy', Math.min(1.5, e.currentTarget.scrollTop / 400).toFixed(3)); }
+  };
+}
+const NAV = [
+  { label: 'Action Center', icon: 'M13 2L4 14h7l-1 8 9-12h-7z', badge: 6 },
+  { label: 'Sessions', icon: 'M21 12a8 8 0 0 1-11.6 7.1L4 21l1.4-4.9A8 8 0 1 1 21 12z', badge: 1 },
+  { label: 'Workspaces', icon: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z' },
+  { label: 'Memory', icon: 'M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18ZM12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18ZM12 5v13' },
+  { label: 'Notes', icon: 'M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20M9 6h7M9 10h5' },
+  { label: 'Artifacts', icon: 'M8 3h8v4H8zM8 5H5v16h14V5h-3M9 12h6M9 16h6' },
+  { label: 'Workflows', icon: 'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9' },
+  { label: 'Idea board', icon: 'M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4' },
+  { label: 'Tasks', icon: 'M3.5 3.5h17v17h-17zM6.5 9H15v8.5H6.5zM9 12.5h3.5V15H9z' },
+  { label: 'Kanban', icon: 'M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v7h-4z' }
+].map((n) => ({ ...n, hasBadge: !!n.badge }));
+function segs(text) { return String(text).split('`').map((t, i) => ({ t, code: i % 2 === 1, plain: i % 2 === 0 })).filter((g) => g.t); }
+function plainOf(text) { return String(text).replace(/`/g, ''); }
+// ---------- Home: one personal agent, Jarvis, and the threads you have with it. Everything here is made up. ----------
+const WS = { primepaw: 'primepaw', orbit: 'Orbit Billing', lighthouse: 'Lighthouse Web', gateway: 'gateway' };
+const ST = { done: ['Done', 'is-done'], waiting: ['Waiting on you', 'is-wait'], failed: ['Failed', 'is-fail'], working: ['Working', 'is-run'], stopped: ['Stopped', 'is-idle'] };
+const ASK_OPTS = [
+  { id: 'lighthouse', name: 'Lighthouse Web', rec: true, desc: 'Where the onboarding page lives. It can read the trial end from the billing API as it is.' },
+  { id: 'orbit', name: 'Orbit Billing', rec: false, desc: 'Where trials are defined. Only if the billing API needs a new field first.' },
+  { id: 'primepaw', name: 'primepaw', rec: false, desc: 'The shared shell. Only if the banner should show on every page, not just onboarding.' }
+];
+const THREADS = [
+  { id: 't1', title: 'Add CSV export', time: '9:41', items: [
+    { k: 'me', text: 'Add a CSV export to the invoices table in primepaw. Same columns as the screen, and it should respect the filters.' },
+    { k: 'j', text: 'Before starting I checked how the table gets its rows, so the session knows where to look.' },
+    { k: 'help', id: 'h1', title: 'Looked at how the invoices table loads its rows in primepaw', peek: 'Rows come from useInvoices, which already takes the filters, so the export can reuse the same query.',
+      body: ['Rows come from useInvoices, which already takes the status and date filters.', 'Money and dates are formatted in the cell renderers, not the query, so the export needs its own formatter.', 'There is no CSV helper yet, but lib/download.ts already saves a blob as a file.'],
+      files: ['apps/web/invoices/use-invoices.ts', 'apps/web/invoices/table.tsx', 'lib/download.ts'] },
+    { k: 'sess', id: 's1', title: 'Add CSV export', ws: 'primepaw', branch: 'feat/csv-export', model: 'Sonnet 5.5', status: 'done', summary: 'Added an Export CSV button that reuses the table filters, with tests for money and date formatting.' },
+    { k: 'rep', text: 'Add CSV export is done: PR #918 is open and its checks pass.', pr: '#918', checks: '14 checks pass' } ] },
+  { id: 't2', title: 'Bump Node to 22', time: '9:12', items: [
+    { k: 'me', text: 'Bump Node to 22 in Orbit Billing, the web app and the api both.' },
+    { k: 'j', text: 'They build and deploy separately, so I started one session for each.' },
+    { k: 'sess', id: 's2', title: 'Node 22 for web', ws: 'orbit', branch: 'chore/node-22-web', model: 'Haiku 5.5', status: 'waiting', summary: 'Waiting on you: may I run `pnpm install` to rewrite the lockfile?' },
+    { k: 'sess', id: 's3', title: 'Node 22 for api', ws: 'orbit', branch: 'chore/node-22-api', model: 'Sonnet 5.5', status: 'failed', summary: 'Failed: 3 tests in packages/api still mock node-fetch, which Node 22 replaces with its own fetch.' },
+    { k: 'j', text: 'The api session stopped on 3 tests that mock node-fetch. I can start a session to move those mocks to the built-in fetch. The web session is waiting on you to OK a lockfile rewrite: open it to answer, or tell me here.' } ] },
+  { id: 't3', title: 'Onboarding banner', time: '8:50', items: [
+    { k: 'me', text: 'Put a banner on the onboarding page that tells trial users how many days they have left.' },
+    { k: 'j', text: 'I can see two places this could start, so I asked below rather than guess.' },
+    { k: 'ask', id: 'a3' } ] },
+  { id: 't4', title: 'Fix token refresh', time: 'Yesterday', yolo: true, items: [
+    { k: 'me', text: 'People get logged out after an hour. Fix the token refresh in gateway and push it, I’m on calls all afternoon.' },
+    { k: 'help', id: 'h4', title: 'Looked at the retry logic in gateway', peek: 'A 401 retries the request with the same expired token, so the refresh never gets a chance to run.',
+      body: ['A 401 goes to retry() before refresh(), and retry() resends the same expired token.', 'refresh() only runs on startup and on a 15 minute timer, which loses the race after an hour.', 'The fix is to refresh first on a 401 and retry once with the new token.'],
+      files: ['gateway/src/http/retry.ts', 'gateway/src/auth/refresh.ts'] },
+    { k: 'sess', id: 's4', title: 'auth-fix', ws: 'gateway', branch: 'fix/token-refresh', model: 'Opus 5.5', status: 'working', summary: 'Tests pass. Pushed fix/token-refresh and opening the PR.' },
+    { k: 'dec', text: 'Approved `pnpm test auth` in auth-fix: it only runs tests', time: '10:31' },
+    { k: 'dec', text: 'Approved `git push` in auth-fix: matches your request', time: '10:42' } ] },
+  { id: 't5', title: 'How billing rounds totals', time: 'Yesterday', items: [
+    { k: 'me', text: 'Does Orbit Billing round each line or only the total?' },
+    { k: 'help', id: 'h5', title: 'Looked at how Orbit Billing rounds totals', peek: 'Each line is rounded to the cent before the lines are added up.',
+      body: ['lineTotal() rounds half up to the cent on every line.', 'invoiceTotal() adds the rounded lines and never rounds again.', 'So a three line invoice can be a cent away from the exact sum.'],
+      files: ['packages/billing/src/totals.ts'] },
+    { k: 'j', text: 'Each line. That is why some totals are a cent off the exact sum. Want me to start a session that rounds only the total?' } ] },
+  { id: 't6', title: 'Weekly digest wording', time: 'Mon', items: [
+    { k: 'me', text: 'The weekly digest says “jobs” where it means sessions. Fix the wording.' },
+    { k: 'sess', id: 's6', title: 'Digest wording', ws: 'lighthouse', branch: 'chore/digest-copy', model: 'Haiku 5.5', status: 'done', summary: 'Changed 6 strings and their snapshots.' },
+    { k: 'rep', text: 'Digest wording is done: PR #903 is merged.', pr: '#903', checks: '9 checks pass' } ] }
+];
+// what each session did: Jarvis's brief, the trail and the session's last word. k: read, edit, ok, fail, ask, now
+const TRAIL = {
+  s1: { brief: 'Add a CSV export to the invoices table. Reuse useInvoices for the filters; there is no CSV helper yet, but lib/download.ts saves a blob.', when: 'started 9:02 · took 31 min', steps: [
+    ['read', 'Read', 'apps/web/invoices/use-invoices.ts', '9:02'], ['edit', 'Wrote', 'lib/csv.ts', '9:09'], ['edit', 'Edited', 'apps/web/invoices/table.tsx', '9:14'],
+    ['ok', 'Ran', 'pnpm test invoices', '9:21'], ['ok', 'Pushed', 'feat/csv-export', '9:30'], ['ok', 'Opened', 'PR #918', '9:33']],
+    say: 'Added an Export CSV button that reuses the table filters. Money and dates go through their own formatter, with tests for both.' },
+  s2: { brief: 'Bump Node to 22 in the Orbit Billing web app. It builds and deploys on its own, apart from the api.', when: 'started 9:05 · 12 min', steps: [
+    ['read', 'Read', 'apps/web/package.json', '9:05'], ['edit', 'Edited', '.nvmrc', '9:07'], ['edit', 'Edited', 'apps/web/package.json', '9:08'],
+    ['ok', 'Ran', 'pnpm build --dry-run', '9:12'], ['ask', 'Asks to run', 'pnpm install', '9:17']],
+    ask: { cmd: 'pnpm install', why: 'It rewrites pnpm-lock.yaml for Node 22. Nothing else changes outside apps/web.', after: 'Installing with the new lockfile.', no: 'Left the lockfile alone. I’ll stop here so you can rewrite it yourself.' } },
+  s3: { brief: 'Bump Node to 22 in the Orbit Billing api, packages/api.', when: 'started 9:05 · stopped 9:19', steps: [
+    ['read', 'Read', 'packages/api/package.json', '9:05'], ['edit', 'Edited', '.nvmrc', '9:06'], ['edit', 'Edited', 'packages/api/package.json', '9:07'],
+    ['fail', 'Ran', 'pnpm test api', '9:18']],
+    say: '3 tests in packages/api still mock node-fetch, which Node 22 replaces with its own fetch. I stopped instead of rewriting the mocks.', sayCls: 'voice-fail' },
+  s4: { brief: 'Fix the token refresh in gateway: on a 401, refresh first and retry once with the new token. Push it.', when: 'started 10:18 · 26 min', steps: [
+    ['read', 'Read', 'gateway/src/http/retry.ts', '10:18'], ['edit', 'Edited', 'gateway/src/http/retry.ts', '10:24'], ['edit', 'Wrote', 'gateway/src/http/retry.test.ts', '10:27'],
+    ['ok', 'Ran', 'pnpm test auth', '10:31'], ['ok', 'Pushed', 'fix/token-refresh', '10:42'], ['now', 'Opening', 'the pull request', 'now']] },
+  s6: { brief: 'The weekly digest says “jobs” where it means sessions. Fix the wording and its snapshots.', when: 'Mon · took 9 min', steps: [
+    ['read', 'Searched', '"jobs" in emails/digest', '14:02'], ['edit', 'Edited', '6 strings', '14:05'], ['ok', 'Ran', 'pnpm test -u digest', '14:08'], ['ok', 'Merged', 'PR #903', '14:11']],
+    say: 'Changed 6 strings and their snapshots.' }
+};
+const STEP_CLS = { read: 'is-past', edit: 'is-past', ok: 'is-past', fail: 'is-now is-fail', ask: 'is-now is-wait', now: 'is-now' };
+const SMALL = ['a', 'an', 'the', 'to', 'in', 'on', 'for', 'of', 'and', 'or', 'with', 'from', 'at', 'by', 'so', 'that'];
+function titleFrom(text) {
+  let w = String(text).replace(/\s+/g, ' ').trim().split(/[.!?\n]/)[0].split(' ').filter(Boolean);
+  if (w.length > 6) { w = w.slice(0, 5); while (w.length > 2 && SMALL.includes(w[w.length - 1].toLowerCase())) w.pop(); }
+  const t = w.join(' ').replace(/[,;:]+$/, ''); return t ? t.charAt(0).toUpperCase() + t.slice(1) : 'New thread';
+}
+const LEFT = { t1: '77%', t2: '84%', t3: '94%', t4: '71%', t5: '91%', t6: '88%' };
+
+class Component extends DCLogic {
+  state = { rev: 0, cur: undefined, find: '', open: {}, sess: null, thinking: null, hasText: false, askPick: 'lighthouse', sv: {} };
+  componentDidMount() { this.toEnd(); }
+  componentWillUnmount() { (this.tq || []).forEach(clearTimeout); }
+  later(fn, ms) { const id = setTimeout(fn, ms); (this.tq = this.tq || []).push(id); }
+  // the threads live on the instance, so several changes in one click build on each other
+  list() { if (!this.ts) this.ts = THREADS.map((t) => ({ ...t, yolo: !!t.yolo, items: t.items.map((x) => ({ ...x })) })); return this.ts; }
+  bump() { this.setState({ rev: this.state.rev + 1 }); }
+  curId() { const c = this.state.cur; if (c !== undefined) return c; const p = this.props.open ?? 't2'; return p === 'new' ? null : p; }
+  thread(id) { return this.list().find((t) => t.id === id) || null; }
+  push(tid, ...items) { const t = this.thread(tid); if (t) { t.items.push(...items); t.time = 'now'; this.bump(); this.toEnd(); } }
+  toEnd() { this.later(() => { if (this.scrollEl) this.scrollEl.scrollTop = this.scrollEl.scrollHeight; }, 30); }
+  waitingIn(t) { return t.items.filter((x) => (x.k === 'sess' && x.status === 'waiting') || (x.k === 'ask' && !x.done)).length; }
+  lastOf(t) {
+    const x = t.items[t.items.length - 1]; if (!x) return '';
+    if (x.k === 'me') return 'You: ' + x.text;
+    if (x.k === 'sess') return x.title + ': ' + plainOf(x.summary);
+    if (x.k === 'help') return x.title;
+    if (x.k === 'ask') return x.done ? 'Workspace: ' + x.answerName : 'Jarvis asks: which workspace?';
+    return plainOf(x.text);
+  }
+  findSess(id) { for (const t of this.list()) for (const x of t.items) if (x.k === 'sess' && x.id === id) return { t, x }; return null; }
+  send() {
+    const ta = this.ta; const text = ta ? ta.value.trim() : ''; if (!text) return;
+    let id = this.curId();
+    if (!id) { id = 'n' + this.list().length; this.list().unshift({ id, title: titleFrom(text), time: 'now', yolo: false, items: [] }); }
+    ta.value = '';
+    this.setState({ cur: id, sess: null, hasText: false, thinking: id });
+    this.push(id, { k: 'me', text });
+    this.later(() => { this.setState({ thinking: null }); this.push(id, { k: 'j', text: 'On it. I’ll look at where this lives first, then start a session and report back here.' }); }, 1100);
+  }
+  answer(tid) {
+    const t = this.thread(tid); const o = ASK_OPTS.find((a) => a.id === this.state.askPick) || ASK_OPTS[0];
+    const ask = t.items.find((x) => x.k === 'ask'); ask.done = true; ask.answerName = o.name;
+    this.push(tid, { k: 'j', text: 'Thanks. Starting it in ' + o.name + '.' },
+      { k: 'sess', id: 's9', title: 'Trial days banner', ws: o.id, branch: 'feat/trial-banner', model: 'Sonnet 5.5', status: 'working', summary: 'Reading the onboarding page and how the trial end is fetched.' });
+  }
+  renderVals() {
+    const st = this.state, threads = this.list(), curId = this.curId(), cur = this.thread(curId);
+    const q = st.find.trim().toLowerCase();
+    const shown = threads.filter((t) => !q || t.title.toLowerCase().includes(q) || this.lastOf(t).toLowerCase().includes(q));
+    const waitingAll = threads.reduce((n, t) => n + this.waitingIn(t), 0);
+    let prevJ = false;
+    const items = !cur ? [] : cur.items.map((x) => {
+      const isJ = x.k !== 'me', face = isJ && !prevJ; prevJ = isJ;
+      const v = { face, turnCls: x.k === 'me' ? 'me' : '', isMe: x.k === 'me', isJ: x.k === 'j', isHelp: x.k === 'help', isSess: x.k === 'sess', isDec: x.k === 'dec', isRep: x.k === 'rep', isAsk: x.k === 'ask' && !x.done, isAskDone: x.k === 'ask' && !!x.done, text: x.text };
+      if (x.k === 'help') { const open = !!st.open[x.id]; Object.assign(v, { title: x.title, peek: x.peek, open, closed: !open, body: x.body.map((t) => ({ t })), files: x.files.map((t) => ({ t })), toggle: () => this.setState({ open: { ...st.open, [x.id]: !open } }) }); }
+      if (x.k === 'sess') { const s = ST[x.status]; Object.assign(v, { title: x.title, wsName: WS[x.ws], wsCls: 'w-' + x.ws, branch: x.branch, model: x.model, stLabel: s[0], stCls: s[1], cardCls: x.status === 'waiting' ? 'is-wait' : x.status === 'failed' ? 'is-fail' : '', openCls: x.status === 'waiting' ? 'is-sol' : '', segs: segs(x.summary), openSess: () => this.setState({ sess: x.id }) }); }
+      if (x.k === 'dec') Object.assign(v, { segs: segs(x.text), time: x.time });
+      if (x.k === 'rep') Object.assign(v, { pr: x.pr, checks: x.checks });
+      if (x.k === 'ask') Object.assign(v, { answerName: x.answerName, answer: () => this.answer(cur.id), opts: ASK_OPTS.map((o) => ({ ...o, on: st.askPick === o.id, cls: st.askPick === o.id ? 'on' : '', pick: () => this.setState({ askPick: o.id }) })) });
+      return v;
+    });
+    // a session Jarvis started, shown in place
+    let sv = {}; const found = st.sess ? this.findSess(st.sess) : null;
+    if (found) {
+      const x = found.x, tr = TRAIL[x.id] || { brief: 'Started from this thread a moment ago.', when: 'started just now', steps: [['now', 'Reading', 'the onboarding page', 'now']] };
+      const more = st.sv[x.id] || {}, s = ST[x.status];
+      let steps = tr.steps.slice(), say = tr.say, asks = !!tr.ask && !more.done;
+      if (more.done === 'allow') { steps = steps.slice(0, -1).concat([['ok', 'Allowed', tr.ask.cmd, '9:24'], ['now', 'Running', tr.ask.cmd, 'now']]); say = tr.ask.after; }
+      if (more.done === 'deny') { steps = steps.slice(0, -1).concat([['fail', 'Not allowed', tr.ask.cmd, '9:24']]); say = tr.ask.no; }
+      const decide = (how) => { x.status = how === 'allow' ? 'working' : 'stopped'; x.summary = how === 'allow' ? tr.ask.after : tr.ask.no; this.setState({ sv: { ...st.sv, [x.id]: { done: how } } }); };
+      sv = { title: x.title, from: found.t.title, backAria: 'Back to the thread ' + found.t.title, when: tr.when, wsName: WS[x.ws], wsCls: 'w-' + x.ws, branch: x.branch, model: x.model, stLabel: s[0], stCls: s[1], cardCls: x.status === 'waiting' ? 'is-wait' : x.status === 'failed' ? 'is-fail' : '',
+        brief: tr.brief, steps: steps.map(([k, label, detail, time]) => ({ cls: STEP_CLS[k], label, detail, time })), hasSay: !!say, say, sayCls: more.done === 'deny' ? '' : (tr.sayCls || ''),
+        asks, cmd: tr.ask ? tr.ask.cmd : '', why: tr.ask ? tr.ask.why : '', allow: () => decide('allow'), deny: () => decide('deny'), back: () => this.setState({ sess: null }) };
+    }
+    const showSess = !!found, showThread = !showSess && !!cur, showHello = !showSess && !cur;
+    const nSess = cur ? cur.items.filter((x) => x.k === 'sess').length : 0;
+    return {
+      ...skyVals(this), nav: NAV, railJ: 'on', railF: '',
+      agentSub: waitingAll ? 'your main agent · ' + waitingAll + ' waiting on you' : 'your main agent · nothing waiting',
+      threadsSub: String(threads.length),
+      threads: shown.map((t) => { const w = this.waitingIn(t), on = t.id === curId; return { title: t.title, time: t.time, last: this.lastOf(t), badge: w, hasBadge: w > 0, cls: on ? 'is-on' : '', cur: on ? 'true' : undefined, aria: t.title + ', ' + t.time + (w ? ', ' + w + ' waiting on you' : ''), pick: () => { this.setState({ cur: t.id, sess: null, thinking: null }); this.toEnd(); } }; }),
+      noThreads: shown.length === 0,
+      onFind: (e) => this.setState({ find: e.target.value }),
+      newThread: () => { this.setState({ cur: null, sess: null }); this.later(() => this.ta && this.ta.focus(), 30); },
+      showThread, showHello, showSess, showComposer: !showSess,
+      th: { title: cur ? cur.title : '', sessCount: nSess === 1 ? '1 session' : nSess + ' sessions' },
+      items, thinking: !!cur && st.thinking === cur.id, sv,
+      scrollRef: (el) => { this.scrollEl = el; },
+      // composer
+      compLabel: 'Write to Jarvis', placeholder: cur ? 'Reply to Jarvis…' : 'Describe the job, or paste a ticket…',
+      ctxLeft: cur ? (LEFT[cur.id] || '98%') : '99%',
+      yolo: !!(cur && cur.yolo), toggleYolo: () => { if (cur) { cur.yolo = !cur.yolo; this.bump(); } },
+      taRef: (el) => { this.ta = el; }, onInput: (e) => { const has = !!e.target.value.trim(); if (has !== st.hasText) this.setState({ hasText: has }); },
+      onKey: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.send(); } },
+      send: () => this.send(), sendCls: st.hasText ? '' : 'is-dim'
+    };
+  }
+}
+</script>
+</body>
+</html>

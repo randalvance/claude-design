@@ -1,0 +1,42 @@
+<!-- @dsCard group="Input" height=200 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%}
+body{background:var(--sky-000)}
+.stage{box-sizing:border-box;min-height:100%;padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.col{display:flex;flex-direction:column;gap:12px}
+.rowx{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+.comp{padding:14px 14px 12px;border-radius:var(--radius-xl)}
+.comp:focus-within{border-color:var(--sirius);box-shadow:var(--glow-sirius)}
+.comp textarea{display:block;width:100%;resize:none;background:none;border:0;outline:0;color:var(--starlight);font:inherit;font-family:var(--font-sans);font-size:15px;line-height:23px;padding:2px 4px 10px}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hint{margin-left:auto;color:var(--dust);font-size:12px}
+.ebars{display:inline-flex;gap:2px;align-items:flex-end}
+.ebars i{width:3px;height:6px;border-radius:1px;background:var(--sky-400)}
+.ebars i:nth-child(2){height:8px}.ebars i:nth-child(3){height:10px}.ebars i:nth-child(4){height:12px}.ebars i:nth-child(5){height:14px}
+.ebars i.on{background:var(--sirius)}
+
+</style>
+</head>
+<body>
+
+<div class="si-root stage"><div class="si-pane comp" style="flex:1 1 560px;max-width:760px">
+  <label class="si-sr" for="ta">Write to Jarvis</label>
+  <textarea id="ta" rows="2" placeholder="Reply to Jarvis…"></textarea>
+  <div class="bar">
+    <button class="si-btn is-sm">Sonnet 5.5 <span class="ebars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></button>
+    <span class="si-chip" title="Context left">84% left</span>
+    <button class="si-switch" role="switch" aria-checked="false" onclick="this.setAttribute('aria-checked',this.getAttribute('aria-checked')!=='true')"><i></i>YOLO</button>
+    <span class="hint si-code">↵ send · ⇧↵ newline</span>
+    <button class="si-ibtn" aria-label="Dictate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+    <button class="si-ibtn is-light" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+  </div>
+</div></div>
+
+</body>
+</html>

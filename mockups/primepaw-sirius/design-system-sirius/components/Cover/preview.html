@@ -1,0 +1,50 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+.cover{position:relative;width:960px;height:320px;background:var(--sky-000);overflow:hidden;font-family:var(--font-sans)}
+.cover svg{position:absolute;inset:0}
+.words{position:absolute;left:var(--space-6);bottom:var(--space-6);width:420px}
+.name{margin:0;font-family:var(--font-display);font-weight:400;font-size:120px;line-height:.92;color:var(--starlight)}
+.tag{margin:var(--space-3) 0 0;font-size:14px;line-height:20px;color:var(--moonlight)}
+.b-deep{fill:var(--sky-200)}.b-mid{fill:var(--sky-400)}.b-sirius{fill:var(--sirius)}.b-sol{fill:var(--sol)}.b-aurora{fill:var(--aurora)}
+.blk{rx:var(--radius-xl)}
+.ln{stroke:var(--constellation);stroke-width:1}
+.st{fill:var(--starlight)}.st-ink{fill:var(--ink-on-light)}
+</style>
+</head>
+<body>
+<div class="cover">
+<!--
+blocks: sky-200 288x224 slab, sirius 144x144, sky-400 144x72, sol 72x72 disc, aurora 72x72 (space-8 multiples, radius-xl corners; the disc rx = 36)
+arrangement: one tall dark slab with lit satellites, bleeding off the top and right edge, all right of x = 480
+pattern: a literal motif, the constellation: "Progress drawn as stars joined by lines" (README). Eleven stars and ten 1px constellation links crossing the blocks
+scales: space-8 (72) pitch, space-3 (12) gaps, radius-xl, 1px constellation line
+-->
+<svg width="960" height="320" viewBox="0 0 960 320" aria-hidden="true">
+  <rect class="b-deep blk" x="516" y="-24" width="288" height="224"></rect>
+  <rect class="b-sirius blk" x="816" y="48" width="168" height="144"></rect>
+  <rect class="b-mid blk" x="516" y="212" width="144" height="72"></rect>
+  <rect class="b-aurora blk" x="672" y="212" width="72" height="72"></rect>
+  <rect class="b-sol" x="756" y="212" width="72" height="72" rx="36"></rect>
+  <rect class="b-mid blk" x="840" y="204" width="144" height="140"></rect>
+  <g class="ln" fill="none">
+    <line x1="552" y1="36" x2="624" y2="84"></line><line x1="624" y1="84" x2="708" y2="60"></line><line x1="708" y1="60" x2="768" y2="132"></line>
+    <line x1="624" y1="84" x2="600" y2="156"></line><line x1="600" y1="156" x2="588" y2="248"></line>
+    <line x1="768" y1="132" x2="708" y2="248"></line><line x1="768" y1="132" x2="792" y2="248"></line>
+    <line x1="768" y1="132" x2="864" y2="96"></line><line x1="864" y1="96" x2="924" y2="144"></line><line x1="792" y1="248" x2="900" y2="256"></line>
+  </g>
+  <g class="st">
+    <circle cx="552" cy="36" r="2.5"></circle><circle cx="624" cy="84" r="4"></circle><circle cx="708" cy="60" r="2.5"></circle><circle cx="768" cy="132" r="5"></circle>
+    <circle cx="600" cy="156" r="3"></circle><circle cx="588" cy="248" r="3"></circle><circle cx="900" cy="256" r="3"></circle>
+  </g>
+  <g class="st-ink"><circle cx="708" cy="248" r="3"></circle><circle cx="792" cy="248" r="3"></circle><circle cx="864" cy="96" r="3.5"></circle><circle cx="924" cy="144" r="2.5"></circle></g>
+</svg>
+<div class="words"><h1 class="name">Sirius</h1><p class="tag">Starlight on deep sky. Depth by parallax, state by star.</p></div>
+</div>
+</body>
+</html>

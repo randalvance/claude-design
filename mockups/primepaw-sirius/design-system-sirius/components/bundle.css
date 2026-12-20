@@ -1,0 +1,133 @@
+/* Sirius — component styles. Every value is a token from tokens.json (a token is --<its name>). */
+
+/* ---------- root and type ---------- */
+.si-root{position:relative;isolation:isolate;overflow:hidden;background:var(--sky-000);color:var(--starlight);font-family:var(--font-sans);font-size:15px;line-height:23px;-webkit-font-smoothing:antialiased;--px:0;--py:0;--sy:0}
+.si-root{color-scheme:dark;scrollbar-color:var(--sky-400) rgba(0,0,0,0)}
+.si-root *,.si-root *::before,.si-root *::after{box-sizing:border-box}
+.si-root *{scrollbar-width:thin}
+.si-root :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+.si-root :focus-visible{outline:2px solid var(--sirius);outline-offset:2px}
+.si-title{font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.15;margin:0;color:var(--starlight)}
+.si-display{font-family:var(--font-display);font-weight:400;font-size:40px;line-height:1.05;margin:0}
+.si-voice{font-family:var(--font-display);font-size:19px;line-height:28px;color:var(--starlight);margin:0}
+.si-label{font-family:var(--font-mono);font-size:11px;line-height:16px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dust)}
+.si-code{font-family:var(--font-mono);font-size:12.5px;line-height:18px}
+.si-chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12.5px;line-height:18px;color:var(--moonlight);background:var(--sky-200);border:1px solid var(--line);border-radius:var(--radius-sm);padding:1px 7px;white-space:nowrap}
+.si-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- the sky: three star layers that move by depth ---------- */
+.si-sky{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(1100px 520px at 78% -12%,var(--sirius-wash),rgba(0,0,0,0) 62%)}
+.si-layer{position:absolute;inset:-48px;transition:transform .7s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.si-layer.far{transform:translate3d(calc(var(--px) * -1 * var(--depth-far)),calc((var(--py) + var(--sy)) * -1 * var(--depth-far)),0)}
+.si-layer.mid{transform:translate3d(calc(var(--px) * -1 * var(--depth-mid)),calc((var(--py) + var(--sy)) * -1 * var(--depth-mid)),0)}
+.si-layer.near{transform:translate3d(calc(var(--px) * -1 * var(--depth-near)),calc((var(--py) + var(--sy)) * -1 * var(--depth-near)),0)}
+.si-s{position:absolute;width:1.5px;height:1.5px;border-radius:50%;background:var(--moonlight);opacity:.7}
+.si-layer.far .si-s.b{opacity:1;background:var(--starlight)}
+.si-layer.mid .si-s{width:2.5px;height:2.5px;background:var(--starlight);opacity:.9}
+.si-layer.near .si-s{width:3.5px;height:3.5px;background:var(--starlight);opacity:1;box-shadow:var(--halo)}
+.si-s.warm{background:var(--sol)}
+.si-s.cool{background:var(--sirius)}
+.si-s.red{background:var(--antares)}
+.si-s.tw{animation:si-twinkle 4.8s ease-in-out infinite}
+.si-fig{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.si-fig line{stroke:var(--constellation);stroke-width:1;opacity:.5}
+.si-fig circle{fill:var(--starlight)}
+@keyframes si-twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ---------- glass ---------- */
+.si-pane{background:var(--pane);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--pane-edge)}
+.si-card{background:var(--pane-raised);border:1px solid var(--line);border-radius:var(--radius-lg)}
+.si-card.is-wait{border-color:rgba(255,210,122,.5);box-shadow:var(--glow-sol)}
+.si-card.is-done{box-shadow:var(--glow-aurora);border-color:rgba(98,214,166,.45)}
+.si-card.is-fail{border-color:rgba(255,125,107,.4)}
+
+/* ---------- buttons: quiet by default, a light when primary ---------- */
+.si-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--radius-md);font-size:13px;line-height:19px;font-weight:600;color:var(--starlight);white-space:nowrap;text-decoration:none;transition:background .15s,box-shadow .2s,border-color .15s}
+.si-btn:hover{background:var(--sky-300);border-color:var(--constellation)}
+.si-btn:active{background:var(--sky-400)}
+.si-btn.is-light{background:var(--sirius);border-color:var(--sirius);color:var(--ink-on-light)}
+.si-btn.is-light:hover{background:var(--sirius-bright);box-shadow:var(--glow-sirius)}
+.si-btn.is-sol{background:var(--sol);border-color:var(--sol);color:var(--ink-on-light)}
+.si-btn.is-sol:hover{box-shadow:var(--glow-sol)}
+.si-btn.is-danger{color:var(--antares);border-color:rgba(255,125,107,.4)}
+.si-btn.is-danger:hover{background:var(--antares-wash)}
+.si-btn.is-on{background:var(--sirius-wash);border-color:var(--sirius);color:var(--sirius-bright)}
+.si-btn.is-sm{min-height:30px;padding:0 10px;font-size:12px}
+.si-btn svg,.si-ibtn svg{width:16px;height:16px;flex:none}
+.si-ibtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:var(--radius-pill);color:var(--moonlight);border:1px solid var(--line);transition:background .15s,color .15s,box-shadow .2s}
+.si-ibtn:hover{background:var(--sky-300);color:var(--starlight)}
+.si-ibtn.is-light{background:var(--sirius);border-color:var(--sirius);color:var(--ink-on-light)}
+.si-ibtn.is-light:hover{background:var(--sirius-bright);box-shadow:var(--glow-sirius)}
+.si-ibtn.is-dim{opacity:.55}
+
+/* ---------- the status star: state by colour AND by shape ---------- */
+.si-star{position:relative;display:inline-block;width:12px;height:12px;flex:none;color:var(--dust);filter:drop-shadow(0 0 3px currentColor)}
+.si-star::before{content:"";position:absolute;inset:0;background:currentColor;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.si-star.is-run{color:var(--sirius)}
+.si-star.is-run::before{animation:si-pulse 1.8s ease-in-out infinite}
+.si-star.is-wait{color:var(--sol)}
+.si-star.is-wait::after{content:"";position:absolute;inset:-3px;border:1px solid currentColor;border-radius:50%;opacity:.7}
+.si-star.is-fail{color:var(--antares)}
+.si-star.is-fail::before{transform:rotate(45deg)}
+.si-star.is-done{color:var(--aurora)}
+.si-star.is-done::before{clip-path:circle(34%)}
+.si-star.is-plan{color:var(--comet)}
+.si-star.is-plan::before{clip-path:polygon(50% 8%,92% 50%,50% 92%,8% 50%)}
+.si-star.is-idle::before{clip-path:none;background:none;border:1px solid currentColor;border-radius:50%;inset:2px}
+@keyframes si-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.62);opacity:.6}}
+
+.si-pill{display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 10px 0 8px;border-radius:var(--radius-pill);font-size:12px;line-height:16px;font-weight:600;white-space:nowrap;color:var(--moonlight);background:var(--sky-300);border:1px solid var(--line)}
+.si-pill.is-run{color:var(--sirius);background:var(--sirius-wash);border-color:rgba(169,200,255,.3)}
+.si-pill.is-wait{color:var(--sol);background:var(--sol-wash);border-color:rgba(255,210,122,.34)}
+.si-pill.is-fail{color:var(--antares);background:var(--antares-wash);border-color:rgba(255,125,107,.34)}
+.si-pill.is-done{color:var(--aurora);background:var(--aurora-wash);border-color:rgba(98,214,166,.3)}
+.si-pill.is-plan{color:var(--comet);background:var(--comet-wash);border-color:rgba(134,214,234,.3)}
+.si-pill .si-star.is-wait{margin:0 2px}
+.si-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:var(--radius-pill);background:var(--sol);color:var(--ink-on-light);font-size:11px;line-height:1;font-weight:700}
+
+/* ---------- constellation: steps as stars joined by lines ---------- */
+.si-const{display:inline-flex;align-items:center}
+.si-node{position:relative;width:7px;height:7px;border-radius:50%;flex:none;border:1px solid var(--dust);background:var(--sky-000)}
+.si-link{width:12px;height:1px;flex:none;background:var(--line-strong)}
+.si-node.is-past{background:var(--moonlight);border-color:var(--moonlight)}
+.si-link.is-past{background:var(--constellation)}
+.si-node.is-now{width:9px;height:9px;background:var(--sirius-bright);border-color:var(--sirius-bright);box-shadow:0 0 0 3px var(--sirius-wash),0 0 10px var(--sirius)}
+.si-node.is-now.is-wait{background:var(--sol);border-color:var(--sol);box-shadow:0 0 0 3px var(--sol-wash),0 0 10px var(--sol)}
+.si-node.is-now.is-fail{background:var(--antares);border-color:var(--antares);box-shadow:0 0 0 3px var(--antares-wash),0 0 10px var(--antares)}
+.si-node.is-now.is-plan{background:var(--comet);border-color:var(--comet);box-shadow:0 0 0 3px var(--comet-wash),0 0 10px var(--comet)}
+.si-node.is-now.is-done{background:var(--aurora);border-color:var(--aurora);box-shadow:0 0 0 3px var(--aurora-wash)}
+
+/* a trail: what happened, as a vertical constellation */
+.si-trail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.si-trail li{position:relative;display:grid;grid-template-columns:20px 100px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:34px;font-size:13px;color:var(--moonlight)}
+.si-trail li::before{content:"";position:absolute;left:9.5px;top:-17px;height:34px;width:1px;background:var(--constellation);opacity:.6}
+.si-trail li:first-child::before{display:none}
+.si-trail .si-node{justify-self:center;z-index:1}
+.si-trail time,.si-trail .tm{font-family:var(--font-mono);font-size:12px;color:var(--dust)}
+.si-trail .k{white-space:nowrap;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dust)}
+
+/* ---------- rows, fields, switch, slots ---------- */
+.si-row{position:relative;display:block;width:100%;padding:10px 12px;border-radius:var(--radius-md);border:1px solid rgba(0,0,0,0);transition:background .15s,border-color .15s}
+.si-row:hover{background:var(--sky-300)}
+.si-row.is-on{background:var(--sirius-wash);border-color:rgba(169,200,255,.3)}
+.si-field{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--sky-100);color:var(--dust)}
+.si-field:focus-within{border-color:var(--sirius);box-shadow:0 0 0 3px var(--sirius-wash)}
+.si-field input{flex:1;min-width:0;background:none;border:0;outline:0;font:inherit;font-size:13px;color:var(--starlight)}
+.si-field input::placeholder,.si-root textarea::placeholder{color:var(--dust);opacity:1}
+.si-field svg{width:15px;height:15px;flex:none}
+.si-switch{position:relative;display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 10px 0 8px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--dust)}
+.si-switch i{width:22px;height:12px;border-radius:var(--radius-pill);background:var(--sky-400);position:relative;flex:none}
+.si-switch i::after{content:"";position:absolute;top:2px;left:2px;width:8px;height:8px;border-radius:50%;background:var(--moonlight);transition:transform .2s}
+.si-switch[aria-checked="true"]{color:var(--sol);border-color:rgba(255,210,122,.5);background:var(--sol-wash)}
+.si-switch[aria-checked="true"] i{background:rgba(255,210,122,.3)}
+.si-switch[aria-checked="true"] i::after{transform:translateX(10px);background:var(--sol);box-shadow:0 0 8px var(--sol)}
+.si-slots{display:inline-flex;gap:6px;align-items:center}
+.si-slots i{width:8px;height:8px;border-radius:50%;background:var(--sky-400);flex:none}
+.si-slots i.on{background:var(--sirius-bright);box-shadow:0 0 8px var(--sirius)}
+.si-slots i.wait{background:var(--sol);box-shadow:0 0 8px var(--sol)}
+.si-slots i.fail{background:var(--antares)}
+
+@media (prefers-reduced-motion: reduce){
+  .si-layer{transition:none;transform:none !important}
+  .si-s.tw,.si-star.is-run::before{animation:none}
+}

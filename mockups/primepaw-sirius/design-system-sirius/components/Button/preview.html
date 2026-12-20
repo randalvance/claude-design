@@ -1,0 +1,32 @@
+<!-- @dsCard group="Actions" height=130 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%}
+body{background:var(--sky-000)}
+.stage{box-sizing:border-box;min-height:100%;padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.col{display:flex;flex-direction:column;gap:12px}
+.rowx{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+</style>
+</head>
+<body>
+
+<div class="si-root stage"><div class="rowx">
+  <button class="si-btn is-light">New thread</button>
+  <button class="si-btn is-sol">Answer</button>
+  <button class="si-btn">Open</button>
+  <button class="si-btn is-on" aria-pressed="true">Tasks</button>
+  <button class="si-btn is-danger">Close task</button>
+  <button class="si-btn is-sm">Use default</button>
+  <button class="si-ibtn" aria-label="Dictate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+  <button class="si-ibtn is-light" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+  <button class="si-switch" role="switch" aria-checked="false" onclick="this.setAttribute('aria-checked',this.getAttribute('aria-checked')!=='true')"><i></i>YOLO</button>
+  <button class="si-switch" role="switch" aria-checked="true" onclick="this.setAttribute('aria-checked',this.getAttribute('aria-checked')!=='true')"><i></i>YOLO</button>
+</div></div>
+
+</body>
+</html>
