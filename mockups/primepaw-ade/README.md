@@ -9,8 +9,8 @@ Live canvas: https://claude.ai/artifact/G6iQ8QSX3soGfDk3QTizBw
 
 ## Boards
 
-The canvas is laid out in six sections, in the order you would meet them: 1 · Home, 2 · Sessions, 3 · Action Center,
-4 · Factory: every factory, 5 · Factory: one factory, 6 · Workspaces. The table below is in the order the boards were made.
+The canvas is laid out in seven sections, in the order you would meet them: 1 · Home, 2 · Sessions, 3 · Action Center,
+4 · Factory: every factory, 5 · Factory: one factory, 6 · Workspaces, 7 · Kanban. The table below is in the order the boards were made.
 
 | File | Diorama source | What |
 |---|---|---|
@@ -36,6 +36,8 @@ The canvas is laid out in six sections, in the order you would meet them: 1 · H
 | `Workspaces.dc.html` | `DioramaWorkspaces.dc.html` | The workspaces list: one card each (linked folders, agents, facts, board, sessions running), Find, and New workspace, which opens the dialog below on this board too. |
 | `Workspace.dc.html` | `DioramaWorkspace.dc.html` | One workspace's edit page: name and colour, linked folders, extra context, its Kanban board, memory with pins and the 4 KB budget, and the agents, skills and MCP servers it may use. Static; it scrolls. |
 | `WorkspacesNew.dc.html`, `WorkspacesNewLocal.dc.html`, `WorkspacesNewCloning.dc.html` | `DioramaWorkspacesNew`, `…NewLocal`, `…NewCloning` | New workspace, the same board opened on three states: clone from GitHub (pick a repo; one already in use is greyed), a folder on this Mac (Choose folder steps through a git repo, a plain folder and one that is already a workspace, which blocks Create), and cloning held at 62% (Let it finish lands the new workspace first in the list). The name follows the repo or folder until you rewrite it. |
+| `Kanban.dc.html` | `DioramaKanban.dc.html` | The boards list: one card per board with its source (Local, Jira, GitHub), To do, Doing and Done counts, the workspaces that use it, and its sync state; a board with new cards upstream says so and offers Sync. Static. |
+| `KanbanBoard.dc.html` | `DioramaBoard.dc.html` | One board, Billing migration: five columns of cards (priority, epic, workspace, agent, a session at work or one that needs you, what blocks it) in place of the cork board and sticky notes, with the ORB-142 card open in a drawer (fields, description, note to the agent, sessions, links, history). Dependencies shows what blocks what; the drawer closes and the ORB-142 card reopens it. |
 | `atoms.css` | | The look of the `@primepaw/ui` parts the boards use (button, badge, status dot, avatar, entity icon, input, textarea, select, switch, tabs, tab strip, section, row, rail, kanban card and column), written on the system's tokens. |
 | `canvas.json` | | Canvas index (frames, order, the title note, the installed design system). |
 
