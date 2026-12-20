@@ -11,8 +11,8 @@ Live canvas: https://claude.ai/artifact/G6iQ8QSX3soGfDk3QTizBw
 
 The canvas is laid out in eleven sections, in the order you would meet them: 1 · Home, 2 · Sessions, 3 · Action Center,
 4 · Factory: every factory, 5 · Factory: one factory, 6 · Workspaces, 7 · Kanban, 8 · Workflows,
-9 · Memory, Artifacts, Idea board, Tasks, 10 · Settings, 11 · First run and loading. Notes (the `DioramaKnowledge*` boards) is not redrawn yet,
-and neither are the character sheets (`DioramaJarvis`, `DioramaPets`) or the old session-header study (`DioramaSessionTop`). The table below is in the order the boards were made.
+9 · Memory, Artifacts, Idea board, Tasks, 10 · Settings, 11 · First run and loading, 12 · Notes. Not redrawn: the character sheets
+(`DioramaJarvis`, `DioramaPets`) and the old session-header study (`DioramaSessionTop`). The table below is in the order the boards were made.
 
 | File | Diorama source | What |
 |---|---|---|
@@ -64,6 +64,8 @@ and neither are the character sheets (`DioramaJarvis`, `DioramaPets`) or the old
 | `SettingsMcp.dc.html` | `DioramaMCPs.dc.html` | Settings, MCP servers: every server in a table with its state, and the picked one beside it: what is wrong and the one button for it, connection, tools, who may use it, recent calls. Picking, filters, the switch and the fix button work. |
 | `Setup.dc.html`, `SetupRestored.dc.html` | `DioramaSetup.dc.html`, `DioramaSetupRestored.dc.html` | First run: six steps, the open one unfolded. Meet your Main Agent is the only required one; Create with no name shows the error, and each step can be done or skipped. The second board opens with a backup restored, so the first two are ticked. |
 | `Loading.dc.html` | `DioramaLoading.dc.html` | The state a page takes while it fetches, shown on Workspaces: placeholders in the shape of the cards and one line saying what is being fetched. Static. |
+| `Notes.dc.html`, `NotesRead.dc.html`, `NotesSource.dc.html`, `NotesAI.dc.html`, `NotesFocus.dc.html`, `NotesGraph.dc.html` | `DioramaKnowledge*.dc.html` | Notes, one page opened on six scenes: the note in blocks (Edit), Read, the Markdown Source with its front matter, Ask AI beside the note with an edit card to apply, the note maximized, and the graph. At the left the notes as a file tree with git marks and the tags in use; at the right the note's outline, parent, related, links and backlinks. Edit, Read and Source, Note and Graph, Ask AI, Maximize, and Apply, Discard and Undo on the AI's edit all work on every one of the six. Blocks show their grip and + on hover but do not drag; the graph is a fixed layout, not a live simulation; the image is a drawn stand-in. |
+| `NotesSetup.dc.html` | `DioramaKnowledgeSetup.dc.html` | The first visit: a folder on this Mac or a repo to clone, how often to commit and push, and Open Notes. The two choices, the cadences and the pull switch work. |
 | `atoms.css` | | The look of the `@primepaw/ui` parts the boards use (button, badge, status dot, avatar, entity icon, input, textarea, select, switch, tabs, tab strip, section, row, rail, kanban card and column), written on the system's tokens. |
 | `canvas.json` | | Canvas index (frames, order, the title note, the installed design system). |
 
