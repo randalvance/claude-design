@@ -5,6 +5,7 @@ Design work for several apps, kept in one place. Each app owns its screens; each
 ```
 design-systems/        one folder per system — tokens, brand book, component bundle, previews
   agent-teams/
+  primepaw/            tokens and fonts only; the source of truth is randalvance/honeypot
 apps/                  one folder per app — its screens, flows and app-specific notes
   agent-teams/
     screens/           interactive .dc.html artboards + canvas.json
@@ -28,6 +29,8 @@ animations/            motion studies (loaders, session states, light effects)
 | `apps/agent-teams/screens/` | 12 interactive screens: agent builder, session chat, team graph, swimlanes, skills, connectors, launcher, team space, board, 3 compaction studies | https://claude.ai/artifact/NaBZvNXBYvMsXdRmX34362 |
 | `mockups/agent-turn-capsules/` | Two directions for collapsing an agent's turn into one row; the capsule anatomy the system adopted | https://claude.ai/artifact/7984nwgZoW7KB1GmfjrwuF |
 | `mockups/primepaw/` | Primepaw, the chat app, as a paper diorama: app shell, Agents, Workspaces, Skills, Memory, MCP servers, Kanban + cork board and Background, each interactive in light and dark, plus the Kraft design system under `design-system-kraft/` | https://claude.ai/artifact/MLf5TQAHibwnnTJ7KyUvqm |
+| `design-systems/primepaw/` | Primepaw, the editor-themed system of `randalvance/honeypot` (five themes, Dark Modern default). Tokens, fonts and the brand book only, copied from `design-system/` there at `9af076e`; the component bundle stays in honeypot | https://claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF |
+| `mockups/primepaw-ade/` | Primepaw's chat and factory areas redrawn from the diorama in the honeypot Primepaw system, Dark Modern: chat shell, factory list, a factory's Tasks and Overview | https://claude.ai/artifact/G6iQ8QSX3soGfDk3QTizBw |
 | `animations/` | Chat loading indicators, session card states, aurora and signal-field light effects | — |
 
 `animations/*/_ds/meridian-exposure-design-system-*` is an older financial-dashboard system embedded by the canvas export; it belongs under `design-systems/meridian-exposure/` when it is next touched.
