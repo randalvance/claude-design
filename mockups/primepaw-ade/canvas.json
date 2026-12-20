@@ -200,6 +200,50 @@
       "h": 900,
       "title": "Factory page: Settings",
       "expand": "fill"
+    },
+    "Workspaces.dc.html": {
+      "x": 0,
+      "y": 7100,
+      "w": 1440,
+      "h": 900,
+      "title": "Workspaces",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Workspace.dc.html": {
+      "x": 1520,
+      "y": 7100,
+      "w": 1440,
+      "h": 900,
+      "title": "Workspaces: one workspace, edit",
+      "expand": "fill"
+    },
+    "WorkspacesNew.dc.html": {
+      "x": 3040,
+      "y": 7100,
+      "w": 1440,
+      "h": 900,
+      "title": "Workspaces: new, clone from GitHub",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "WorkspacesNewLocal.dc.html": {
+      "x": 4560,
+      "y": 7100,
+      "w": 1440,
+      "h": 900,
+      "title": "Workspaces: new, a folder on this Mac",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "WorkspacesNewCloning.dc.html": {
+      "x": 6080,
+      "y": 7100,
+      "w": 1440,
+      "h": 900,
+      "title": "Workspaces: new, cloning",
+      "expand": "fill",
+      "is_interactive": true
     }
   },
   "order": [
@@ -224,7 +268,12 @@
     "FactoryOverview.dc.html",
     "FactoryKanban.dc.html",
     "FactoryFloor.dc.html",
-    "FactorySettings.dc.html"
+    "FactorySettings.dc.html",
+    "Workspaces.dc.html",
+    "Workspace.dc.html",
+    "WorkspacesNew.dc.html",
+    "WorkspacesNewLocal.dc.html",
+    "WorkspacesNewCloning.dc.html"
   ],
   "notes": {
     "t1": {
@@ -273,6 +322,14 @@
       "w": 7680,
       "h": 1060,
       "name": "5 · Factory: one factory"
+    },
+    "workspaces": {
+      "kind": "section",
+      "x": -80,
+      "y": 7020,
+      "w": 7680,
+      "h": 1060,
+      "name": "6 · Workspaces"
     }
   },
   "designSystems": [

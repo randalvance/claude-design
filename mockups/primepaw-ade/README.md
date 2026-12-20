@@ -9,8 +9,8 @@ Live canvas: https://claude.ai/artifact/G6iQ8QSX3soGfDk3QTizBw
 
 ## Boards
 
-The canvas is laid out in five sections, in the order you would meet them: 1 · Home, 2 · Sessions, 3 · Action Center,
-4 · Factory: every factory, 5 · Factory: one factory. The table below is in the order the boards were made.
+The canvas is laid out in six sections, in the order you would meet them: 1 · Home, 2 · Sessions, 3 · Action Center,
+4 · Factory: every factory, 5 · Factory: one factory, 6 · Workspaces. The table below is in the order the boards were made.
 
 | File | Diorama source | What |
 |---|---|---|
@@ -33,6 +33,9 @@ The canvas is laid out in five sections, in the order you would meet them: 1 · 
 | `SessionApproval.dc.html` | `DioramaApproval.dc.html` | An approval in the ORB-272 session: the stub an earlier approval left, then an edit approval with its diff (Allow once, Allow edits for this session, Deny). Allow leaves a stub and the agent carries on; Deny leaves a stub and the agent says what that means; Undo brings the card back; YOLO approves a waiting approval. |
 | `SessionQuestion.dc.html` | `DioramaQuestion.dc.html` | Questions waiting in a dock above the composer (who asks, how many, Answer). Answer opens the sheet, a tab per question; a pick-one answer moves to the next tab; Submit once all three are answered leaves the answers in the thread and the agent carries on. |
 | `SessionCompact.dc.html` | `DioramaCompact.dc.html` | Compacting a long chat, redone without the flower press: a card with the context used falling from 184k to 42k of 200k and three steps ticking off, then a summary card that takes the earlier turns' place, with Show the 38 earlier turns. The composer's gauge follows. Held at 55%; Let it finish plays it and Compact again goes back. |
+| `Workspaces.dc.html` | `DioramaWorkspaces.dc.html` | The workspaces list: one card each (linked folders, agents, facts, board, sessions running), Find, and New workspace, which opens the dialog below on this board too. |
+| `Workspace.dc.html` | `DioramaWorkspace.dc.html` | One workspace's edit page: name and colour, linked folders, extra context, its Kanban board, memory with pins and the 4 KB budget, and the agents, skills and MCP servers it may use. Static; it scrolls. |
+| `WorkspacesNew.dc.html`, `WorkspacesNewLocal.dc.html`, `WorkspacesNewCloning.dc.html` | `DioramaWorkspacesNew`, `…NewLocal`, `…NewCloning` | New workspace, the same board opened on three states: clone from GitHub (pick a repo; one already in use is greyed), a folder on this Mac (Choose folder steps through a git repo, a plain folder and one that is already a workspace, which blocks Create), and cloning held at 62% (Let it finish lands the new workspace first in the list). The name follows the repo or folder until you rewrite it. |
 | `atoms.css` | | The look of the `@primepaw/ui` parts the boards use (button, badge, status dot, avatar, entity icon, input, textarea, select, switch, tabs, tab strip, section, row, rail, kanban card and column), written on the system's tokens. |
 | `canvas.json` | | Canvas index (frames, order, the title note, the installed design system). |
 
