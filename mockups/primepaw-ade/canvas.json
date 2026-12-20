@@ -314,6 +314,173 @@
       "title": "Workflows: a new one, drafted by Jarvis",
       "expand": "fill",
       "is_interactive": true
+    },
+    "HomeWaiting.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Home: one session waits, one failed",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "HomeYolo.dc.html": {
+      "x": 7600,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Home: YOLO on",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "HomeSession.dc.html": {
+      "x": 9120,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Home: a session, in place",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "HomeMeetCreated.dc.html": {
+      "x": 10640,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Home: the main agent, just created",
+      "expand": "fill"
+    },
+    "ActionCenterUnblock.dc.html": {
+      "x": 6080,
+      "y": 2840,
+      "w": 1440,
+      "h": 900,
+      "title": "Action Center: a blocked task, retried",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ActionCenterBusy.dc.html": {
+      "x": 7600,
+      "y": 2840,
+      "w": 1440,
+      "h": 900,
+      "title": "Action Center: a busy morning",
+      "expand": "fill"
+    },
+    "ActionCenterMany.dc.html": {
+      "x": 9120,
+      "y": 2840,
+      "w": 1440,
+      "h": 900,
+      "title": "Action Center: many of everything",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Memory.dc.html": {
+      "x": 0,
+      "y": 11360,
+      "w": 1440,
+      "h": 900,
+      "title": "Memory",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Artifacts.dc.html": {
+      "x": 1520,
+      "y": 11360,
+      "w": 1440,
+      "h": 900,
+      "title": "Artifacts",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Ideas.dc.html": {
+      "x": 3040,
+      "y": 11360,
+      "w": 1440,
+      "h": 900,
+      "title": "Idea board",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Tasks.dc.html": {
+      "x": 4560,
+      "y": 11360,
+      "w": 1440,
+      "h": 900,
+      "title": "Tasks",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SettingsAgents.dc.html": {
+      "x": 0,
+      "y": 12780,
+      "w": 1440,
+      "h": 900,
+      "title": "Settings: agents",
+      "expand": "fill"
+    },
+    "SettingsAgent.dc.html": {
+      "x": 1520,
+      "y": 12780,
+      "w": 1440,
+      "h": 900,
+      "title": "Settings: one agent",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SettingsSkills.dc.html": {
+      "x": 3040,
+      "y": 12780,
+      "w": 1440,
+      "h": 900,
+      "title": "Settings: skills",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SettingsSkill.dc.html": {
+      "x": 4560,
+      "y": 12780,
+      "w": 1440,
+      "h": 900,
+      "title": "Settings: one skill",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SettingsMcp.dc.html": {
+      "x": 6080,
+      "y": 12780,
+      "w": 1440,
+      "h": 900,
+      "title": "Settings: MCP servers",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Setup.dc.html": {
+      "x": 0,
+      "y": 14200,
+      "w": 1440,
+      "h": 900,
+      "title": "Setting up Primepaw",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SetupRestored.dc.html": {
+      "x": 1520,
+      "y": 14200,
+      "w": 1440,
+      "h": 900,
+      "title": "Setup: a backup restored",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Loading.dc.html": {
+      "x": 3040,
+      "y": 14200,
+      "w": 1440,
+      "h": 900,
+      "title": "Loading: a page while it fetches",
+      "expand": "fill"
     }
   },
   "order": [
@@ -351,7 +518,26 @@
     "WorkflowsEmpty.dc.html",
     "WorkflowEdit.dc.html",
     "WorkflowRun.dc.html",
-    "WorkflowNew.dc.html"
+    "WorkflowNew.dc.html",
+    "HomeWaiting.dc.html",
+    "HomeYolo.dc.html",
+    "HomeSession.dc.html",
+    "HomeMeetCreated.dc.html",
+    "ActionCenterUnblock.dc.html",
+    "ActionCenterBusy.dc.html",
+    "ActionCenterMany.dc.html",
+    "Memory.dc.html",
+    "Artifacts.dc.html",
+    "Ideas.dc.html",
+    "Tasks.dc.html",
+    "SettingsAgents.dc.html",
+    "SettingsAgent.dc.html",
+    "SettingsSkills.dc.html",
+    "SettingsSkill.dc.html",
+    "SettingsMcp.dc.html",
+    "Setup.dc.html",
+    "SetupRestored.dc.html",
+    "Loading.dc.html"
   ],
   "notes": {
     "t1": {
@@ -365,7 +551,7 @@
       "kind": "section",
       "x": -80,
       "y": -80,
-      "w": 6160,
+      "w": 12240,
       "h": 1060,
       "name": "1 · Home"
     },
@@ -381,7 +567,7 @@
       "kind": "section",
       "x": -80,
       "y": 2760,
-      "w": 6160,
+      "w": 10720,
       "h": 1060,
       "name": "3 · Action Center"
     },
@@ -424,6 +610,30 @@
       "w": 9200,
       "h": 1060,
       "name": "8 · Workflows"
+    },
+    "own": {
+      "kind": "section",
+      "x": -80,
+      "y": 11280,
+      "w": 6160,
+      "h": 1060,
+      "name": "9 · Memory, Artifacts, Idea board, Tasks"
+    },
+    "settings": {
+      "kind": "section",
+      "x": -80,
+      "y": 12700,
+      "w": 7680,
+      "h": 1060,
+      "name": "10 · Settings"
+    },
+    "firstrun": {
+      "kind": "section",
+      "x": -80,
+      "y": 14120,
+      "w": 4640,
+      "h": 1060,
+      "name": "11 · First run and loading"
     }
   },
   "designSystems": [

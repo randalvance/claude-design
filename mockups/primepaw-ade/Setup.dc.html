@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Setting up Primepaw</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/primepaw/tokens.css">
+<link rel="stylesheet" href="atoms.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+
+</style>
+</helmet>
+<div class="pp" style="display: flex; height: 100vh; min-height: 640px; overflow: hidden; background: var(--background)">
+<div class="scroll" style="flex: 1 1 0; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 680px; margin: 0 auto; padding: 24px 16px 24px">
+<header style="display: flex; align-items: center; gap: 14px"><span style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--radius-lg); background: var(--primary); color: var(--primary-foreground)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg></span>
+<div class="grow" style="display: flex; flex-direction: column"><h1 class="display">Set up Primepaw</h1><p class="mut">Six steps. Skip any but the second and come back to it in Settings.</p></div></header>
+<div style="display: flex; align-items: center; gap: 12px"><div role="img" aria-label="{{progSay}}" style="flex: 1 1 0; height: 6px; border-radius: 9999px; background: var(--secondary); overflow: hidden"><span style="display: block; height: 100%; width: {{pct}}; background: var(--primary); transition: width .2s"></span></div><span class="caption num mut">{{progSay}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><section style="border: 1px solid {{st.restore.border}}; border-radius: var(--radius-xl); background: var(--card)">
+<button aria-expanded="{{st.restore.open}}" onClick="{{st.restore.toggle}}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 16px; border: 0; background: none; color: var(--foreground); font: inherit; text-align: left; cursor: pointer">
+<span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 9999px; flex-shrink: 0; background: {{st.restore.cbg}}; border: 1px {{st.restore.cline}} {{st.restore.cring}}; color: {{st.restore.ctick}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<span class="grow" style="display: flex; flex-direction: column"><span class="body-medium">1. Restore a backup</span><span class="caption mut">Bring back your agents, workspaces and settings from another Mac.</span></span>
+<span class="caption mut">{{st.restore.status}}</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground); transition: transform .15s; transform: {{st.restore.chev}}"><path d="m6 9 6 6 6-6"></path></svg></button>
+<sc-if value="{{st.restore.open}}" hint-placeholder-val="{{false}}"><div style="padding: 4px 16px 16px 50px"><div style="display: flex; flex-direction: column; gap: 12px"><p class="mut">Primepaw keeps a backup in iCloud Drive once you turn it on. Restoring one brings back your agents, workspaces, skills and settings. Your code stays where it is.</p><div style="display: flex; gap: 8px"><button class="btn" onClick="{{st.restore.act}}">Choose a backup…</button><button class="btn ghost" onClick="{{st.restore.skip}}">Start fresh</button></div></div></div></sc-if>
+</section><section style="border: 1px solid {{st.meet.border}}; border-radius: var(--radius-xl); background: var(--card)">
+<button aria-expanded="{{st.meet.open}}" onClick="{{st.meet.toggle}}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 16px; border: 0; background: none; color: var(--foreground); font: inherit; text-align: left; cursor: pointer">
+<span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 9999px; flex-shrink: 0; background: {{st.meet.cbg}}; border: 1px {{st.meet.cline}} {{st.meet.cring}}; color: {{st.meet.ctick}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<span class="grow" style="display: flex; flex-direction: column"><span class="body-medium">2. Meet your Main Agent <span class="badge outline" style="margin-left: 6px">Required</span></span><span class="caption mut">The one agent you talk to. Required.</span></span>
+<span class="caption mut">{{st.meet.status}}</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground); transition: transform .15s; transform: {{st.meet.chev}}"><path d="m6 9 6 6 6-6"></path></svg></button>
+<sc-if value="{{st.meet.open}}" hint-placeholder-val="{{true}}"><div style="padding: 4px 16px 16px 50px"><div style="display: flex; flex-direction: column; gap: 14px">
+<p class="mut">One agent you talk to on Home. It starts work for you and never edits code itself. This is the only step that has to be done before Primepaw opens.</p>
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start">
+<span class="av md" aria-hidden="true" style="--c: var(--entity-{{color}}); width: 56px; height: 56px; font-size: 20px">{{initials}}</span>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="field"><label class="label" for="agent-name">Name</label><label class="input" style="border-color: {{nameBorder}}"><input id="agent-name" type="text" placeholder="Jarvis" value="{{name}}" onChange="{{setName}}" aria-invalid="{{invalid}}"></label>
+<sc-if value="{{invalid}}" hint-placeholder-val="{{false}}"><p class="caption" style="color: var(--destructive-foreground)">It needs a name.</p></sc-if></div>
+<div class="field"><span class="label">Avatar colour</span><div role="radiogroup" aria-label="Avatar colour" style="display: flex; gap: 6px"><button role="radio" aria-checked="{{c_blue.on}}" aria-label="blue" onClick="{{c_blue.pick}}" style="width: 24px; height: 24px; padding: 0; border: 0; border-radius: 9999px; background: var(--entity-blue); box-shadow: {{c_blue.ring}}; cursor: pointer"></button><button role="radio" aria-checked="{{c_cyan.on}}" aria-label="cyan" onClick="{{c_cyan.pick}}" style="width: 24px; height: 24px; padding: 0; border: 0; border-radius: 9999px; background: var(--entity-cyan); box-shadow: {{c_cyan.ring}}; cursor: pointer"></button><button role="radio" aria-checked="{{c_emerald.on}}" aria-label="emerald" onClick="{{c_emerald.pick}}" style="width: 24px; height: 24px; padding: 0; border: 0; border-radius: 9999px; background: var(--entity-emerald); box-shadow: {{c_emerald.ring}}; cursor: pointer"></button><button role="radio" aria-checked="{{c_yellow.on}}" aria-label="yellow" onClick="{{c_yellow.pick}}" style="width: 24px; height: 24px; padding: 0; border: 0; border-radius: 9999px; background: var(--entity-yellow); box-shadow: {{c_yellow.ring}}; cursor: pointer"></button><button role="radio" aria-checked="{{c_orange.on}}" aria-label="orange" onClick="{{c_orange.pick}}" style="width: 24px; height: 24px; padding: 0; border: 0; border-radius: 9999px; background: var(--entity-orange); box-shadow: {{c_orange.ring}}; cursor: pointer"></button><button role="radio" aria-checked="{{c_red.on}}" aria-label="red" onClick="{{c_red.pick}}" style="width: 24px; height: 24px; padding: 0; border: 0; border-radius: 9999px; background: var(--entity-red); box-shadow: {{c_red.ring}}; cursor: pointer"></button><button role="radio" aria-checked="{{c_pink.on}}" aria-label="pink" onClick="{{c_pink.pick}}" style="width: 24px; height: 24px; padding: 0; border: 0; border-radius: 9999px; background: var(--entity-pink); box-shadow: {{c_pink.ring}}; cursor: pointer"></button><button role="radio" aria-checked="{{c_purple.on}}" aria-label="purple" onClick="{{c_purple.pick}}" style="width: 24px; height: 24px; padding: 0; border: 0; border-radius: 9999px; background: var(--entity-purple); box-shadow: {{c_purple.ring}}; cursor: pointer"></button></div></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-lg)"><button class="switch" role="switch" aria-checked="{{useDefault}}" aria-label="Use the global default model" onClick="{{toggleDefault}}"><span></span></button><div class="grow" style="display: flex; flex-direction: column"><span class="body-medium">Use the global default model</span><span class="caption mut">{{modelSay}}</span></div></div>
+</div></div>
+<div style="display: flex; gap: 8px"><button class="btn" onClick="{{create}}">Create agent</button></div>
+</div></div></sc-if>
+</section><section style="border: 1px solid {{st.github.border}}; border-radius: var(--radius-xl); background: var(--card)">
+<button aria-expanded="{{st.github.open}}" onClick="{{st.github.toggle}}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 16px; border: 0; background: none; color: var(--foreground); font: inherit; text-align: left; cursor: pointer">
+<span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 9999px; flex-shrink: 0; background: {{st.github.cbg}}; border: 1px {{st.github.cline}} {{st.github.cring}}; color: {{st.github.ctick}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<span class="grow" style="display: flex; flex-direction: column"><span class="body-medium">3. Sign in to GitHub</span><span class="caption mut">So sessions can push branches and open pull requests.</span></span>
+<span class="caption mut">{{st.github.status}}</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground); transition: transform .15s; transform: {{st.github.chev}}"><path d="m6 9 6 6 6-6"></path></svg></button>
+<sc-if value="{{st.github.open}}" hint-placeholder-val="{{false}}"><div style="padding: 4px 16px 16px 50px"><div style="display: flex; flex-direction: column; gap: 12px"><p class="mut">Sessions push their branches and open pull requests as you. Sign in once and Primepaw keeps the token in your keychain.</p><div style="display: flex; gap: 8px"><button class="btn" onClick="{{st.github.act}}">Sign in with GitHub</button><button class="btn ghost" onClick="{{st.github.skip}}">Later</button></div></div></div></sc-if>
+</section><section style="border: 1px solid {{st.kb.border}}; border-radius: var(--radius-xl); background: var(--card)">
+<button aria-expanded="{{st.kb.open}}" onClick="{{st.kb.toggle}}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 16px; border: 0; background: none; color: var(--foreground); font: inherit; text-align: left; cursor: pointer">
+<span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 9999px; flex-shrink: 0; background: {{st.kb.cbg}}; border: 1px {{st.kb.cline}} {{st.kb.cring}}; color: {{st.kb.ctick}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<span class="grow" style="display: flex; flex-direction: column"><span class="body-medium">4. Bring your notes</span><span class="caption mut">Your notes, as Markdown in a git repo.</span></span>
+<span class="caption mut">{{st.kb.status}}</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground); transition: transform .15s; transform: {{st.kb.chev}}"><path d="m6 9 6 6 6-6"></path></svg></button>
+<sc-if value="{{st.kb.open}}" hint-placeholder-val="{{false}}"><div style="padding: 4px 16px 16px 50px"><div style="display: flex; flex-direction: column; gap: 12px"><p class="mut">Notes are a folder of Markdown files in git. Clone the one your team keeps, or start one in a folder on this Mac.</p><div style="display: flex; gap: 8px"><button class="btn" onClick="{{st.kb.act}}">Set up your notes</button><button class="btn ghost" onClick="{{st.kb.skip}}">Later</button></div></div></div></sc-if>
+</section><section style="border: 1px solid {{st.ona.border}}; border-radius: var(--radius-xl); background: var(--card)">
+<button aria-expanded="{{st.ona.open}}" onClick="{{st.ona.toggle}}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 16px; border: 0; background: none; color: var(--foreground); font: inherit; text-align: left; cursor: pointer">
+<span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 9999px; flex-shrink: 0; background: {{st.ona.cbg}}; border: 1px {{st.ona.cline}} {{st.ona.cring}}; color: {{st.ona.ctick}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<span class="grow" style="display: flex; flex-direction: column"><span class="body-medium">5. Sign in to Ona</span><span class="caption mut">Cloud environments for sessions that run off this Mac.</span></span>
+<span class="caption mut">{{st.ona.status}}</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground); transition: transform .15s; transform: {{st.ona.chev}}"><path d="m6 9 6 6 6-6"></path></svg></button>
+<sc-if value="{{st.ona.open}}" hint-placeholder-val="{{false}}"><div style="padding: 4px 16px 16px 50px"><div style="display: flex; flex-direction: column; gap: 12px"><p class="mut">With Ona a session can run in a cloud environment instead of a worktree here, so your laptop can close. Sign in to connect your organisation.</p><div style="display: flex; gap: 8px"><button class="btn" onClick="{{st.ona.act}}">Sign in to Ona</button><button class="btn ghost" onClick="{{st.ona.skip}}">Later</button></div></div></div></sc-if>
+</section><section style="border: 1px solid {{st.mcps.border}}; border-radius: var(--radius-xl); background: var(--card)">
+<button aria-expanded="{{st.mcps.open}}" onClick="{{st.mcps.toggle}}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 16px; border: 0; background: none; color: var(--foreground); font: inherit; text-align: left; cursor: pointer">
+<span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 9999px; flex-shrink: 0; background: {{st.mcps.cbg}}; border: 1px {{st.mcps.cline}} {{st.mcps.cring}}; color: {{st.mcps.ctick}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<span class="grow" style="display: flex; flex-direction: column"><span class="body-medium">6. Set up MCPs</span><span class="caption mut">Tools your agents can call: Slack, Linear, the browser.</span></span>
+<span class="caption mut">{{st.mcps.status}}</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground); transition: transform .15s; transform: {{st.mcps.chev}}"><path d="m6 9 6 6 6-6"></path></svg></button>
+<sc-if value="{{st.mcps.open}}" hint-placeholder-val="{{false}}"><div style="padding: 4px 16px 16px 50px"><div style="display: flex; flex-direction: column; gap: 12px"><p class="mut">MCP servers give agents tools beyond the code: your issue tracker, chat, a browser. Add the ones you use; each asks for its own sign-in.</p><div style="display: flex; gap: 8px"><button class="btn" onClick="{{st.mcps.act}}">Add servers</button><button class="btn ghost" onClick="{{st.mcps.skip}}">Later</button></div></div></div></sc-if>
+</section></div>
+<footer style="display: flex; align-items: center; gap: 12px"><span class="caption mut grow">{{footSay}}</span><a class="btn" href="HomeMeetCreated.dc.html" aria-disabled="{{locked}}" style="color: var(--primary-foreground); text-decoration: none; opacity: {{openFade}}">Open Primepaw<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></footer>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const STEPS = [{"id": "restore", "done": "restored from Randal’s MacBook Pro"}, {"id": "meet", "done": ""}, {"id": "github", "done": "signed in as randal"}, {"id": "kb", "done": "cloned team/notes"}, {"id": "ona", "done": "signed in"}, {"id": "mcps", "done": "3 servers added"}], COLORS = ["blue", "cyan", "emerald", "yellow", "orange", "red", "pink", "purple"], RESTORED = false;
+class Component extends DCLogic {
+  state = { open: RESTORED ? 'github' : 'meet', name: RESTORED ? 'Jarvis' : '', color: 'red', useDefault: true, err: false,
+    status: RESTORED ? { restore: { done: true, text: STEPS[0].done }, meet: { done: true, text: 'Jarvis came with your backup' } } : { restore: { done: false, text: 'skipped' } } };
+  renderVals() {
+    const s = this.state, ids = STEPS.map((x) => x.id), out = { st: {} };
+    const nextOpen = (id, status) => { const rest = ids.slice(ids.indexOf(id) + 1).find((k) => !status[k]); return rest || null; };
+    const mark = (id, v) => { const status = { ...s.status, [id]: v }; this.setState({ status, open: nextOpen(id, status) }); };
+    for (const x of STEPS) {
+      const st = s.status[x.id], done = !!(st && st.done), skipped = !!(st && !st.done), open = s.open === x.id;
+      out.st[x.id] = { open, done, status: st ? st.text : '', border: open ? 'color-mix(in oklab, var(--ring) 60%, var(--border))' : 'var(--border)', chev: open ? 'rotate(180deg)' : 'none',
+        cbg: done ? 'var(--success)' : 'transparent', cring: done ? 'var(--success)' : 'var(--input)', cline: skipped ? 'dashed' : 'solid', ctick: done ? '#fff' : 'transparent',
+        toggle: () => this.setState({ open: open ? null : x.id }), act: () => mark(x.id, { done: true, text: x.done }), skip: () => mark(x.id, { done: false, text: 'skipped' }) };
+    }
+    for (const c of COLORS) out['c_' + c] = { on: s.color === c, pick: () => this.setState({ color: c }), ring: s.color === c ? '0 0 0 2px var(--card), 0 0 0 4px var(--ring)' : 'none' };
+    const name = s.name.trim(), n = ids.filter((k) => s.status[k] && s.status[k].done).length, met = !!(s.status.meet && s.status.meet.done);
+    return { ...out, name: s.name, color: s.color, initials: (name || 'Jarvis').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase(), invalid: s.err, nameBorder: s.err ? 'var(--destructive)' : 'var(--input)',
+      useDefault: s.useDefault, modelSay: s.useDefault ? 'Claude Sonnet 5.5 from Anthropic' : 'Off: pick a provider and a model in Settings after this',
+      setName: (e) => this.setState({ name: e.target.value, err: false }), toggleDefault: () => this.setState({ useDefault: !s.useDefault }),
+      create: () => { if (name) mark('meet', { done: true, text: name + ' is ready' }); else this.setState({ err: true }); },
+      progSay: n + ' of 6 done', pct: Math.round(n / 6 * 100) + '%', locked: !met, openFade: met ? 1 : 0.5,
+      footSay: met ? 'You can do the rest later, from Settings.' : 'Create your main agent to open Primepaw.' };
+  }
+}
+</script>
+</body>
+</html>
