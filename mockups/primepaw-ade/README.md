@@ -9,8 +9,8 @@ Live canvas: https://claude.ai/artifact/G6iQ8QSX3soGfDk3QTizBw
 
 ## Boards
 
-The canvas is laid out in seven sections, in the order you would meet them: 1 · Home, 2 · Sessions, 3 · Action Center,
-4 · Factory: every factory, 5 · Factory: one factory, 6 · Workspaces, 7 · Kanban. The table below is in the order the boards were made.
+The canvas is laid out in eight sections, in the order you would meet them: 1 · Home, 2 · Sessions, 3 · Action Center,
+4 · Factory: every factory, 5 · Factory: one factory, 6 · Workspaces, 7 · Kanban, 8 · Workflows. The table below is in the order the boards were made.
 
 | File | Diorama source | What |
 |---|---|---|
@@ -38,6 +38,12 @@ The canvas is laid out in seven sections, in the order you would meet them: 1 ·
 | `WorkspacesNew.dc.html`, `WorkspacesNewLocal.dc.html`, `WorkspacesNewCloning.dc.html` | `DioramaWorkspacesNew`, `…NewLocal`, `…NewCloning` | New workspace, the same board opened on three states: clone from GitHub (pick a repo; one already in use is greyed), a folder on this Mac (Choose folder steps through a git repo, a plain folder and one that is already a workspace, which blocks Create), and cloning held at 62% (Let it finish lands the new workspace first in the list). The name follows the repo or folder until you rewrite it. |
 | `Kanban.dc.html` | `DioramaKanban.dc.html` | The boards list: one card per board with its source (Local, Jira, GitHub), To do, Doing and Done counts, the workspaces that use it, and its sync state; a board with new cards upstream says so and offers Sync. Static. |
 | `KanbanBoard.dc.html` | `DioramaBoard.dc.html` | One board, Billing migration: five columns of cards (priority, epic, workspace, agent, a session at work or one that needs you, what blocks it) in place of the cork board and sticky notes, with the ORB-142 card open in a drawer (fields, description, note to the agent, sessions, links, history). Dependencies shows what blocks what; the drawer closes and the ORB-142 card reopens it. |
+| `Workflows.dc.html` | `DioramaWorkflows.dc.html` | The workflows list: nine workflows grouped by Needs you, Running now, On a schedule, On an event and Paused, each row with its past and coming runs on a four-day lane with a now line; the failed one is open in the panel beside it with its trigger, steps and last runs. The on switch works and Run again runs it to Done. |
+| `WorkflowsSteps.dc.html` | `DioramaWorkflows.dc.html` | The same list with Triage new issues open: a workflow of several steps and two agents. |
+| `WorkflowsEmpty.dc.html` | `DioramaWorkflows.dc.html` | No workflows yet: describe one for Jarvis to draft, or start from a template. Static. |
+| `WorkflowEdit.dc.html` | `DioramaWorkflowEdit.dc.html` | The editor for Triage new issues: the trigger, steps, a decision that splits into a yes and a no lane, and the end, as cards down a line; the picked card's settings beside it (who does it, what to do, what it gets, tools, before it posts, if it fails). Any card can be picked; the two choice rows can be set. |
+| `WorkflowRun.dc.html` | `DioramaWorkflowEdit.dc.html` | The same flow as a run on issue #419: each card says what came out, the lane not taken is marked, and the reply step waits on you with its draft, Approve and post, Edit and Don’t post, and its log. Approve, Don’t post and Undo work. |
+| `WorkflowNew.dc.html` | `DioramaWorkflowEdit.dc.html` | A new workflow Jarvis drafted from one sentence, Nightly changelog: not saved, switched off, with the schedule trigger open. Cards can be picked. |
 | `atoms.css` | | The look of the `@primepaw/ui` parts the boards use (button, badge, status dot, avatar, entity icon, input, textarea, select, switch, tabs, tab strip, section, row, rail, kanban card and column), written on the system's tokens. |
 | `canvas.json` | | Canvas index (frames, order, the title note, the installed design system). |
 
