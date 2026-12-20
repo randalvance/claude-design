@@ -98,3 +98,25 @@
 .rail .n.warn { background: var(--warning); color: #1f1f1f; }
 .codebox { border-radius: var(--radius-md); background: color-mix(in oklab, var(--muted) 50%, transparent); padding: 8px 10px; font: 400 12px/16px var(--font-mono); color: var(--syntax-foreground); overflow-x: auto; white-space: pre; }
 .scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--secondary) transparent; }
+
+/* Fields: label, textarea, select trigger, small input */
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.label { font: 500 12px/16px var(--font-sans); color: var(--foreground); }
+.textarea { display: block; width: 100%; min-height: 64px; padding: 8px 10px; border: 1px solid var(--input); border-radius: var(--radius-lg); background: color-mix(in oklab, var(--input-fill) 30%, transparent); color: var(--foreground); font: 400 14px/20px var(--font-sans); resize: vertical; outline: none; }
+.select { display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; height: var(--control-md); width: 100%; padding: 0 8px 0 10px; border: 1px solid var(--input); border-radius: var(--radius-lg); background: color-mix(in oklab, var(--input-fill) 30%, transparent); color: var(--foreground); font: 400 14px/20px var(--font-sans); white-space: nowrap; }
+.select svg.i { color: var(--muted-foreground); }
+.select.sm, .input.sm { height: var(--control-sm); font-size: 12.8px; line-height: 16px; }
+.input.sm { padding: 2px 8px; }
+.input.sm input { font-size: 12.8px; line-height: 16px; }
+
+/* TabStrip: editor tabs on the sidebar colour, the open one on the canvas colour under a primary line */
+.tabstrip { display: flex; height: 36px; flex-shrink: 0; background: var(--sidebar); box-shadow: inset 0 -1px 0 var(--border); }
+.ts-tab { display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 12px; border: 0; border-right: 1px solid var(--border); background: none; color: var(--muted-foreground); font: 400 13px/18px var(--font-sans); white-space: nowrap; }
+.ts-tab:hover { color: var(--foreground); }
+.ts-tab[aria-selected="true"] { background: var(--background); color: var(--foreground); box-shadow: inset 0 1px 0 var(--primary); }
+.ts-tab svg.i { width: 14px; height: 14px; }
+
+/* KanbanCard and KanbanColumn */
+.kcol { display: flex; flex-direction: column; width: var(--kanban-column); flex-shrink: 0; border: 1px solid var(--border); border-radius: var(--radius-xl); background: color-mix(in oklab, var(--muted) 40%, transparent); }
+.kcard { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow-xs); cursor: grab; transition: border-color .15s; }
+.kcard:hover { border-color: color-mix(in oklab, var(--ring) 50%, transparent); }

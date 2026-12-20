@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sessions: side panel</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/primepaw/tokens.css">
+<link rel="stylesheet" href="atoms.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+
+</style>
+</helmet>
+<div class="pp" style="display: flex; height: 100vh; min-height: 640px; overflow: hidden">
+<nav class="rail" aria-label="Primepaw">
+<span title="Primepaw" style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-bottom: 8px; border-radius: var(--radius-lg); background: var(--primary); color: var(--primary-foreground)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg></span>
+<button class="btn ghost icon" title="Action Center" aria-label="Action Center, 6"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"></path></svg><span class="n warn">6</span></button>
+<button class="btn ghost icon on" title="Sessions" aria-label="Sessions, 1" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg><span class="n ">1</span></button>
+<button class="btn ghost icon" title="Workspaces" aria-label="Workspaces"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></button>
+<button class="btn ghost icon" title="Memory" aria-label="Memory"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V5"></path><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"></path><path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294"></path><path d="M17.996 5.125a4 4 0 0 1 2.526 5.77"></path><path d="M18 18a4 4 0 0 0 2-7.465"></path><path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517"></path><path d="M6 18a4 4 0 0 1-2-7.465"></path><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"></path></svg></button>
+<button class="btn ghost icon" title="Notes" aria-label="Notes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path></svg></button>
+<button class="btn ghost icon" title="Artifacts" aria-label="Artifacts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg></button>
+<button class="btn ghost icon" title="Workflows" aria-label="Workflows"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"></path><circle cx="18" cy="19" r="3"></circle><circle cx="6" cy="5" r="3"></circle></svg></button>
+<button class="btn ghost icon" title="Idea board" aria-label="Idea board"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg></button>
+<button class="btn ghost icon" title="Tasks" aria-label="Tasks"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><rect x="3" y="4" width="6" height="6" rx="1"></rect></svg></button>
+<button class="btn ghost icon" title="Kanban" aria-label="Kanban"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 7v7"></path><path d="M12 7v4"></path><path d="M16 7v9"></path></svg></button>
+<button class="btn ghost icon" title="Factory" aria-label="Factory"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16h.01"></path><path d="M16 16h.01"></path><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"></path><path d="M8 16h.01"></path></svg></button>
+<button class="btn ghost icon" title="PRs" aria-label="PRs, 7"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg><span class="n ">7</span></button>
+<span style="flex: 1 1 0"></span>
+<button class="btn ghost icon" title="Settings" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+<span class="av md" title="Randal" style="--c: var(--entity-slate); margin-top: 4px">RC</span>
+</nav>
+<aside aria-label="Sessions" style="display: flex; flex-direction: column; width: 304px; flex-shrink: 0; background: var(--sidebar); border-right: 1px solid var(--sidebar-border)">
+<header style="display: flex; align-items: center; gap: 8px; height: var(--header-height); padding: 0 12px; flex-shrink: 0">
+<h2 class="section-title">Sessions</h2><span class="badge secondary count">23</span><span class="grow"></span>
+<button class="btn sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>New session</button>
+</header>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 8px; flex-shrink: 0">
+<label class="input"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input type="search" placeholder="Search sessions…" aria-label="Search sessions"></label>
+<div class="tabs sm" role="tablist" aria-label="Filter sessions" style="width: 100%">
+<button class="tab" role="tab" aria-selected="true" style="flex: 1 1 0">All</button>
+<button class="tab" role="tab" aria-selected="false" style="flex: 1 1 0">Active <span class="num">7</span></button>
+<button class="tab" role="tab" aria-selected="false" style="flex: 1 1 0">Needs you <span class="num">1</span></button>
+</div>
+</div>
+<div class="scroll" style="flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 4px 8px 12px">
+<section aria-label="Lighthouse Web" style="display: flex; flex-direction: column; gap: 2px">
+<button class="row" aria-expanded="true" style="color: var(--foreground)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground)"><path d="m6 9 6 6 6-6"></path></svg><span class="ent" style="--c: var(--entity-emerald)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></span><span class="caption-medium grow trunc">Lighthouse Web</span><span class="caption num mut">5</span></button>
+<div style="padding-left: 22px"><button class="row"><span class="dot running" role="img" aria-label="Running"></span><span class="grow trunc">nightly digest: curator drafts the changelog</span><span class="caption num mut">22:21</span></button></div>
+<div style="display: flex; flex-direction: column; gap: 2px; margin-left: 33px; padding-left: 8px; border-left: 1px solid var(--border)"><button class="row"><span class="dot done" role="img" aria-label="Done"></span><span class="grow trunc">Collect merged PRs since Monday</span><span class="caption num mut">3:12</span></button><button class="row"><span class="dot running" role="img" aria-label="Running"></span><span class="grow trunc">Draft changelog entries</span><span class="caption num mut">6:40</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot running" role="img" aria-label="Running"></span><span class="grow trunc">Rebase feature onto main and release-2.4</span><span class="caption num mut">4:55</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Issue Creator</span><span class="caption num mut">6h 06m</span></button></div>
+</section>
+<section aria-label="Orbit Billing" style="display: flex; flex-direction: column; gap: 2px">
+<button class="row" aria-expanded="true" style="color: var(--foreground)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground)"><path d="m6 9 6 6 6-6"></path></svg><span class="ent" style="--c: var(--entity-pink)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></span><span class="caption-medium grow trunc">Orbit Billing</span><span class="dot needs" role="img" aria-label="Needs your input"></span><span class="caption num mut">15</span></button>
+<div style="padding-left: 22px"><button class="row" aria-current="true"><span class="dot running" role="img" aria-label="Running"></span><span class="grow trunc">Sticky checkout sessions</span><span class="caption num mut">2h 33m</span></button></div>
+<div style="display: flex; flex-direction: column; gap: 2px; margin-left: 33px; padding-left: 8px; border-left: 1px solid var(--border)"><button class="row"><span class="dot running" role="img" aria-label="Running"></span><span class="grow trunc">Pin the session cookie</span><span class="caption num mut">41:07</span></button><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Checkout load test</span><span class="caption num mut">18:22</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot needs" role="img" aria-label="Needs your input"></span><span class="grow trunc">ORB-272 - Browser telemetry</span><span class="badge warning count" title="Waiting on you">1</span><span class="caption num mut">1h 53m</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Ticket triage</span><span class="caption num mut">1:40</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Generate app icon</span><span class="caption num mut">2:50</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Filter invoices by date and correlate with refunds</span><span class="caption num mut">1:02</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot done" role="img" aria-label="Done"></span><span class="grow trunc">Move worker pool to private subnets</span><span class="caption num mut">0:34</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Fill in access-request roles</span><span class="caption num mut">2h 56m</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Onboarding form autofill</span><span class="caption num mut">45:40</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Cross-tenant access audit</span><span class="caption num mut">46:18</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Not started" style="background: none; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--muted-foreground) 50%, transparent)"></span><span class="grow trunc">Find recent ORB-prefixed pull requests</span><span class="caption mut">new</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Not started" style="background: none; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--muted-foreground) 50%, transparent)"></span><span class="grow trunc">Guardrails check</span><span class="caption mut">new</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Not started" style="background: none; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--muted-foreground) 50%, transparent)"></span><span class="grow trunc">Is stale PR ORB-205 still relevant</span><span class="caption mut">new</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Not started" style="background: none; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--muted-foreground) 50%, transparent)"></span><span class="grow trunc">Support answers draft</span><span class="caption mut">new</span></button></div>
+</section>
+<section aria-label="Fleet Infra Deploy" style="display: flex; flex-direction: column; gap: 2px">
+<button class="row" aria-expanded="true" style="color: var(--foreground)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground)"><path d="m6 9 6 6 6-6"></path></svg><span class="ent" style="--c: var(--entity-orange)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></span><span class="caption-medium grow trunc">Fleet Infra Deploy</span><span class="caption num mut">2</span></button>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Update image digest</span><span class="caption num mut">29:03</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot running" role="img" aria-label="Running"></span><span class="grow trunc">Find and move preprod images</span><span class="caption num mut">31:15</span></button></div>
+</section>
+<section aria-label="Fleet Infra Terraform" style="display: flex; flex-direction: column; gap: 2px">
+<button class="row" aria-expanded="true" style="color: var(--foreground)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground)"><path d="m6 9 6 6 6-6"></path></svg><span class="ent" style="--c: var(--entity-slate)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></span><span class="caption-medium grow trunc">Fleet Infra Terraform</span><span class="caption num mut">1</span></button>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Plan private endpoint module</span><span class="caption num mut">12:08</span></button></div>
+</section>
+</div>
+</aside>
+<div style="display: flex; flex-direction: column; flex: 1 1 0; min-width: 0">
+<header style="display: flex; align-items: center; gap: 8px; height: var(--header-height); padding: 0 12px; border-bottom: 1px solid var(--border); flex-shrink: 0">
+<span class="av md" title="Implementer" style="--c: var(--entity-blue)">I<span class="dot running"></span></span>
+<h1 class="body-medium trunc" style="margin-left: 4px">Sticky checkout sessions</h1>
+<span class="badge outline" title="Harness">Claude</span>
+<span class="caption mut trunc">Orchestrator · Orbit Billing</span>
+<span class="grow"></span>
+<div style="display: flex; align-items: center; gap: 2px"><button class="btn ghost sm mutfg" title="Todos" aria-label="Todos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><rect x="3" y="4" width="6" height="6" rx="1"></rect></svg><span class="num">2</span></button><button class="btn ghost sm mutfg icon" title="Terminal" aria-label="Terminal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg></button><button class="btn ghost sm mutfg" title="Pull requests" aria-label="Pull requests"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg><span class="num">2</span></button><button class="btn ghost sm {{artCls}}" title="Artifacts" aria-label="Artifacts" aria-pressed="{{artOpen}}" onClick="{{artToggle}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg><span class="num">3</span></button><button class="btn ghost sm mutfg icon" title="Files" aria-label="Files"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"></path><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"></path><path d="M3 5a2 2 0 0 0 2 2h3"></path><path d="M3 3v13a2 2 0 0 0 2 2h3"></path></svg></button><button class="btn ghost sm mutfg" title="Git changes" aria-label="Git changes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><path d="M11 18H8a2 2 0 0 1-2-2V9"></path></svg><span class="num">4</span></button><button class="btn ghost sm mutfg" title="Background tasks" aria-label="Background tasks"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><span class="num">2</span></button><button class="btn ghost sm icon {{padCls}}" title="Side chat" aria-label="Side chat" aria-pressed="{{padOpen}}" onClick="{{padToggle}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path><path d="M7 11h10"></path><path d="M7 15h6"></path><path d="M7 7h8"></path></svg></button></div>
+<span aria-hidden="true" style="width: 1px; height: 20px; background: var(--border); margin: 0 4px"></span>
+<button class="btn outline sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>Done</button>
+<button class="btn ghost icon sm mutfg" aria-label="More"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+</header>
+<div style="display: flex; flex: 1 1 0; min-height: 0">
+<main style="display: flex; flex-direction: column; flex: 1 1 0; min-width: 0">
+<div class="scroll" style="flex: 1 1 0; min-height: 0">
+<div style="display: flex; flex-direction: column; gap: var(--space-6); max-width: var(--content-thread); margin: 0 auto; padding: 24px 16px">
+<div style="margin-left: auto; max-width: 85%; padding: 12px 16px; border-radius: var(--radius-lg); background: var(--secondary)">Turn on sticky sessions for checkout so a half-finished cart survives a deploy. Write the rollout plan first.</div>
+<button class="row" aria-expanded="false" style="min-height: 36px; padding: 6px 10px; border-color: var(--border); color: var(--foreground); font-size: 14px; line-height: 20px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground)"><path d="m9 18 6-6-6-6"></path></svg><span class="body-medium">Worked for 4:12</span><span class="caption mut trunc">7 LLM calls · 9 tool calls</span><span class="grow"></span><span aria-hidden="true" style="display: inline-flex; gap: 3px; align-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--chart-4)"></span><span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--chart-1)"></span><span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--chart-1)"></span><span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--chart-3)"></span><span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--chart-2)"></span><span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--chart-2)"></span><span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--chart-3)"></span></span></button>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px"><span class="av " title="Implementer" style="--c: var(--entity-blue)">I</span><span class="caption-medium mut">Implementer</span></div>
+<p>Sticky checkout sessions are enabled on the load balancer with a 12h cookie. The plan and the Terraform change are in Artifacts, and the health page shows both zones.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button class="btn outline sm" onClick="{{pickDoc}}" style="height: auto; padding: 6px 10px; gap: 8px; text-align: left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted-foreground)"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span style="display: flex; flex-direction: column"><span class="caption-medium">Rollout plan</span><span class="caption mut" style="font-weight: 400">Markdown · v2</span></span></button>
+<button class="btn outline sm" onClick="{{pickCode}}" style="height: auto; padding: 6px 10px; gap: 8px; text-align: left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted-foreground)"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 12.5 8 15l2 2.5"></path><path d="m14 12.5 2 2.5-2 2.5"></path></svg><span style="display: flex; flex-direction: column"><span class="caption-medium">sticky_cookie.tf</span><span class="caption mut" style="font-weight: 400">Terraform · 3 lines</span></span></button>
+<button class="btn outline sm" onClick="{{pickPage}}" style="height: auto; padding: 6px 10px; gap: 8px; text-align: left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted-foreground)"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M14 4v4"></path><path d="M18 4v4"></path><path d="M2 8h20"></path></svg><span style="display: flex; flex-direction: column"><span class="caption-medium">Health page</span><span class="caption mut" style="font-weight: 400">Web page</span></span></button>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-md)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground)"><path d="m9 18 6-6-6-6"></path></svg><svg class="i spin" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--info)"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg><span class="body-medium shimmer trunc">Verifying the health check in both zones…</span><span class="grow"></span><span class="caption num mut">2h 33m</span></div>
+</div>
+</div>
+<div style="padding: 0 16px 16px; flex-shrink: 0">
+<form style="display: flex; flex-direction: column; max-width: var(--content-thread); margin: 0 auto; border: 1px solid var(--input); border-radius: var(--radius-2xl); background: color-mix(in oklab, var(--input-fill) 30%, transparent); box-shadow: var(--shadow-sm)">
+<textarea class="composer" rows="2" aria-label="Message" placeholder="Reply, or say what to do next…" style="display: block; width: 100%; resize: none; border: 0; outline: 0; background: none; padding: 12px 14px 4px; color: var(--foreground)"></textarea>
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px 8px">
+<div style="display: flex; align-items: center; gap: 2px; flex: 1 1 0; min-width: 0; overflow: hidden">
+<button type="button" class="btn ghost sm" title="Model and effort"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>Sonnet 5.5 · High<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted-foreground)"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button type="button" class="btn ghost sm mutfg" title="Context window: 138k of 200k used"><svg viewBox="0 0 16 16" aria-hidden="true" style="width: 14px; height: 14px; flex-shrink: 0; transform: rotate(-90deg)"><circle cx="8" cy="8" r="6" fill="none" stroke="var(--secondary)" stroke-width="2.5"></circle><circle cx="8" cy="8" r="6" fill="none" stroke="var(--warning)" stroke-width="2.5" stroke-dasharray="26 37.7" stroke-linecap="round"></circle></svg><span class="num">62k left</span></button>
+<button type="button" class="btn sm outline" role="switch" aria-checked="false" title="YOLO: skip approvals in this session"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"></path></svg>YOLO</button>
+<span aria-hidden="true" style="width: 1px; height: 16px; background: var(--border); margin: 0 6px; flex-shrink: 0"></span>
+<button type="button" class="btn ghost sm mutfg" title="Working folder"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><span class="code-sm">orbit-billing</span></button>
+<button type="button" class="btn ghost sm mutfg" title="Branch" style="flex-shrink: 1; min-width: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle></svg><span class="code-sm trunc">feat/sticky-checkout</span></button>
+</div>
+<button type="button" class="btn ghost icon round mutfg" aria-label="Speak instead of typing"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19v3"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><rect x="9" y="2" width="6" height="13" rx="3"></rect></svg></button>
+<button type="button" class="btn icon round" aria-label="Send"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button>
+</div>
+</form>
+</div>
+</main>
+
+<sc-if value="{{panelOpen}}" hint-placeholder-val="{{true}}">
+<aside aria-label="Side panel" style="display: flex; flex-direction: column; width: 468px; flex-shrink: 0; border-left: 1px solid var(--border); background: var(--background)">
+<sc-if value="{{artOpen}}" hint-placeholder-val="{{true}}">
+<section aria-label="Artifacts" style="display: flex; flex-direction: column; flex: 1 1 0; min-height: 0">
+<div class="tabstrip" role="tablist" aria-label="Artifacts">
+<button class="ts-tab" role="tab" aria-selected="{{isDoc}}" onClick="{{pickDoc}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Rollout plan<sc-if value="{{pinned}}" hint-placeholder-val="{{true}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px; color: var(--destructive-foreground)"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path></svg></sc-if></button>
+<button class="ts-tab" role="tab" aria-selected="{{isCode}}" onClick="{{pickCode}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 12.5 8 15l2 2.5"></path><path d="m14 12.5 2 2.5-2 2.5"></path></svg>sticky_cookie.tf</button>
+<button class="ts-tab" role="tab" aria-selected="{{isPage}}" onClick="{{pickPage}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M14 4v4"></path><path d="M18 4v4"></path><path d="M2 8h20"></path></svg>Health page<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px; color: var(--destructive-foreground)"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path></svg></button>
+<span class="grow"></span>
+<button class="btn ghost icon sm mutfg" aria-label="Close artifacts" onClick="{{artToggle}}" style="margin: 4px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</div>
+<div style="display: flex; align-items: center; gap: 4px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--border); flex-shrink: 0">
+<div class="grow" style="display: flex; flex-direction: column"><h2 class="body-medium trunc">{{artTitle}}</h2><span class="caption mut trunc">{{artMeta}}</span></div>
+<sc-if value="{{isDoc}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; align-items: center; gap: 2px; margin-right: 4px"><button class="btn ghost icon xs mutfg" aria-label="Previous version"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><span class="caption num mut">v2 of 2</span><button class="btn ghost icon xs mutfg" aria-label="Next version" disabled style="opacity: .5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></div>
+<button class="btn sm {{pinCls}}" aria-pressed="{{pinned}}" onClick="{{togglePin}}" title="Pinned artifacts show on the Artifacts page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path></svg>{{pinLabel}}</button>
+</sc-if>
+<button class="btn ghost icon sm mutfg" title="Copy" aria-label="Copy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button>
+<button class="btn ghost icon sm mutfg" title="Download" aria-label="Download"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></button>
+<button class="btn ghost icon sm mutfg" title="Ask about this in the side chat" aria-label="Ask about this"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path><path d="M7 11h10"></path><path d="M7 15h6"></path><path d="M7 7h8"></path></svg></button>
+</div>
+<div class="scroll" style="flex: 1 1 0; min-height: 0">
+<sc-if value="{{isDoc}}" hint-placeholder-val="{{true}}">
+<article style="padding: 4px 20px 20px">
+<h3 style="margin: 16px 0 6px; font: 600 14px/20px var(--font-sans)">Goal</h3>
+<p>Keep a shopper on one checkout node for 12 hours so a half-finished cart survives a deploy.</p>
+<h3 style="margin: 16px 0 6px; font: 600 14px/20px var(--font-sans)">Steps</h3>
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px"><li>Turn on the cookie for 5% of traffic in zone A.</li><li>Watch cart errors for one hour, then go to 50%.</li><li>Copy the setting to zone B once zone A has run clean overnight.</li></ol>
+<h3 style="margin: 16px 0 6px; font: 600 14px/20px var(--font-sans)">Numbers to watch</h3>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border)"><span class="mut">Cart errors</span><span class="num">under 0.2%</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border)"><span class="mut">Node imbalance</span><span class="num">under 15%</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border)"><span class="mut">Health check</span><span class="num">200 in both zones</span></div>
+<h3 style="margin: 16px 0 6px; font: 600 14px/20px var(--font-sans)">Way back</h3>
+<p>Clearing the cookie setting returns traffic to round robin within one minute. No shopper loses a cart.</p>
+</article>
+</sc-if>
+<sc-if value="{{isCode}}" hint-placeholder-val="{{false}}">
+<div style="padding: 12px 0; font: 400 12px/20px var(--font-mono); color: var(--syntax-foreground); background: var(--syntax-background); min-height: 100%">
+<div style="display: flex; gap: 8px; padding: 0 12px; "><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--muted-foreground)">&nbsp;</span><span style="white-space: pre">resource "lb_target_group" "checkout" {</span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; "><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--muted-foreground)">&nbsp;</span><span style="white-space: pre">  name     = "checkout"</span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; "><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--muted-foreground)">&nbsp;</span><span style="white-space: pre">  port     = 8443</span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; "><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--muted-foreground)">&nbsp;</span><span style="white-space: pre">  protocol = "HTTPS"</span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; "><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--muted-foreground)">&nbsp;</span><span style="white-space: pre"></span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; background: color-mix(in oklab, var(--destructive) 14%, transparent)"><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--destructive-foreground)">-</span><span style="white-space: pre">  stickiness { enabled = false }</span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; background: color-mix(in oklab, var(--success) 14%, transparent)"><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--success-foreground)">+</span><span style="white-space: pre">  stickiness {</span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; background: color-mix(in oklab, var(--success) 14%, transparent)"><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--success-foreground)">+</span><span style="white-space: pre">    enabled  = true</span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; background: color-mix(in oklab, var(--success) 14%, transparent)"><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--success-foreground)">+</span><span style="white-space: pre">    type     = "lb_cookie"</span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; background: color-mix(in oklab, var(--success) 14%, transparent)"><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--success-foreground)">+</span><span style="white-space: pre">    duration = 43200</span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; background: color-mix(in oklab, var(--success) 14%, transparent)"><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--success-foreground)">+</span><span style="white-space: pre">  }</span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; "><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--muted-foreground)">&nbsp;</span><span style="white-space: pre"></span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; "><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--muted-foreground)">&nbsp;</span><span style="white-space: pre">  health_check {</span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; "><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--muted-foreground)">&nbsp;</span><span style="white-space: pre">    path     = "/healthz"</span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; "><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--muted-foreground)">&nbsp;</span><span style="white-space: pre">    interval = 15</span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; "><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--muted-foreground)">&nbsp;</span><span style="white-space: pre">  }</span></div>
+<div style="display: flex; gap: 8px; padding: 0 12px; "><span aria-hidden="true" style="width: 8px; flex-shrink: 0; color: var(--muted-foreground)">&nbsp;</span><span style="white-space: pre">}</span></div>
+</div>
+</sc-if>
+<sc-if value="{{isPage}}" hint-placeholder-val="{{false}}">
+<div style="padding: 16px">
+<div style="border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--muted); border-bottom: 1px solid var(--border)"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="code-sm mut trunc" style="margin-left: 8px">orbit.internal/checkout-health</span></div>
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 16px; background: var(--card)">
+<div><h3 class="title">Checkout health</h3><p class="caption mut">Both zones, last 8 hours</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div><span class="title num" style="font-weight: 600; display: block">0.08%</span><span class="caption mut">cart errors</span></div>
+<div><span class="title num" style="font-weight: 600; display: block">11%</span><span class="caption mut">node imbalance</span></div>
+<div><span class="title num" style="font-weight: 600; display: block">200</span><span class="caption mut">health check</span></div>
+</div>
+<div role="img" aria-label="Requests per hour, last 8 hours" style="display: flex; align-items: flex-end; gap: 6px; height: 96px; padding-top: 8px; border-bottom: 1px solid var(--border)"><span style="flex: 1 1 0; height: 38%; border-radius: 2px 2px 0 0; background: var(--chart-1)"></span><span style="flex: 1 1 0; height: 52%; border-radius: 2px 2px 0 0; background: var(--chart-1)"></span><span style="flex: 1 1 0; height: 44%; border-radius: 2px 2px 0 0; background: var(--chart-1)"></span><span style="flex: 1 1 0; height: 61%; border-radius: 2px 2px 0 0; background: var(--chart-1)"></span><span style="flex: 1 1 0; height: 47%; border-radius: 2px 2px 0 0; background: var(--chart-1)"></span><span style="flex: 1 1 0; height: 70%; border-radius: 2px 2px 0 0; background: var(--chart-1)"></span><span style="flex: 1 1 0; height: 58%; border-radius: 2px 2px 0 0; background: var(--chart-1)"></span><span style="flex: 1 1 0; height: 42%; border-radius: 2px 2px 0 0; background: var(--chart-1)"></span></div>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{padOpen}}" hint-placeholder-val="{{true}}">
+<section aria-label="Side chat" style="display: flex; flex-direction: column; height: {{padH}}; flex-shrink: 0; border-top: 1px solid var(--border); background: var(--sidebar)">
+<header style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 16px; flex-shrink: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground)"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path><path d="M7 11h10"></path><path d="M7 15h6"></path><path d="M7 7h8"></path></svg><h2 class="caption-medium">Side chat</h2><span class="caption mut trunc grow">Asides stay out of the session</span><button class="btn ghost icon xs mutfg" aria-label="Close side chat" onClick="{{padToggle}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></header>
+<div class="scroll" style="flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 4px 16px 12px">
+<div style="margin-left: auto; max-width: 85%; padding: 8px 12px; border-radius: var(--radius-lg); background: var(--secondary)">What is 43200 in the Terraform file?</div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start">
+<p>The cookie's lifetime in seconds: 43200 is 12 hours, the same 12h the rollout plan names.</p>
+<button class="btn outline xs"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v7a4 4 0 0 1-4 4H4"></path><path d="m9 10-5 5 5 5"></path></svg>Put in chat</button>
+</div>
+</div>
+<div style="padding: 0 12px 12px; flex-shrink: 0"><label class="input"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path><path d="M7 11h10"></path><path d="M7 15h6"></path><path d="M7 7h8"></path></svg><input type="text" placeholder="Ask on the side…" aria-label="Ask on the side"><button class="btn icon xs round" aria-label="Send aside" style="margin-right: -4px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button></label></div>
+</section>
+</sc-if>
+</aside>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const ARTS = { doc: ['Sticky checkout rollout plan', 'Markdown · pinned to Artifacts'], code: ['sticky_cookie.tf', 'Terraform · 3 lines changed'], page: ['Checkout health page', 'Web page · preview · pinned to Artifacts'] };
+class Component extends DCLogic {
+  state = { art: 'doc', artOpen: true, padOpen: true, pinned: true };
+  renderVals() {
+    const s = this.state;
+    const pick = (art) => () => this.setState({ art, artOpen: true });
+    const meta = s.art === 'doc' ? (s.pinned ? 'Markdown · pinned to Artifacts' : 'Markdown') : ARTS[s.art][1];
+    return {
+      panelOpen: s.artOpen || s.padOpen, artOpen: s.artOpen, padOpen: s.padOpen,
+      artCls: s.artOpen ? 'on' : 'mutfg', padCls: s.padOpen ? 'on' : 'mutfg',
+      artToggle: () => this.setState({ artOpen: !s.artOpen }), padToggle: () => this.setState({ padOpen: !s.padOpen }),
+      padH: s.artOpen ? '264px' : '100%',
+      isDoc: s.art === 'doc', isCode: s.art === 'code', isPage: s.art === 'page',
+      pickDoc: pick('doc'), pickCode: pick('code'), pickPage: pick('page'),
+      artTitle: ARTS[s.art][0], artMeta: meta,
+      pinned: s.pinned, pinCls: s.pinned ? 'secondary' : 'outline', pinLabel: s.pinned ? 'Pinned' : 'Pin',
+      togglePin: () => this.setState({ pinned: !s.pinned })
+    };
+  }
+}
+</script>
+</body>
+</html>

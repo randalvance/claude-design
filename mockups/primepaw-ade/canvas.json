@@ -8,9 +8,16 @@
     "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 900, "title": "Sessions: chat shell", "expand": "fill", "is_interactive": true},
     "Factory.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 900, "title": "Factory: every factory", "expand": "fill", "is_interactive": true},
     "FactoryTasks.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 900, "title": "Factory page: Tasks", "expand": "fill", "is_interactive": true},
-    "FactoryOverview.dc.html": {"x": 4560, "y": 0, "w": 1440, "h": 900, "title": "Factory page: Overview", "expand": "fill"}
+    "FactoryOverview.dc.html": {"x": 4560, "y": 0, "w": 1440, "h": 900, "title": "Factory page: Overview", "expand": "fill"},
+    "Session.dc.html": {"x": 0, "y": 1020, "w": 1440, "h": 900, "title": "Sessions: side panel, artifacts and side chat", "expand": "fill", "is_interactive": true},
+    "FactoryEmpty.dc.html": {"x": 1520, "y": 1020, "w": 1440, "h": 900, "title": "Factory: no factories yet", "expand": "fill"},
+    "FactoryKanban.dc.html": {"x": 3040, "y": 1020, "w": 1440, "h": 900, "title": "Factory page: Kanban", "expand": "fill"},
+    "FactoryFloor.dc.html": {"x": 4560, "y": 1020, "w": 1440, "h": 900, "title": "Factory page: Factory view", "expand": "fill"},
+    "FactoryPaused.dc.html": {"x": 1520, "y": 2040, "w": 1440, "h": 900, "title": "Factory: all paused", "expand": "fill", "is_interactive": true},
+    "FactorySettings.dc.html": {"x": 3040, "y": 2040, "w": 1440, "h": 900, "title": "Factory page: Settings", "expand": "fill"},
+    "FactoryBlocked.dc.html": {"x": 1520, "y": 3060, "w": 1440, "h": 900, "title": "Factory: a Blocked task", "expand": "fill", "is_interactive": true}
   },
-  "order": ["Main.dc.html", "Factory.dc.html", "FactoryTasks.dc.html", "FactoryOverview.dc.html"],
+  "order": ["Main.dc.html", "Factory.dc.html", "FactoryTasks.dc.html", "FactoryOverview.dc.html", "Session.dc.html", "FactoryEmpty.dc.html", "FactoryKanban.dc.html", "FactoryFloor.dc.html", "FactoryPaused.dc.html", "FactorySettings.dc.html", "FactoryBlocked.dc.html"],
   "notes": {
     "t1": {"x": 0, "y": -300, "text": "Primepaw in the honeypot system · Dark Modern · chat and factory", "kind": "title1", "maxW": 6000}
   },

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Factory: no factories yet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/primepaw/tokens.css">
+<link rel="stylesheet" href="atoms.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+
+</style>
+</helmet>
+<div class="pp" style="display: flex; height: 100vh; min-height: 640px; overflow: hidden">
+<nav class="rail" aria-label="Primepaw">
+<span title="Primepaw" style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-bottom: 8px; border-radius: var(--radius-lg); background: var(--primary); color: var(--primary-foreground)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg></span>
+<button class="btn ghost icon" title="Action Center" aria-label="Action Center, 6"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"></path></svg><span class="n warn">6</span></button>
+<button class="btn ghost icon" title="Sessions" aria-label="Sessions, 1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg><span class="n ">1</span></button>
+<button class="btn ghost icon" title="Workspaces" aria-label="Workspaces"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></button>
+<button class="btn ghost icon" title="Memory" aria-label="Memory"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V5"></path><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"></path><path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294"></path><path d="M17.996 5.125a4 4 0 0 1 2.526 5.77"></path><path d="M18 18a4 4 0 0 0 2-7.465"></path><path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517"></path><path d="M6 18a4 4 0 0 1-2-7.465"></path><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"></path></svg></button>
+<button class="btn ghost icon" title="Notes" aria-label="Notes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path></svg></button>
+<button class="btn ghost icon" title="Artifacts" aria-label="Artifacts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg></button>
+<button class="btn ghost icon" title="Workflows" aria-label="Workflows"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"></path><circle cx="18" cy="19" r="3"></circle><circle cx="6" cy="5" r="3"></circle></svg></button>
+<button class="btn ghost icon" title="Idea board" aria-label="Idea board"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg></button>
+<button class="btn ghost icon" title="Tasks" aria-label="Tasks"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><rect x="3" y="4" width="6" height="6" rx="1"></rect></svg></button>
+<button class="btn ghost icon" title="Kanban" aria-label="Kanban"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 7v7"></path><path d="M12 7v4"></path><path d="M16 7v9"></path></svg></button>
+<button class="btn ghost icon on" title="Factory" aria-label="Factory" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16h.01"></path><path d="M16 16h.01"></path><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"></path><path d="M8 16h.01"></path></svg></button>
+<button class="btn ghost icon" title="PRs" aria-label="PRs, 7"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg><span class="n ">7</span></button>
+<span style="flex: 1 1 0"></span>
+<button class="btn ghost icon" title="Settings" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+<span class="av md" title="Randal" style="--c: var(--entity-slate); margin-top: 4px">RC</span>
+</nav>
+<main style="display: flex; flex-direction: column; flex: 1 1 0; min-width: 0">
+<header style="display: flex; align-items: center; gap: 12px; height: var(--header-height); padding: 0 16px; border-bottom: 1px solid var(--border); flex-shrink: 0">
+<h1 class="section-title">Factory</h1>
+<span class="caption mut">{{summary}}</span>
+<span class="grow"></span>
+<button class="btn outline"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg>Factory settings</button>
+<button class="btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>New factory</button>
+</header>
+<div class="scroll" style="flex: 1 1 0; min-height: 0">
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 24px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 560px; margin: 96px auto 0; padding: 40px 24px; border: 1px dashed var(--input); border-radius: var(--radius-xl); text-align: center">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--radius-lg); background: var(--muted); color: var(--foreground)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M12 16h.01"></path><path d="M16 16h.01"></path><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"></path><path d="M8 16h.01"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 class="title">No factories yet</h2><p class="mut">A factory takes the ready tickets on one Kanban board and moves each through planning, implementation, testing, review and merge.</p></div>
+<button class="btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>New factory</button>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); width: 100%"><p class="caption mut" style="padding-top: 8px">Or start from a board:</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px"><button class="btn outline sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 7v7"></path><path d="M12 7v4"></path><path d="M16 7v9"></path></svg>primepaw issues</button><button class="btn outline sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 7v7"></path><path d="M12 7v4"></path><path d="M16 7v9"></path></svg>cerebro issues</button><button class="btn outline sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 7v7"></path><path d="M12 7v4"></path><path d="M16 7v9"></path></svg>docs issues</button><button class="btn outline sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 7v7"></path><path d="M12 7v4"></path><path d="M16 7v9"></path></svg>lighthouse issues</button><button class="btn outline sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 7v7"></path><path d="M12 7v4"></path><path d="M16 7v9"></path></svg>gateway issues</button></div></div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const FACS = [['primepaw', true], ['cerebro', false], ['docs', true]];
+class Component extends DCLogic {
+  state = { paused: false, on: { primepaw: true, cerebro: true, docs: false } };
+  renderVals() {
+    const s = this.state, out = {};
+    let running = 0;
+    for (const [id, busy] of FACS) {
+      const on = s.on[id];
+      const st = !on ? ['Off', 'dashed'] : s.paused ? ['Paused', 'warning'] : busy ? ['Running', 'info'] : ['Idle', 'outline'];
+      if (st[0] === 'Running') running++;
+      out[id] = { on, state: st[0], badge: st[1], running: st[0] === 'Running', fade: on ? 1 : 0.5, ink: on ? 'var(--foreground)' : 'var(--muted-foreground)',
+        toggle: () => this.setState({ on: { ...s.on, [id]: !on } }) };
+    }
+    return { ...out, paused: s.paused, togglePause: () => this.setState({ paused: !s.paused }),
+      summary: 'No factories yet' };
+  }
+}
+</script>
+</body>
+</html>
