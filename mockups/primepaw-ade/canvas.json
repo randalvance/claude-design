@@ -63,6 +63,33 @@
       "expand": "fill",
       "is_interactive": true
     },
+    "SessionApproval.dc.html": {
+      "x": 3040,
+      "y": 1420,
+      "w": 1440,
+      "h": 900,
+      "title": "Sessions: an approval with a diff",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SessionQuestion.dc.html": {
+      "x": 4560,
+      "y": 1420,
+      "w": 1440,
+      "h": 900,
+      "title": "Sessions: questions waiting in the dock",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SessionCompact.dc.html": {
+      "x": 6080,
+      "y": 1420,
+      "w": 1440,
+      "h": 900,
+      "title": "Sessions: compacting a long chat",
+      "expand": "fill",
+      "is_interactive": true
+    },
     "ActionCenter.dc.html": {
       "x": 0,
       "y": 2840,
@@ -182,6 +209,9 @@
     "HomeMeet.dc.html",
     "Main.dc.html",
     "Session.dc.html",
+    "SessionApproval.dc.html",
+    "SessionQuestion.dc.html",
+    "SessionCompact.dc.html",
     "ActionCenter.dc.html",
     "ActionCenterAnswering.dc.html",
     "ActionCenterReport.dc.html",
@@ -216,7 +246,7 @@
       "kind": "section",
       "x": -80,
       "y": 1340,
-      "w": 3120,
+      "w": 7680,
       "h": 1060,
       "name": "2 · Sessions"
     },

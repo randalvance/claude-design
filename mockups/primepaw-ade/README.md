@@ -30,6 +30,9 @@ The canvas is laid out in five sections, in the order you would meet them: 1 · 
 | `ActionCenter.dc.html` | `DioramaActionCenter.dc.html` | Everything that waits on you: the factories strip, then four tabs. Needs your answer (two question cards and a tool approval), Blocked (three tasks, each with the one button that fits), PRs to approve and Finished (two finish reports). The tabs switch, Answer opens the question sheet, the approval and the reports can be settled and undone, and the counts follow. |
 | `ActionCenterAnswering.dc.html`, `ActionCenterReport.dc.html` | `DioramaActionCenterAnswering`, `…Report` | The same board opened on the question sheet (a tab per question, Submit once all three are answered) and on a finish report (what was done, time per session, the questions asked and who answered, the retro). |
 | `ActionCenterEmpty.dc.html` | `DioramaActionCenterEmpty.dc.html` | Nothing needs you, the factories still at work. Static. |
+| `SessionApproval.dc.html` | `DioramaApproval.dc.html` | An approval in the ORB-272 session: the stub an earlier approval left, then an edit approval with its diff (Allow once, Allow edits for this session, Deny). Allow leaves a stub and the agent carries on; Deny leaves a stub and the agent says what that means; Undo brings the card back; YOLO approves a waiting approval. |
+| `SessionQuestion.dc.html` | `DioramaQuestion.dc.html` | Questions waiting in a dock above the composer (who asks, how many, Answer). Answer opens the sheet, a tab per question; a pick-one answer moves to the next tab; Submit once all three are answered leaves the answers in the thread and the agent carries on. |
+| `SessionCompact.dc.html` | `DioramaCompact.dc.html` | Compacting a long chat, redone without the flower press: a card with the context used falling from 184k to 42k of 200k and three steps ticking off, then a summary card that takes the earlier turns' place, with Show the 38 earlier turns. The composer's gauge follows. Held at 55%; Let it finish plays it and Compact again goes back. |
 | `atoms.css` | | The look of the `@primepaw/ui` parts the boards use (button, badge, status dot, avatar, entity icon, input, textarea, select, switch, tabs, tab strip, section, row, rail, kanban card and column), written on the system's tokens. |
 | `canvas.json` | | Canvas index (frames, order, the title note, the installed design system). |
 
@@ -44,7 +47,7 @@ The canvas is laid out in five sections, in the order you would meet them: 1 · 
 - Dialogs sit on a plain 50% black dim. The system's 10% overlay with a 4px blur tiles when a canvas draws the
   artboard scaled, so the blur is left out here.
 - Not done yet: the session's other side sheets (todos, terminal, pull requests, files, Git changes, background
-  tasks), the question dock, the approval flow and compacting as their own boards, Home's waiting, YOLO and
+  tasks), Home's waiting, YOLO and
   in-place session states, the Action Center's unblock, busy and many states, the rest of the rail's areas, and
   the other four themes.
 - Serve the folder from any static server to open a board on its own (`support.js` is the DC runtime).

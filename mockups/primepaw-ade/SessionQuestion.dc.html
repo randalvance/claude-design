@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sessions: questions waiting</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/primepaw/tokens.css">
+<link rel="stylesheet" href="atoms.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+
+</style>
+</helmet>
+<div class="pp" style="position: relative; display: flex; height: 100vh; min-height: 640px; overflow: hidden">
+<nav class="rail" aria-label="Primepaw">
+<span title="Primepaw" style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-bottom: 8px; border-radius: var(--radius-lg); background: var(--primary); color: var(--primary-foreground)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg></span>
+<button class="btn ghost icon" title="Action Center" aria-label="Action Center, 6"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"></path></svg><span class="n warn">6</span></button>
+<button class="btn ghost icon on" title="Sessions" aria-label="Sessions, 1" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg><span class="n ">1</span></button>
+<button class="btn ghost icon" title="Workspaces" aria-label="Workspaces"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></button>
+<button class="btn ghost icon" title="Memory" aria-label="Memory"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V5"></path><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"></path><path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294"></path><path d="M17.996 5.125a4 4 0 0 1 2.526 5.77"></path><path d="M18 18a4 4 0 0 0 2-7.465"></path><path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517"></path><path d="M6 18a4 4 0 0 1-2-7.465"></path><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"></path></svg></button>
+<button class="btn ghost icon" title="Notes" aria-label="Notes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path></svg></button>
+<button class="btn ghost icon" title="Artifacts" aria-label="Artifacts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg></button>
+<button class="btn ghost icon" title="Workflows" aria-label="Workflows"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"></path><circle cx="18" cy="19" r="3"></circle><circle cx="6" cy="5" r="3"></circle></svg></button>
+<button class="btn ghost icon" title="Idea board" aria-label="Idea board"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg></button>
+<button class="btn ghost icon" title="Tasks" aria-label="Tasks"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><rect x="3" y="4" width="6" height="6" rx="1"></rect></svg></button>
+<button class="btn ghost icon" title="Kanban" aria-label="Kanban"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 7v7"></path><path d="M12 7v4"></path><path d="M16 7v9"></path></svg></button>
+<button class="btn ghost icon" title="Factory" aria-label="Factory"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16h.01"></path><path d="M16 16h.01"></path><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"></path><path d="M8 16h.01"></path></svg></button>
+<button class="btn ghost icon" title="PRs" aria-label="PRs, 7"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg><span class="n ">7</span></button>
+<span style="flex: 1 1 0"></span>
+<button class="btn ghost icon" title="Settings" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+<span class="av md" title="Randal" style="--c: var(--entity-slate); margin-top: 4px">RC</span>
+</nav>
+<aside aria-label="Sessions" style="display: flex; flex-direction: column; width: 304px; flex-shrink: 0; background: var(--sidebar); border-right: 1px solid var(--sidebar-border)">
+<header style="display: flex; align-items: center; gap: 8px; height: var(--header-height); padding: 0 12px; flex-shrink: 0">
+<h2 class="section-title">Sessions</h2><span class="badge secondary count">23</span><span class="grow"></span>
+<button class="btn sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>New session</button>
+</header>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 12px 8px; flex-shrink: 0">
+<label class="input"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input type="search" placeholder="Search sessions…" aria-label="Search sessions"></label>
+<div class="tabs sm" role="tablist" aria-label="Filter sessions" style="width: 100%">
+<button class="tab" role="tab" aria-selected="true" style="flex: 1 1 0">All</button>
+<button class="tab" role="tab" aria-selected="false" style="flex: 1 1 0">Active <span class="num">7</span></button>
+<button class="tab" role="tab" aria-selected="false" style="flex: 1 1 0">Needs you <span class="num">1</span></button>
+</div>
+</div>
+<div class="scroll" style="flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 4px 8px 12px">
+<section aria-label="Lighthouse Web" style="display: flex; flex-direction: column; gap: 2px">
+<button class="row" aria-expanded="true" style="color: var(--foreground)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground)"><path d="m6 9 6 6 6-6"></path></svg><span class="ent" style="--c: var(--entity-emerald)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></span><span class="caption-medium grow trunc">Lighthouse Web</span><span class="caption num mut">5</span></button>
+<div style="padding-left: 22px"><button class="row"><span class="dot running" role="img" aria-label="Running"></span><span class="grow trunc">nightly digest: curator drafts the changelog</span><span class="caption num mut">22:21</span></button></div>
+<div style="display: flex; flex-direction: column; gap: 2px; margin-left: 33px; padding-left: 8px; border-left: 1px solid var(--border)"><button class="row"><span class="dot done" role="img" aria-label="Done"></span><span class="grow trunc">Collect merged PRs since Monday</span><span class="caption num mut">3:12</span></button><button class="row"><span class="dot running" role="img" aria-label="Running"></span><span class="grow trunc">Draft changelog entries</span><span class="caption num mut">6:40</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot running" role="img" aria-label="Running"></span><span class="grow trunc">Rebase feature onto main and release-2.4</span><span class="caption num mut">4:55</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Issue Creator</span><span class="caption num mut">6h 06m</span></button></div>
+</section>
+<section aria-label="Orbit Billing" style="display: flex; flex-direction: column; gap: 2px">
+<button class="row" aria-expanded="true" style="color: var(--foreground)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground)"><path d="m6 9 6 6 6-6"></path></svg><span class="ent" style="--c: var(--entity-pink)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></span><span class="caption-medium grow trunc">Orbit Billing</span><span class="dot needs" role="img" aria-label="Needs your input"></span><span class="caption num mut">15</span></button>
+<div style="padding-left: 22px"><button class="row"><span class="dot running" role="img" aria-label="Running"></span><span class="grow trunc">Sticky checkout sessions</span><span class="caption num mut">2h 33m</span></button></div>
+<div style="display: flex; flex-direction: column; gap: 2px; margin-left: 33px; padding-left: 8px; border-left: 1px solid var(--border)"><button class="row"><span class="dot running" role="img" aria-label="Running"></span><span class="grow trunc">Pin the session cookie</span><span class="caption num mut">41:07</span></button><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Checkout load test</span><span class="caption num mut">18:22</span></button></div>
+<div style="padding-left: 22px"><button class="row" aria-current="true"><span class="dot needs" role="img" aria-label="Needs your input"></span><span class="grow trunc">ORB-272 - Browser telemetry</span><span class="badge warning count" title="Waiting on you">1</span><span class="caption num mut">1h 53m</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Ticket triage</span><span class="caption num mut">1:40</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Generate app icon</span><span class="caption num mut">2:50</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Filter invoices by date and correlate with refunds</span><span class="caption num mut">1:02</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot done" role="img" aria-label="Done"></span><span class="grow trunc">Move worker pool to private subnets</span><span class="caption num mut">0:34</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Fill in access-request roles</span><span class="caption num mut">2h 56m</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Onboarding form autofill</span><span class="caption num mut">45:40</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Cross-tenant access audit</span><span class="caption num mut">46:18</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Not started" style="background: none; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--muted-foreground) 50%, transparent)"></span><span class="grow trunc">Find recent ORB-prefixed pull requests</span><span class="caption mut">new</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Not started" style="background: none; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--muted-foreground) 50%, transparent)"></span><span class="grow trunc">Guardrails check</span><span class="caption mut">new</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Not started" style="background: none; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--muted-foreground) 50%, transparent)"></span><span class="grow trunc">Is stale PR ORB-205 still relevant</span><span class="caption mut">new</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Not started" style="background: none; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--muted-foreground) 50%, transparent)"></span><span class="grow trunc">Support answers draft</span><span class="caption mut">new</span></button></div>
+</section>
+<section aria-label="Fleet Infra Deploy" style="display: flex; flex-direction: column; gap: 2px">
+<button class="row" aria-expanded="true" style="color: var(--foreground)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground)"><path d="m6 9 6 6 6-6"></path></svg><span class="ent" style="--c: var(--entity-orange)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></span><span class="caption-medium grow trunc">Fleet Infra Deploy</span><span class="caption num mut">2</span></button>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Update image digest</span><span class="caption num mut">29:03</span></button></div>
+<div style="padding-left: 22px"><button class="row"><span class="dot running" role="img" aria-label="Running"></span><span class="grow trunc">Find and move preprod images</span><span class="caption num mut">31:15</span></button></div>
+</section>
+<section aria-label="Fleet Infra Terraform" style="display: flex; flex-direction: column; gap: 2px">
+<button class="row" aria-expanded="true" style="color: var(--foreground)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground)"><path d="m6 9 6 6 6-6"></path></svg><span class="ent" style="--c: var(--entity-slate)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></span><span class="caption-medium grow trunc">Fleet Infra Terraform</span><span class="caption num mut">1</span></button>
+<div style="padding-left: 22px"><button class="row"><span class="dot " role="img" aria-label="Idle"></span><span class="grow trunc">Plan private endpoint module</span><span class="caption num mut">12:08</span></button></div>
+</section>
+</div>
+</aside>
+<main style="display: flex; flex-direction: column; flex: 1 1 0; min-width: 0">
+<header style="display: flex; align-items: center; gap: 8px; height: var(--header-height); padding: 0 12px; border-bottom: 1px solid var(--border); flex-shrink: 0">
+<span class="av md" title="Triage" style="--c: var(--entity-orange)">T<span class="dot needs"></span></span>
+<h1 class="body-medium trunc" style="margin-left: 4px">ORB-272 - Browser telemetry</h1>
+<span class="badge outline" title="Harness">Codex</span>
+<span class="badge outline" title="Linked task"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 7v7"></path><path d="M12 7v4"></path><path d="M16 7v9"></path></svg><span class="code-sm">ORB-272</span></span>
+<span class="caption mut trunc">Implementer · Orbit Billing</span>
+<span class="grow"></span>
+<div style="display: flex; align-items: center; gap: 2px"><button class="btn ghost sm mutfg" title="Todos" aria-label="Todos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><rect x="3" y="4" width="6" height="6" rx="1"></rect></svg><span class="num">1/3</span></button><button class="btn ghost sm mutfg icon" title="Terminal" aria-label="Terminal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg></button><button class="btn ghost sm mutfg" title="Pull requests" aria-label="Pull requests"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg><span class="num">1</span></button><button class="btn ghost sm mutfg" title="Artifacts" aria-label="Artifacts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg><span class="num">2</span></button><button class="btn ghost sm mutfg icon" title="Files" aria-label="Files"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"></path><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"></path><path d="M3 5a2 2 0 0 0 2 2h3"></path><path d="M3 3v13a2 2 0 0 0 2 2h3"></path></svg></button><button class="btn ghost sm mutfg" title="Git changes" aria-label="Git changes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><path d="M11 18H8a2 2 0 0 1-2-2V9"></path></svg><span class="num">5</span></button><button class="btn ghost sm mutfg icon" title="Background tasks" aria-label="Background tasks"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg></button><button class="btn ghost sm mutfg icon" title="Side chat" aria-label="Side chat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path><path d="M7 11h10"></path><path d="M7 15h6"></path><path d="M7 7h8"></path></svg></button></div>
+<span aria-hidden="true" style="width: 1px; height: 20px; background: var(--border); margin: 0 4px"></span>
+<button class="btn outline sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>Done</button>
+<button class="btn ghost icon sm mutfg" aria-label="More"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+</header>
+<div class="scroll" style="flex: 1 1 0; min-height: 0">
+<div style="display: flex; flex-direction: column; gap: var(--space-6); max-width: var(--content-thread); margin: 0 auto; padding: 24px 16px">
+
+<div style="margin-left: auto; max-width: 80%; padding: 12px 16px; border-radius: var(--radius-lg); background: var(--secondary)">Enable browser telemetry in the Orbit checkout. Keep the client token out of the bundle and gate it behind a flag.</div>
+<button class="row" aria-expanded="false" style="min-height: 36px; padding: 6px 10px; border-color: var(--border); color: var(--foreground); font-size: 14px; line-height: 20px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground)"><path d="m9 18 6-6-6-6"></path></svg><span class="body-medium trunc">Worked for 0:48</span><span class="caption mut trunc">5 LLM calls · 6 tool calls</span><span class="grow"></span><span aria-hidden="true" style="display: inline-flex; gap: 3px; align-items: center"><span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--chart-1)"></span><span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--chart-1)"></span><span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--chart-3)"></span><span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--chart-2)"></span><span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--chart-2)"></span><span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--chart-3)"></span></span></button>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; gap: 8px"><span class="av " title="Triage" style="--c: var(--entity-orange)">T</span><span class="caption-medium mut">Triage</span></div><p>The SDK is wired behind <code class="code-sm" style="padding: 1px 4px; border-radius: var(--radius-sm); background: var(--muted)">TELEMETRY_ENABLED</code>. Before I add events to the pages, three things need your call: how events are named, how often they are sent, and which pages go first.</p></div>
+<sc-if value="{{waiting}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-md)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--warning)"><circle cx="12" cy="12" r="10"></circle><line x1="10" x2="10" y1="15" y2="9"></line><line x1="14" x2="14" y1="15" y2="9"></line></svg><span class="body-medium">Waiting on you</span><span class="caption mut">3 questions · paused 12 min</span></div>
+</sc-if>
+<sc-if value="{{answered}}" hint-placeholder-val="{{false}}">
+<section aria-label="Your answers" style="border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--card)">
+<header style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted-foreground)"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg><h2 class="body-medium grow">You answered 3 questions</h2><button class="btn ghost xs mutfg" onClick="{{undo}}">Undo</button></header>
+<dl style="margin: 0; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{answers}}" as="a" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 2px"><dt class="caption mut">{{a.q}}</dt><dd style="margin: 0">{{a.a}}</dd></div></sc-for>
+</dl>
+</section>
+<div style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-md)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--muted-foreground)"><path d="m9 18 6-6-6-6"></path></svg><svg class="i spin" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--info)"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg><span class="body-medium shimmer trunc">Adding events to the pages you picked…</span></div>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{waiting}}" hint-placeholder-val="{{true}}">
+<div style="padding: 0 16px 8px; flex-shrink: 0">
+<section aria-label="Questions waiting" style="display: flex; align-items: center; gap: 12px; max-width: var(--content-thread); margin: 0 auto; padding: 10px 12px; border: 1px solid var(--border); border-left: 2px solid var(--warning); border-radius: var(--radius-xl); background: var(--card); box-shadow: var(--shadow-xs)">
+<span class="av md" title="Triage" style="--c: var(--entity-orange)">T</span>
+<div class="grow" style="display: flex; flex-direction: column"><h2 class="body-medium">Triage has 3 questions</h2><p class="caption mut trunc">Event names · Batching · Pages. The session is paused until you answer, here or in the composer.</p></div>
+<span class="caption num mut">{{count}}</span>
+<button class="btn" onClick="{{open}}">Answer</button>
+</section>
+</div>
+</sc-if><div style="padding: 0 16px 16px; flex-shrink: 0">
+<form style="display: flex; flex-direction: column; max-width: var(--content-thread); width: 100%; margin: 0 auto; border: 1px solid var(--input); border-radius: var(--radius-2xl); background: color-mix(in oklab, var(--input-fill) 30%, transparent); box-shadow: var(--shadow-sm)">
+<textarea class="composer" rows="2" aria-label="Message" placeholder="Answer in your own words, or use Answer above…" style="display: block; width: 100%; resize: none; border: 0; outline: 0; background: none; padding: 12px 14px 4px; color: var(--foreground)"></textarea>
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px 8px">
+<div style="display: flex; align-items: center; gap: 2px; flex: 1 1 0; min-width: 0; overflow: hidden">
+<button type="button" class="btn ghost sm" title="Model and effort"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>Sonnet 5.5 · High<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--muted-foreground)"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button type="button" class="btn ghost sm mutfg" title="Context window: 138k of 200k used"><svg viewBox="0 0 16 16" aria-hidden="true" style="width: 14px; height: 14px; flex-shrink: 0; transform: rotate(-90deg)"><circle cx="8" cy="8" r="6" fill="none" stroke="var(--secondary)" stroke-width="2.5"></circle><circle cx="8" cy="8" r="6" fill="none" stroke="var(--warning)" stroke-width="2.5" stroke-dasharray="26 37.7" stroke-linecap="round"></circle></svg><span class="num">62k left</span></button>
+<button type="button" class="btn sm outline" role="switch" aria-checked="false" title="YOLO: skip approvals in this session"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"></path></svg>YOLO</button>
+<span aria-hidden="true" style="width: 1px; height: 16px; background: var(--border); margin: 0 6px; flex-shrink: 0"></span>
+<button type="button" class="btn ghost sm mutfg" title="Working folder"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><span class="code-sm">orbit-billing</span></button>
+<button type="button" class="btn ghost sm mutfg" title="Branch" style="flex-shrink: 1; min-width: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle></svg><span class="code-sm trunc">feat/ORB-272-telemetry</span></button>
+</div>
+<button type="button" class="btn ghost icon round mutfg" aria-label="Speak instead of typing"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19v3"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><rect x="9" y="2" width="6" height="13" rx="3"></rect></svg></button>
+<button type="button" class="btn icon round" aria-label="Send"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button>
+</div>
+</form>
+</div>
+</main>
+<sc-if value="{{qd.open}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 32px; background: rgba(0, 0, 0, .5)">
+<section role="dialog" aria-modal="true" aria-labelledby="qd-h" style="display: flex; flex-direction: column; width: 100%; max-height: 100%; border-radius: var(--radius-xl); background: var(--popover); color: var(--popover-foreground); box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent), var(--shadow-md); max-width: 640px">
+<header style="display: flex; align-items: flex-start; gap: 12px; padding: 16px 16px 12px"><span class="av md" title="Triage" style="--c: var(--entity-orange)">T</span>
+<div class="grow" style="display: flex; flex-direction: column; gap: 2px"><h2 id="qd-h" class="title">Triage has 3 questions</h2><p class="caption mut">in this session, ORB-272 - Browser telemetry</p></div>
+<button class="btn ghost icon sm mutfg" aria-label="Close" onClick="{{qd.close}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></header>
+<div style="padding: 0 16px"><div class="tabs" role="tablist" aria-label="Questions" style="width: 100%">
+<sc-for list="{{qd.tabs}}" as="t" hint-placeholder-count="3"><button class="tab" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="flex: 1 1 0"><sc-if value="{{t.done}}" hint-placeholder-val="{{false}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: var(--success-foreground)"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>{{t.head}}</button></sc-for>
+</div></div>
+<div class="scroll" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; min-height: 0">
+<h3 class="body-medium">{{qd.text}} <span class="caption mut" style="font-weight: 400">{{qd.hint}}</span></h3>
+<p class="mut">{{qd.problem}}</p>
+<div role="group" aria-label="Options" style="display: grid; gap: 6px">
+<sc-for list="{{qd.opts}}" as="o" hint-placeholder-count="3">
+<button class="row" role="{{o.role}}" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="align-items: flex-start; gap: 10px; padding: 10px 12px; border-color: {{o.border}}; border-radius: var(--radius-lg); background: {{o.bg}}; color: var(--foreground); font-size: 14px; line-height: 20px">
+<span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-top: 2px; border-radius: {{o.radius}}; flex-shrink: 0; box-shadow: inset 0 0 0 1px {{o.ring}}; background: {{o.fill}}; color: var(--primary-foreground)"><sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
+<span class="grow" style="display: flex; flex-direction: column; gap: 2px"><span class="body-medium">{{o.name}}</span><span class="caption mut" style="font-weight: 400">{{o.desc}}</span></span>
+<sc-if value="{{o.rec}}" hint-placeholder-val="{{false}}"><span class="badge secondary">Recommended</span></sc-if></button>
+</sc-for>
+</div>
+</div>
+<footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding: 12px 16px; border-top: 1px solid var(--border); margin-top: 0; border-radius: 0 0 var(--radius-xl) var(--radius-xl); background: color-mix(in oklab, var(--muted) 50%, transparent)">
+<span class="caption num mut grow">{{qd.count}}</span><button class="btn ghost" onClick="{{qd.close}}">Not now</button><button class="btn" onClick="{{qd.submit}}" style="opacity: {{qd.submitFade}}">Submit answers</button>
+</footer>
+</section>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const QS = [{"head": "Event names", "text": "How should the browser events be named?", "problem": "The server already sends events like invoice.paid. Browser events can follow the same pattern or get their own, and whichever it is will show up in every dashboard built on them.", "multi": false, "opts": [["dot", "object.action", "Same as the server: invoice.viewed, plan.changed. One naming rule for everything.", true], ["ui", "ui_ prefix", "ui_invoice_viewed. Easy to tell apart from server events, but a second rule to remember.", false], ["free", "Free text", "Whatever each page calls it. Fast now, messy later.", false]]}, {"head": "Batching", "text": "How often should the browser send its events?", "problem": "Sending each event on its own is simple but chatty: a busy page makes dozens of requests a minute. Batching saves requests and can lose the last few events if the tab closes.", "multi": false, "opts": [["five", "Every 5 s, or 20 events", "Flushes on page hide too, so little is lost.", true], ["each", "One by one", "Nothing is ever lost. About ten times the requests.", false], ["unload", "Only on page hide", "The fewest requests. A crash loses the whole visit.", false]]}, {"head": "Pages", "text": "Which pages should send events in this first pass?", "problem": "Each page needs a few lines added and a check that nothing personal ends up in an event. Start with the ones you would look at first.", "multi": true, "opts": [["invoices", "Invoices", "The busiest page, and the one finance asks about.", true], ["checkout", "Checkout", "Where people drop off. Needs care around card fields.", false], ["settings", "Billing settings", "Low traffic. Useful for plan changes.", false]]}];
+class Component extends DCLogic {
+  state = { qd: false, qtab: 0, qa: {}, sent: false };
+  renderVals() {
+    const s = this.state;
+    const q = QS[s.qtab], a = s.qa[s.qtab];
+    const has = (v) => v !== undefined && (typeof v === 'string' || Object.values(v).some(Boolean));
+    const done = QS.map((_, i) => has(s.qa[i]));
+    const all = done.every(Boolean), n = done.filter(Boolean).length;
+    const nameOf = (x, v) => x.multi ? x.opts.filter((o) => v && v[o[0]]).map((o) => o[1]).join(', ') : (x.opts.find((o) => o[0] === v) || [])[1];
+    const qd = { open: s.qd, close: () => this.setState({ qd: false }),
+      tabs: QS.map((x, i) => ({ head: x.head, on: i === s.qtab, done: done[i], pick: () => this.setState({ qtab: i }) })),
+      text: q.text, problem: q.problem, hint: q.multi ? 'Pick any that apply' : '',
+      opts: q.opts.map(([id, name, desc, rec]) => {
+        const on = q.multi ? !!(a && a[id]) : a === id;
+        return { name, desc, rec, on, role: q.multi ? 'checkbox' : 'radio', radius: q.multi ? '4px' : '9999px',
+          ring: on ? 'var(--primary)' : 'var(--input)', fill: on ? 'var(--primary)' : 'transparent',
+          border: on ? 'var(--ring)' : 'var(--border)', bg: on ? 'color-mix(in oklab, var(--primary) 8%, transparent)' : 'transparent',
+          pick: () => {
+            const qa = { ...s.qa, [s.qtab]: q.multi ? { ...(a || {}), [id]: !on } : id };
+            const next = !q.multi && s.qtab < QS.length - 1 && !has(s.qa[s.qtab]) ? s.qtab + 1 : s.qtab;
+            this.setState({ qa, qtab: next });
+          } };
+      }),
+      count: n + ' of 3 answered', submitFade: all ? 1 : 0.5,
+      submit: () => { if (all) this.setState({ qd: false, sent: true }); else this.setState({ qtab: done.indexOf(false) }); } };
+    return { qd, waiting: !s.sent, answered: s.sent, count: n + ' of 3 answered',
+      open: () => this.setState({ qd: true }), undo: () => this.setState({ sent: false }),
+      answers: QS.map((x, i) => ({ q: x.text, a: nameOf(x, s.qa[i]) || '' })) };
+  }
+}
+</script>
+</body>
+</html>
