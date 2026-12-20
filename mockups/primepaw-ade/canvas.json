@@ -15,11 +15,20 @@
     "FactoryFloor.dc.html": {"x": 4560, "y": 1020, "w": 1440, "h": 900, "title": "Factory page: Factory view", "expand": "fill"},
     "FactoryPaused.dc.html": {"x": 1520, "y": 2040, "w": 1440, "h": 900, "title": "Factory: all paused", "expand": "fill", "is_interactive": true},
     "FactorySettings.dc.html": {"x": 3040, "y": 2040, "w": 1440, "h": 900, "title": "Factory page: Settings", "expand": "fill"},
-    "FactoryBlocked.dc.html": {"x": 1520, "y": 3060, "w": 1440, "h": 900, "title": "Factory: a Blocked task", "expand": "fill", "is_interactive": true}
+    "FactoryBlocked.dc.html": {"x": 1520, "y": 3060, "w": 1440, "h": 900, "title": "Factory: a Blocked task", "expand": "fill", "is_interactive": true},
+    "Home.dc.html": {"x": 6080, "y": 0, "w": 1440, "h": 900, "title": "Home: a thread with a session and a finish report", "expand": "fill", "is_interactive": true},
+    "HomeEmpty.dc.html": {"x": 6080, "y": 1020, "w": 1440, "h": 900, "title": "Home: new thread", "expand": "fill"},
+    "HomeAsk.dc.html": {"x": 6080, "y": 2040, "w": 1440, "h": 900, "title": "Home: Jarvis asks which workspace", "expand": "fill", "is_interactive": true},
+    "HomeMeet.dc.html": {"x": 6080, "y": 3060, "w": 1440, "h": 900, "title": "Home: meet your main agent", "expand": "fill", "is_interactive": true},
+    "ActionCenter.dc.html": {"x": 7600, "y": 0, "w": 1440, "h": 900, "title": "Action Center", "expand": "fill", "is_interactive": true},
+    "ActionCenterAnswering.dc.html": {"x": 7600, "y": 1020, "w": 1440, "h": 900, "title": "Action Center: answering a question", "expand": "fill", "is_interactive": true},
+    "ActionCenterReport.dc.html": {"x": 7600, "y": 2040, "w": 1440, "h": 900, "title": "Action Center: a finish report", "expand": "fill", "is_interactive": true},
+    "ActionCenterEmpty.dc.html": {"x": 7600, "y": 3060, "w": 1440, "h": 900, "title": "Action Center: nothing needs you", "expand": "fill"}
   },
-  "order": ["Main.dc.html", "Factory.dc.html", "FactoryTasks.dc.html", "FactoryOverview.dc.html", "Session.dc.html", "FactoryEmpty.dc.html", "FactoryKanban.dc.html", "FactoryFloor.dc.html", "FactoryPaused.dc.html", "FactorySettings.dc.html", "FactoryBlocked.dc.html"],
+  "order": ["Main.dc.html", "Factory.dc.html", "FactoryTasks.dc.html", "FactoryOverview.dc.html", "Session.dc.html", "FactoryEmpty.dc.html", "FactoryKanban.dc.html", "FactoryFloor.dc.html", "FactoryPaused.dc.html", "FactorySettings.dc.html", "FactoryBlocked.dc.html", "Home.dc.html", "HomeEmpty.dc.html", "HomeAsk.dc.html", "HomeMeet.dc.html", "ActionCenter.dc.html", "ActionCenterAnswering.dc.html", "ActionCenterReport.dc.html", "ActionCenterEmpty.dc.html"],
   "notes": {
-    "t1": {"x": 0, "y": -300, "text": "Primepaw in the honeypot system · Dark Modern · chat and factory", "kind": "title1", "maxW": 6000}
+    "t1": {"x": 0, "y": -300, "text": "Primepaw in the honeypot system · Dark Modern · chat and factory", "kind": "title1", "maxW": 6000},
+    "t2": {"x": 6080, "y": -300, "text": "Home and the Action Center", "kind": "title1", "maxW": 2960}
   },
   "designSystems": [
     {"title": "Primepaw", "namespace": "primepaw", "artifact": "https://claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF", "version": "1797163602-636d", "copiedAt": "2026-12-20T04:27:45Z"}
