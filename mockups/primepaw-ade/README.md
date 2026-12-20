@@ -9,6 +9,9 @@ Live canvas: https://claude.ai/artifact/G6iQ8QSX3soGfDk3QTizBw
 
 ## Boards
 
+The canvas is laid out in five sections, in the order you would meet them: 1 · Home, 2 · Sessions, 3 · Action Center,
+4 · Factory: every factory, 5 · Factory: one factory. The table below is in the order the boards were made.
+
 | File | Diorama source | What |
 |---|---|---|
 | `Main.dc.html` | `Diorama.dc.html` | The chat shell: a 48px icon rail (the twelve areas, with the Action Center, Sessions and PRs counts), the sessions list grouped by workspace with child sessions on a stem, and the open session, ORB-272: header with the agent, harness, linked task and the side-panel icons, a thread with two turn capsules, the agent's note, a tool approval, and the composer (model and effort, context gauge, YOLO, folder, branch, mic, send). Capsules fold, the approval can be answered and undone, and YOLO approves a waiting approval. |
