@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Action Center in Sirius</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="design-system-sirius/tokens.css">
+<link rel="stylesheet" href="design-system-sirius/components/bundle.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#05070d}
+a{color:#a9c8ff}a:hover{color:#d6e4ff}
+</style>
+</helmet>
+<div class="si-root" ref="{{rootRef}}" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}">
+<div class="si-sky" aria-hidden="true">
+  <div class="si-layer far"><sc-for list="{{sky.far}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+  <div class="si-layer mid"><sc-for list="{{sky.mid}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for>
+    <svg class="si-fig" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><line x1="1010" y1="150" x2="1110" y2="215"></line><line x1="1110" y1="215" x2="1215" y2="180"></line><line x1="1110" y1="215" x2="1150" y2="345"></line><line x1="1150" y1="345" x2="1290" y2="400"></line><line x1="1150" y1="345" x2="1075" y2="440"></line><line x1="1215" y1="180" x2="1300" y2="120"></line><circle cx="1010" cy="150" r="2"></circle><circle cx="1110" cy="215" r="3"></circle><circle cx="1215" cy="180" r="2"></circle><circle cx="1150" cy="345" r="2.5"></circle><circle cx="1290" cy="400" r="2"></circle><circle cx="1075" cy="440" r="2"></circle><circle cx="1300" cy="120" r="1.5"></circle><line x1="120" y1="640" x2="210" y2="700"></line><line x1="210" y1="700" x2="300" y2="665"></line><line x1="210" y1="700" x2="230" y2="800"></line><circle cx="120" cy="640" r="2"></circle><circle cx="210" cy="700" r="2.5"></circle><circle cx="300" cy="665" r="2"></circle><circle cx="230" cy="800" r="2"></circle></svg>
+  </div>
+  <div class="si-layer near"><sc-for list="{{sky.near}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+</div>
+
+<div class="app">
+<nav class="rail" aria-label="Primary">
+  <a class="rb paw {{rail.jarvis}}" href="Main.dc.html" aria-label="Jarvis, your main agent" title="Jarvis, your main agent"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="paw-l" fill="none" d="M7 13L12.5 7L19.5 7L25 13M7 13L16 21L25 13M12.5 7L16 21L19.5 7"></path><g class="paw-s"><circle cx="7" cy="13" r="2"></circle><circle cx="12.5" cy="7" r="2"></circle><circle cx="19.5" cy="7" r="2"></circle><circle cx="25" cy="13" r="2"></circle><circle cx="16" cy="21" r="3.6"></circle></g></svg><span class="si-badge" aria-hidden="true">2</span></a>
+  <a class="rb {{rail.action}}" href="ActionCenter.dc.html" aria-label="Action Center" title="Action Center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg><span class="si-badge" aria-hidden="true">6</span></a>
+  <a class="rb {{rail.sessions}}" href="Sessions.dc.html" aria-label="Sessions" title="Sessions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.4-4.9A8 8 0 1 1 21 12z"></path></svg><span class="si-badge" aria-hidden="true">1</span></a>
+  <a class="rb {{rail.workspaces}}" href="Workspaces.dc.html" aria-label="Workspaces" title="Workspaces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></a>
+  <a class="rb {{rail.memory}}" href="Memory.dc.html" aria-label="Memory" title="Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18ZM12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18ZM12 5v13"></path></svg></a>
+  <a class="rb {{rail.notes}}" href="Notes.dc.html" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20M9 6h7M9 10h5"></path></svg></a>
+  <a class="rb {{rail.artifacts}}" href="Artifacts.dc.html" aria-label="Artifacts" title="Artifacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v4H8zM8 5H5v16h14V5h-3M9 12h6M9 16h6"></path></svg></a>
+  <a class="rb {{rail.workflows}}" href="Workflows.dc.html" aria-label="Workflows" title="Workflows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"></path></svg></a>
+  <a class="rb {{rail.ideas}}" href="Ideas.dc.html" aria-label="Idea board" title="Idea board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"></path></svg></a>
+  <a class="rb {{rail.tasks}}" href="Tasks.dc.html" aria-label="Tasks" title="Tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5h17v17h-17zM6.5 9H15v8.5H6.5zM9 12.5h3.5V15H9z"></path></svg></a>
+  <a class="rb {{rail.kanban}}" href="Kanban.dc.html" aria-label="Kanban" title="Kanban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v7h-4z"></path></svg></a>
+  <a class="rb {{rail.factory}}" href="Factory.dc.html" aria-label="Factory" title="Factory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V5h3v7l5-3v3l5-3v3l5-3v11zM7.5 16h1M12.5 16h1M17.5 16h1"></path></svg></a>
+  <button class="rb" aria-label="PRs" title="PRs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v6M18 15V9a3 3 0 0 0-3-3h-3M13 3l-3 3 3 3"></path></svg><span class="si-badge" aria-hidden="true">7</span></button>
+  <span class="sp"></span>
+  <a class="rb {{rail.settings}}" href="Settings.dc.html" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.5 1.5M16.2 16.2l1.5 1.5M6.3 17.7l1.5-1.5M16.2 7.8l1.5-1.5"></path></svg></a>
+</nav>
+
+<div class="pg">
+  <div class="pg-bar si-pane">
+    <h1>Action Center</h1><span class="sub">{{needs}}</span><span class="grow"></span>
+    <div class="ftabs" role="tablist" aria-label="What waits on you"><i class="tabpill" aria-hidden="true"></i><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button class="si-btn {{t.cls}}" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}<sc-if value="{{t.has}}" hint-placeholder-val="{{true}}"><span class="si-badge" aria-hidden="true">{{t.n}}</span></sc-if></button></sc-for></div>
+  </div>
+  <main class="sheet si-pane"><div class="scroll" onScroll="{{onScroll}}"><div class="stack lg" style="max-width: 1100px; margin: 0 auto">
+    <section aria-label="Factories" class="stack">
+      <div class="rowx"><span class="si-label">Factories</span><span class="mut">{{facLine}}</span></div>
+      <div class="cards" style="grid-template-columns: repeat(4, minmax(0, 1fr))"><sc-for list="{{facs}}" as="f" hint-placeholder-count="4"><a class="si-card tile" href="Factory.dc.html" aria-label="{{f.aria}}">
+        <div class="rowx"><i class="si-star {{f.stCls}}" aria-hidden="true"></i><h3 style="flex: 1">{{f.name}}</h3></div>
+        <span class="si-slots" aria-hidden="true"><sc-for list="{{f.slots}}" as="s" hint-placeholder-count="4"><i class="{{s.cls}}"></i></sc-for></span>
+        <p>{{f.line}}</p>
+      </a></sc-for></div>
+    </section>
+    <sc-if value="{{isA}}" hint-placeholder-val="{{true}}"><sc-for list="{{answers}}" as="a" hint-placeholder-count="3"><section class="si-card is-wait ask" aria-label="{{a.aria}}">
+      <div class="ask-top"><span class="si-pill is-wait"><i class="si-star is-wait" aria-hidden="true"></i>Waiting on you</span><span class="si-label">{{a.kind}}</span><span class="grow"></span><span class="mut">{{a.where}}</span></div>
+      <sc-if value="{{a.isQ}}" hint-placeholder-val="{{true}}">
+        <div class="rowx"><span class="ava sm" aria-hidden="true">{{a.initial}}</span><h2 class="ask-q" style="flex: 1">{{a.head}}</h2><sc-if value="{{a.closed}}" hint-placeholder-val="{{true}}"><button class="si-btn is-sol" onClick="{{a.open}}">Answer</button></sc-if></div>
+        <sc-if value="{{a.opened}}" hint-placeholder-val="{{false}}">
+          <sc-for list="{{a.qs}}" as="q" hint-placeholder-count="1"><div class="stack"><span class="si-label">{{q.head}}</span><h3 class="h3">{{q.text}}</h3><p class="ask-p">{{q.problem}}</p>
+            <div class="opts" role="radiogroup" aria-label="{{q.text}}"><sc-for list="{{q.opts}}" as="o" hint-placeholder-count="3"><button class="opt {{o.cls}}" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}"><span class="rd" aria-hidden="true"></span><span><b>{{o.name}}</b><sc-if value="{{o.rec}}" hint-placeholder-val="{{false}}"><span class="si-chip">Recommended</span></sc-if><small>{{o.desc}}</small></span></button></sc-for></div>
+          </div></sc-for>
+          <div class="ask-f"><button class="si-btn is-sol" onClick="{{a.submit}}">{{a.submitLabel}}</button><span>{{a.left}}</span></div>
+        </sc-if>
+      </sc-if>
+      <sc-if value="{{a.isAp}}" hint-placeholder-val="{{false}}">
+        <h2 class="ask-q">{{a.ask}}</h2>
+        <p class="si-chip" style="align-self: flex-start; padding: 6px 10px">{{a.cmd}}</p>
+        <p class="ask-p">{{a.why}}</p>
+        <div class="ask-f"><button class="si-btn is-sol" onClick="{{a.done}}">Allow once</button><button class="si-btn" onClick="{{a.done}}">Allow for this session</button><button class="si-btn is-danger" onClick="{{a.done}}">Deny</button></div>
+      </sc-if>
+    </section></sc-for></sc-if>
+    <sc-if value="{{isB}}" hint-placeholder-val="{{false}}"><sc-for list="{{blocked}}" as="b" hint-placeholder-count="3"><section class="si-card is-fail ask" aria-label="{{b.task}}, blocked">
+      <div class="ask-top"><span class="si-pill is-fail"><i class="si-star is-fail" aria-hidden="true"></i>Blocked</span><span class="si-label">{{b.reason}}</span><span class="grow"></span><span class="mut">{{b.since}}</span></div>
+      <h2 class="ask-q">{{b.task}}</h2><p class="ask-p" style="font-size: 14px; line-height: 21px">{{b.text}}</p>
+      <div class="ask-f"><button class="si-btn" onClick="{{b.act}}">{{b.btn}}</button><a class="si-btn" href="Factory.dc.html">Open the task</a></div>
+    </section></sc-for></sc-if>
+    <sc-if value="{{isP}}" hint-placeholder-val="{{false}}"><sc-for list="{{prs}}" as="p" hint-placeholder-count="3"><section class="si-card ask" aria-label="Pull request {{p.pr}}">
+      <div class="ask-top"><span class="si-chip">{{p.pr}}</span><span class="si-chip">{{p.branch}}</span><span class="si-pill {{p.ckCls}}"><i class="si-star {{p.ckCls}}" aria-hidden="true"></i>{{p.checks}}</span><span class="grow"></span><span class="mono">{{p.time}}</span></div>
+      <h2 class="ask-q">{{p.title}}</h2><p class="ask-p" style="font-size: 14px; line-height: 21px">{{p.text}}</p>
+      <p class="mut">{{p.repo}} · from {{p.from}} · {{p.diff}} · {{p.files}}</p>
+      <div class="ask-f"><button class="si-btn is-light" onClick="{{p.act}}">Approve</button><button class="si-btn">Open on GitHub</button></div>
+    </section></sc-for></sc-if>
+    <sc-if value="{{isR}}" hint-placeholder-val="{{false}}"><sc-for list="{{reports}}" as="r" hint-placeholder-count="1"><section class="si-card is-done ask" aria-label="Finish report for {{r.key}}">
+      <div class="ask-top"><span class="si-pill is-done"><i class="si-star is-done" aria-hidden="true"></i>Done</span><span class="si-chip">{{r.key}}</span><span class="si-chip">PR {{r.pr}} merged</span><span class="grow"></span><span class="mut">{{r.fac}} · {{r.done}} · {{r.took}}</span></div>
+      <h2 class="h2">{{r.title}}</h2>
+      <p class="si-voice">{{r.summary}}</p>
+      <ol class="si-trail wide"><sc-for list="{{r.sessions}}" as="s" hint-placeholder-count="4"><li><i class="si-node is-past" aria-hidden="true"></i><span class="k">{{s.step}}</span><span>{{s.note}}</span><span class="tm">{{s.min}}</span></li></sc-for></ol>
+      <ul class="p" style="margin: 0; padding-left: 18px"><sc-for list="{{r.points}}" as="pt" hint-placeholder-count="3"><li>{{pt.t}}</li></sc-for></ul>
+      <div class="ask-f"><button class="si-btn" onClick="{{r.act}}">Dismiss</button><span>{{r.tracker}} · {{r.board}}</span></div>
+    </section></sc-for></sc-if>
+    <sc-if value="{{none}}" hint-placeholder-val="{{false}}"><div class="empty"><i class="si-star is-done" aria-hidden="true"></i><p class="si-voice">Nothing here waits on you.</p><p class="p">The factories carry on, and anything that needs you lands on this page.</p></div></sc-if>
+  </div></div></main>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+// the sky: the same seeded stars on every load, in three layers
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function layer(n, seed) {
+  const r = rng(seed), out = [];
+  for (let i = 0; i < n; i++) {
+    let c = ''; const k = r();
+    if (k > .93) c = 'warm'; else if (k > .86) c = 'cool'; else if (k > .83) c = 'red';
+    if (r() > .7) c += ' b';
+    let d = '0s'; if (r() > .86) { c += ' tw'; d = (-r() * 5).toFixed(2) + 's'; }
+    out.push({ c, x: (r() * 100).toFixed(2) + '%', y: (r() * 100).toFixed(2) + '%', d });
+  }
+  return out;
+}
+const SKY = { far: layer(170, 7), mid: layer(60, 19), near: layer(14, 31) };
+// parallax: the pointer and the scroll set three numbers on the root; the stylesheet moves each layer by its depth. Nothing re-renders.
+function skyVals(self) {
+  const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const set = (k, v) => { if (self.rootEl) self.rootEl.style.setProperty(k, v); };
+  return {
+    sky: SKY,
+    rootRef: (el) => { self.rootEl = el; },
+    onMove: (e) => { const r = self.rootEl; if (!r || still()) return; const b = r.getBoundingClientRect(); set('--px', (((e.clientX - b.left) / b.width - .5) * 2).toFixed(3)); set('--py', (((e.clientY - b.top) / b.height - .5) * 2).toFixed(3)); },
+    onLeave: () => { set('--px', 0); set('--py', 0); },
+    onScroll: (e) => { if (still()) return; set('--sy', Math.min(1.5, e.currentTarget.scrollTop / 400).toFixed(3)); }
+  };
+}
+const RAIL = ['jarvis', 'action', 'sessions', 'workspaces', 'memory', 'notes', 'artifacts', 'workflows', 'ideas', 'tasks', 'kanban', 'factory', 'settings'];
+function railOf(on) { return Object.fromEntries(RAIL.map((k) => [k, k === on ? 'on' : ''])); }
+const ICON = { chev: 'M6 9l6 6 6-6', back: 'M15 6l-6 6 6 6', plus: 'M12 5v14M5 12h14', check: 'M5 12.5l4.5 4.5L19 7.5', x: 'M6 6l12 12M18 6L6 18', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5' };
+function segs(text) { return String(text).split('`').map((t, i) => ({ t, code: i % 2 === 1, plain: i % 2 === 0 })).filter((g) => g.t); }
+function plainOf(text) { return String(text).replace(/`/g, ''); }
+
+// motion: after each render, slide the tab pill under the selected tab and swap in any status text that changed
+const SWAP = '.card-h .si-pill, .tsq .ft, .pg-bar .sub, .top .si-pill, .top .meta, .slotline b, .ocard .n, .jhead small, .side-h + .side-b > .rowx .si-pill';
+function motionSync(self) {
+  const root = self.rootEl; if (!root || typeof matchMedia !== 'function') return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('.ftabs').forEach((box) => {
+    const pill = box.querySelector('.tabpill'), on = box.querySelector('.si-btn.is-on'); if (!pill || !on) return;
+    const snap = !box.classList.contains('has-pill') || still; if (snap) pill.style.transition = 'none';
+    pill.style.width = on.offsetWidth + 'px'; pill.style.height = on.offsetHeight + 'px'; pill.style.transform = 'translate(' + on.offsetLeft + 'px, ' + on.offsetTop + 'px)';
+    if (snap) { void pill.offsetWidth; pill.style.transition = ''; box.classList.add('has-pill'); }
+  });
+  if (!self.seen) self.seen = new WeakMap();
+  root.querySelectorAll(SWAP).forEach((el) => { const t = el.textContent, was = self.seen.get(el); self.seen.set(el, t); if (still || was === undefined || was === t) return; el.classList.remove('si-swap-in'); void el.offsetWidth; el.classList.add('si-swap-in'); });
+}
+function motionMount(self) {
+  motionSync(self);
+  const again = () => { if (self.rootEl) { self.rootEl.querySelectorAll('.ftabs').forEach((b) => b.classList.remove('has-pill')); motionSync(self); } };
+  self.onResize = again; window.addEventListener('resize', again);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+}
+// ---------- Action Center: everything that waits on you, in one place. Everything here is made up. ----------
+const O = (id, name, desc, rec) => ({ id, name, desc, rec: !!rec });
+const Q_EVENTS = [
+  { head: 'Event names', text: 'How should the browser events be named?', problem: 'The server already sends events like invoice.paid. Browser events can follow the same pattern or get their own, and whichever it is will show up in every dashboard built on them.',
+    opts: [O('dot', 'object.action', 'Same as the server: invoice.viewed, plan.changed. One naming rule for everything.', 1), O('ui', 'ui_ prefix', 'ui_invoice_viewed. Easy to tell apart from server events, but a second rule to remember.'), O('free', 'Free text', 'Whatever each page calls it. Fast now, messy later.')] },
+  { head: 'Batching', text: 'How often should the browser send its events?', problem: 'Sending each event on its own is simple but chatty: a busy page makes dozens of requests a minute. Batching saves requests and can lose the last few events if the tab closes.',
+    opts: [O('five', 'Every 5 s, or 20 events', 'Flushes on page hide too, so little is lost.', 1), O('each', 'One by one', 'Nothing is lost, and a busy page makes dozens of requests a minute.')] } ];
+const Q_WS = [{ head: 'Workspace', text: 'Which workspace should I start this in?', problem: 'The banner belongs in the web app, but the trial length comes from billing. Starting in the wrong one means a second session later, so it is worth a quick check.',
+  opts: [O('lighthouse', 'Lighthouse Web', 'Where the onboarding page lives. It can read the trial end from the billing API as it is.', 1), O('orbit', 'Orbit Billing', 'Where trials are defined. Only if the billing API needs a new field first.'), O('primepaw', 'primepaw', 'The shared shell. Only if the banner should show on every page, not just onboarding.')] }];
+const ANSWERS = [
+  { id: 'q1', k: 'q', who: 'implementer-agent', fac: 'orbit', where: 'ORB-272 Browser events · Orbit Billing factory', qs: Q_EVENTS },
+  { id: 'q2', k: 'q', who: 'Jarvis', where: 'Onboarding banner · a thread on Home', qs: Q_WS },
+  { id: 'a1', k: 'ap', where: 'from the Add CSV export session · 9:41', ask: 'May I push this branch?', cmd: 'git push origin feat/csv-export', why: 'Pushes the export so the PR can open. Nothing on main changes.' } ];
+const WHY = { checks: ['Retry', 'checks failed'], decision: ['Answer', 'needs a decision'], access: ['Fix in Settings', 'missing a secret'] };
+const BLOCKED = [
+  { id: 'b1', task: 'LH-131 Search index rebuild', fac: 'lighthouse', why: 'checks', since: 'blocked 12 min', text: 'Checks failed twice: 2 of 14, both on the search index fixture timing out. Nothing in the diff touches it, so a retry may be all it needs.' },
+  { id: 'b2', task: 'GW-77 Rate limits per key', fac: 'gateway', why: 'decision', since: 'blocked 40 min', text: 'The plan needs one decision from you before any code is written: where the per-key limits are stored.' },
+  { id: 'b3', task: 'GW-80 Staging smoke tests', fac: 'gateway', why: 'access', since: 'blocked 1 h 5 min', text: 'The runner has no STAGING_DATABASE_URL, so the smoke tests cannot reach a database. Add the secret and the task picks up where it stopped.' } ];
+const PRS = [
+  { id: 'p1', pr: '#921', title: 'Fix token refresh', repo: 'gateway', branch: 'fix/token-refresh', from: 'the auth-fix session', diff: '+48 −12', files: '4 files', checks: '14 checks pass', ok: true, time: '9:24', text: 'Refreshes the token on a 401 before the retry, so people stop getting logged out after an hour.' },
+  { id: 'p2', pr: '#926', title: 'Rate limit headers', repo: 'gateway', branch: 'feat/rate-limit-headers', from: 'Mina Okafor', diff: '+131 −9', files: '7 files', checks: '2 of 14 checks fail', ok: false, time: '8:15', text: 'Adds X-RateLimit-Limit and X-RateLimit-Remaining to every API response, read from the key’s bucket.' },
+  { id: 'p3', pr: '#312', title: 'LH-270 Empty state for saved searches', repo: 'lighthouse-web', branch: 'lh-270-empty-state', from: 'the Lighthouse Web factory', diff: '+96 −4', files: '3 files', checks: '22 checks pass', ok: true, time: 'Yesterday', text: 'Shows a short hint and a Save button when a workspace has no saved searches yet.' } ];
+const REPORTS = [{ id: 'r1', key: 'LH-268', title: 'Saved searches', fac: 'Lighthouse Web', done: 'Mon 16:42', tracker: 'LH-268 in Jira', board: 'Lighthouse issues · Done', pr: '#309',
+  sessions: [['Planning', 12], ['Plan review', 4], ['Implementation', 91], ['Testing', 21], ['Code review', 12], ['Implementation', 27, 'round 2']],
+  summary: 'Saved searches are in. Save the search you are on from the results header, give it a name, and it waits under Saved in the search menu. They are kept per workspace through the preferences API, so the server did not change.',
+  points: ['9 files, +412 −38, 31 new tests', 'Names over 64 characters are cut with an ellipsis', 'At most 20 a workspace; the 21st asks you to remove one first'] }];
+const FACS = [{ id: 'orbit', name: 'Orbit Billing', cap: 6, run: 3, queued: 4 }, { id: 'lighthouse', name: 'Lighthouse Web', cap: 4, run: 2, queued: 2 }, { id: 'gateway', name: 'Gateway', cap: 4, run: 1, queued: 1 }, { id: 'primepaw', name: 'primepaw', cap: 3, run: 0, queued: 3, paused: true }];
+
+class Component extends DCLogic {
+  state = { tab: 'a', gone: {}, open: { q1: true }, picks: {} };
+  renderVals() {
+    const st = this.state, live = (xs) => xs.filter((x) => !st.gone[x.id]), drop = (id) => () => this.setState({ gone: { ...st.gone, [id]: true } });
+    const A = live(ANSWERS), B = live(BLOCKED), P = live(PRS), R = live(REPORTS);
+    const n = A.length + B.length + P.length;
+    const tabs = [['a', 'To answer', A.length], ['b', 'Blocked', B.length], ['p', 'PRs to approve', P.length], ['r', 'Finished', R.length]];
+    const shown = { a: A, b: B, p: P, r: R }[st.tab];
+    return {
+      ...skyVals(this), rail: railOf('action'),
+      needs: n ? n + (n === 1 ? ' thing needs you' : ' things need you') : 'nothing needs you',
+      tabs: tabs.map(([id, label, c]) => ({ label, n: String(c), has: c > 0 && id !== 'r', on: st.tab === id, cls: st.tab === id ? 'is-on' : '', pick: () => this.setState({ tab: id }) })),
+      isA: st.tab === 'a', isB: st.tab === 'b', isP: st.tab === 'p', isR: st.tab === 'r', none: shown.length === 0,
+      facLine: FACS.filter((f) => !f.paused).length + ' running · ' + FACS.reduce((a, f) => a + f.run, 0) + ' slots in use · ' + B.length + ' blocked',
+      facs: FACS.map((f) => { const w = A.filter((a) => a.fac === f.id).length, b = B.filter((x) => x.fac === f.id).length;
+        const slots = Array.from({ length: f.cap }, (_, i) => ({ cls: i < f.run ? 'on' : i < f.run + w ? 'wait' : i < f.run + w + b ? 'fail' : '' }));
+        const state = f.paused ? 'Paused' : b ? b + ' blocked' : 'Running';
+        return { name: f.name, slots, stCls: f.paused ? 'is-idle' : b ? 'is-fail' : w ? 'is-wait' : 'is-run', line: state + ' · ' + f.run + ' of ' + f.cap + ' in flight · ' + f.queued + ' queued', aria: f.name + ' factory, ' + state }; }),
+      answers: A.map((a) => { if (a.k === 'ap') return { ...a, isAp: true, kind: 'Permission slip', aria: a.ask, done: drop(a.id) };
+        const opened = !!st.open[a.id], picks = st.picks[a.id] || {}, left = a.qs.filter((q) => !picks[q.head]).length;
+        return { isQ: true, kind: a.qs.length === 1 ? 'Question' : a.qs.length + ' questions', where: a.where, initial: a.who.charAt(0).toUpperCase(), aria: a.who + ' asks', head: a.who + (a.qs.length === 1 ? ' has a question' : ' has ' + a.qs.length + ' questions'), opened, closed: !opened,
+          open: () => this.setState({ open: { ...st.open, [a.id]: true } }),
+          qs: a.qs.map((q) => ({ ...q, opts: q.opts.map((o) => ({ ...o, on: picks[q.head] === o.id, cls: picks[q.head] === o.id ? 'on' : '', pick: () => this.setState({ picks: { ...st.picks, [a.id]: { ...picks, [q.head]: o.id } } }) })) })),
+          submitLabel: a.qs.length === 1 ? 'Submit' : 'Submit all', left: left ? left + (left === 1 ? ' answer to go' : ' answers to go') : 'ready to send', submit: left ? () => {} : drop(a.id) }; }),
+      blocked: B.map((b) => ({ ...b, btn: WHY[b.why][0], reason: WHY[b.why][1], act: drop(b.id) })),
+      prs: P.map((p) => ({ ...p, ckCls: p.ok ? 'is-done' : 'is-fail', act: drop(p.id) })),
+      reports: R.map((r) => ({ ...r, took: Math.floor(r.sessions.reduce((a, s) => a + s[1], 0) / 60) + ' h ' + (r.sessions.reduce((a, s) => a + s[1], 0) % 60) + ' min in sessions', sessions: r.sessions.map(([step, min, note]) => ({ step, min: min + ' min', note: note || '' })), points: r.points.map((t) => ({ t })), act: drop(r.id) }))
+    };
+  }
+}
+// motion hooks: run after the screen's own lifecycle
+(function () { const P = Component.prototype, m = P.componentDidMount, u = P.componentDidUpdate, w = P.componentWillUnmount; P.componentDidMount = function () { if (m) m.apply(this, arguments); motionMount(this); }; P.componentDidUpdate = function () { if (u) u.apply(this, arguments); motionSync(this); }; P.componentWillUnmount = function () { if (w) w.apply(this, arguments); window.removeEventListener('resize', this.onResize); }; })();
+</script>
+</body>
+</html>

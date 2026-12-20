@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sessions, one open, in Sirius</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="design-system-sirius/tokens.css">
+<link rel="stylesheet" href="design-system-sirius/components/bundle.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#05070d}
+a{color:#a9c8ff}a:hover{color:#d6e4ff}
+</style>
+</helmet>
+<div class="si-root" ref="{{rootRef}}" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}">
+<div class="si-sky" aria-hidden="true">
+  <div class="si-layer far"><sc-for list="{{sky.far}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+  <div class="si-layer mid"><sc-for list="{{sky.mid}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for>
+    <svg class="si-fig" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><line x1="1010" y1="150" x2="1110" y2="215"></line><line x1="1110" y1="215" x2="1215" y2="180"></line><line x1="1110" y1="215" x2="1150" y2="345"></line><line x1="1150" y1="345" x2="1290" y2="400"></line><line x1="1150" y1="345" x2="1075" y2="440"></line><line x1="1215" y1="180" x2="1300" y2="120"></line><circle cx="1010" cy="150" r="2"></circle><circle cx="1110" cy="215" r="3"></circle><circle cx="1215" cy="180" r="2"></circle><circle cx="1150" cy="345" r="2.5"></circle><circle cx="1290" cy="400" r="2"></circle><circle cx="1075" cy="440" r="2"></circle><circle cx="1300" cy="120" r="1.5"></circle><line x1="120" y1="640" x2="210" y2="700"></line><line x1="210" y1="700" x2="300" y2="665"></line><line x1="210" y1="700" x2="230" y2="800"></line><circle cx="120" cy="640" r="2"></circle><circle cx="210" cy="700" r="2.5"></circle><circle cx="300" cy="665" r="2"></circle><circle cx="230" cy="800" r="2"></circle></svg>
+  </div>
+  <div class="si-layer near"><sc-for list="{{sky.near}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+</div>
+
+<div class="app">
+<nav class="rail" aria-label="Primary">
+  <a class="rb paw {{rail.jarvis}}" href="Main.dc.html" aria-label="Jarvis, your main agent" title="Jarvis, your main agent"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="paw-l" fill="none" d="M7 13L12.5 7L19.5 7L25 13M7 13L16 21L25 13M12.5 7L16 21L19.5 7"></path><g class="paw-s"><circle cx="7" cy="13" r="2"></circle><circle cx="12.5" cy="7" r="2"></circle><circle cx="19.5" cy="7" r="2"></circle><circle cx="25" cy="13" r="2"></circle><circle cx="16" cy="21" r="3.6"></circle></g></svg><span class="si-badge" aria-hidden="true">2</span></a>
+  <a class="rb {{rail.action}}" href="ActionCenter.dc.html" aria-label="Action Center" title="Action Center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg><span class="si-badge" aria-hidden="true">6</span></a>
+  <a class="rb {{rail.sessions}}" href="Sessions.dc.html" aria-label="Sessions" title="Sessions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.4-4.9A8 8 0 1 1 21 12z"></path></svg><span class="si-badge" aria-hidden="true">1</span></a>
+  <a class="rb {{rail.workspaces}}" href="Workspaces.dc.html" aria-label="Workspaces" title="Workspaces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></a>
+  <a class="rb {{rail.memory}}" href="Memory.dc.html" aria-label="Memory" title="Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18ZM12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18ZM12 5v13"></path></svg></a>
+  <a class="rb {{rail.notes}}" href="Notes.dc.html" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20M9 6h7M9 10h5"></path></svg></a>
+  <a class="rb {{rail.artifacts}}" href="Artifacts.dc.html" aria-label="Artifacts" title="Artifacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v4H8zM8 5H5v16h14V5h-3M9 12h6M9 16h6"></path></svg></a>
+  <a class="rb {{rail.workflows}}" href="Workflows.dc.html" aria-label="Workflows" title="Workflows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"></path></svg></a>
+  <a class="rb {{rail.ideas}}" href="Ideas.dc.html" aria-label="Idea board" title="Idea board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"></path></svg></a>
+  <a class="rb {{rail.tasks}}" href="Tasks.dc.html" aria-label="Tasks" title="Tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5h17v17h-17zM6.5 9H15v8.5H6.5zM9 12.5h3.5V15H9z"></path></svg></a>
+  <a class="rb {{rail.kanban}}" href="Kanban.dc.html" aria-label="Kanban" title="Kanban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v7h-4z"></path></svg></a>
+  <a class="rb {{rail.factory}}" href="Factory.dc.html" aria-label="Factory" title="Factory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V5h3v7l5-3v3l5-3v3l5-3v11zM7.5 16h1M12.5 16h1M17.5 16h1"></path></svg></a>
+  <button class="rb" aria-label="PRs" title="PRs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v6M18 15V9a3 3 0 0 0-3-3h-3M13 3l-3 3 3 3"></path></svg><span class="si-badge" aria-hidden="true">7</span></button>
+  <span class="sp"></span>
+  <a class="rb {{rail.settings}}" href="Settings.dc.html" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.5 1.5M16.2 16.2l1.5 1.5M6.3 17.7l1.5-1.5M16.2 7.8l1.5-1.5"></path></svg></a>
+</nav>
+
+<aside class="panel si-pane" aria-label="Sessions by workspace">
+  <div class="ptop">
+    <div class="rowx" style="flex-wrap: nowrap"><h1 class="si-title" style="flex: 1">Sessions</h1><button class="si-btn is-light">New session</button></div>
+    <label class="si-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5"></path></svg><input type="search" placeholder="Search sessions…" aria-label="Search sessions" onInput="{{onFind}}"></label>
+    <div class="filters" role="group" aria-label="Filter sessions"><sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><button class="si-btn is-sm {{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div>
+  </div>
+  <div class="plist">
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+      <div class="sec-h" style="padding-left: 12px; padding-right: 12px"><span class="rowx"><i class="wsd {{g.wsCls}}" aria-hidden="true"></i><span class="si-label">{{g.name}}</span></span><small>{{g.count}}</small></div>
+      <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="4"><div class="{{r.wrap}}"><button class="si-row {{r.cls}}" onClick="{{r.pick}}" aria-current="{{r.cur}}" aria-label="{{r.aria}}"><span class="tr-1"><i class="si-star {{r.stCls}}" aria-hidden="true"></i><span class="tr-t">{{r.t}}</span><sc-if value="{{r.attn}}" hint-placeholder-val="{{false}}"><span class="si-badge" aria-hidden="true">1</span></sc-if><span class="tr-tm">{{r.dur}}</span></span></button></div></sc-for>
+    </sc-for>
+  </div>
+</aside>
+<main class="sheet si-pane">
+  <header class="top" style="gap: 12px">
+    <span class="ava {{cur.avaCls}}" aria-hidden="true">{{cur.initial}}</span>
+    <h1 class="si-title" style="min-width: 0">{{cur.t}}</h1>
+    <span class="si-chip">{{cur.harness}}</span>
+    <sc-if value="{{cur.hasTask}}" hint-placeholder-val="{{false}}"><span class="si-chip">{{cur.task}}</span></sc-if>
+    <span class="si-pill {{cur.stCls}}"><i class="si-star {{cur.stCls}}" aria-hidden="true"></i>{{cur.stLabel}}</span>
+    <span class="grow"></span>
+    <div class="rowx" role="group" aria-label="Session panels"><sc-for list="{{mods}}" as="m" hint-placeholder-count="4"><button class="si-btn is-sm {{m.cls}}" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.label}}<span class="mono">{{m.n}}</span></button></sc-for></div>
+  </header>
+  <div class="pg-row" style="gap: 0">
+    <div class="sheet" style="flex: 1">
+      <div class="content" onScroll="{{onScroll}}" ref="{{scrollRef}}"><div class="col" style="padding-left: 0">
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="4"><div class="turn {{it.turnCls}}">
+          <sc-if value="{{it.isUser}}" hint-placeholder-val="{{false}}"><div class="si-card note">{{it.text}}</div></sc-if>
+          <sc-if value="{{it.isSaid}}" hint-placeholder-val="{{true}}"><p class="si-voice">{{it.text}}</p></sc-if>
+          <sc-if value="{{it.isCap}}" hint-placeholder-val="{{false}}"><section class="si-card" aria-label="What the agent did">
+            <button class="cap" onClick="{{it.toggle}}" aria-expanded="{{it.open}}"><span class="tb">{{it.time}}</span><span class="ct"><strong>{{it.title}}</strong><small>{{it.sub}}</small></span><span class="si-const" aria-hidden="true"><sc-for list="{{it.dots}}" as="d" hint-placeholder-count="3"><sc-if value="{{d.link}}" hint-placeholder-val="{{true}}"><i class="si-link is-past"></i></sc-if><i class="si-node {{d.cls}}"></i></sc-for></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+            <sc-if value="{{it.open}}" hint-placeholder-val="{{false}}"><div class="capbody"><ol class="si-trail"><sc-for list="{{it.steps}}" as="s" hint-placeholder-count="3"><li><i class="si-node {{s.cls}}" aria-hidden="true"></i><span class="k">{{s.label}}</span><span class="si-code">{{s.detail}}</span><span class="tm">{{s.time}}</span></li></sc-for></ol></div></sc-if>
+          </section></sc-if>
+          <sc-if value="{{it.isSlip}}" hint-placeholder-val="{{false}}"><section class="si-card is-wait ask" aria-label="Permission slip">
+            <div class="ask-top"><span class="si-pill is-wait"><i class="si-star is-wait" aria-hidden="true"></i>Waiting on you</span><span class="si-label">Permission slip</span></div>
+            <h2 class="ask-q">{{it.title}}</h2>
+            <p class="si-chip" style="white-space: normal; align-self: flex-start; padding: 6px 10px">{{it.cmd}}</p>
+            <p class="ask-p">{{it.why}}</p>
+            <div class="ask-f"><button class="si-btn is-sol" onClick="{{it.once}}">Allow once</button><button class="si-btn" onClick="{{it.always}}">Allow for this session</button><button class="si-btn is-danger" onClick="{{it.deny}}">Deny</button></div>
+          </section></sc-if>
+          <sc-if value="{{it.isDone}}" hint-placeholder-val="{{false}}"><p class="dline"><span class="si-pill {{it.cls}}"><i class="si-star {{it.cls}}" aria-hidden="true"></i>{{it.label}}</span><span class="dt si-code">{{it.text}}</span></p></sc-if>
+        </div></sc-for>
+        <sc-if value="{{working}}" hint-placeholder-val="{{false}}"><div class="turn"><p class="think" role="status"><i class="si-star is-run" aria-hidden="true"></i><span class="si-shimmer">{{nowLine}}</span></p></div></sc-if>
+      </div></div>
+      <footer class="foot"><div class="comp">
+  <label class="si-sr" for="ta">{{compLabel}}</label>
+  <textarea id="ta" rows="2" placeholder="{{placeholder}}" ref="{{taRef}}" onInput="{{onInput}}" onKeyDown="{{onKey}}"></textarea>
+  <div class="bar">
+    <button class="si-btn is-sm" aria-label="Model and effort: Sonnet 5.5, high">Sonnet 5.5 <span class="ebars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></button>
+    <span class="si-chip" title="Context window left">{{ctxLeft}} left</span>
+    <button class="si-switch" role="switch" aria-checked="{{yolo}}" onClick="{{toggleYolo}}" aria-label="YOLO: skip permission prompts"><i></i>YOLO</button>
+    <span class="si-chip">{{chat.ws}}</span><span class="si-chip">{{chat.branch}}</span>
+    
+    <button class="si-ibtn mic" aria-label="Dictate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+    <button class="si-ibtn is-light {{sendCls}}" onClick="{{send}}" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+  </div>
+</div>
+</footer>
+    </div>
+    <sc-if value="{{hasMod}}" hint-placeholder-val="{{false}}"><aside class="side" style="border-left: 1px solid rgba(190, 205, 255, 0.13); width: 360px" aria-label="{{mod.title}}">
+      <div class="side-h"><h2>{{mod.title}}</h2><button class="si-ibtn" onClick="{{closeMod}}" aria-label="Close the panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+      <div class="side-b">
+        <sc-if value="{{mod.isTodos}}" hint-placeholder-val="{{false}}"><ul class="lst"><sc-for list="{{mod.todos}}" as="t" hint-placeholder-count="3"><li><i class="si-star {{t.cls}}" aria-hidden="true"></i><span class="t">{{t.t}}</span><span class="mut">{{t.state}}</span></li></sc-for></ul></sc-if>
+        <sc-if value="{{mod.isPrs}}" hint-placeholder-val="{{false}}"><sc-for list="{{mod.prs}}" as="p" hint-placeholder-count="2"><section class="si-card tile" aria-label="Pull request {{p.n}}">
+          <div class="rowx"><span class="si-pill {{p.cls}}"><i class="si-star {{p.cls}}" aria-hidden="true"></i>{{p.st}}</span><span class="mono">#{{p.n}} · {{p.at}}</span></div>
+          <h3>{{p.t}}</h3><p class="mono">{{p.head}} → {{p.base}}</p>
+          <ul class="lst"><sc-for list="{{p.checks}}" as="c" hint-placeholder-count="3"><li style="padding: 6px 0"><i class="si-star {{c.cls}}" aria-hidden="true"></i><span class="t">{{c.name}}</span><span class="mono">{{c.note}}</span></li></sc-for></ul>
+        </section></sc-for></sc-if>
+        <sc-if value="{{mod.isGit}}" hint-placeholder-val="{{false}}"><ul class="lst"><sc-for list="{{mod.git}}" as="g" hint-placeholder-count="3"><li><span class="t si-code">{{g.f}}</span><span class="mono" style="color: #62d6a6">+{{g.a}}</span><span class="mono" style="color: #ff7d6b">−{{g.d}}</span></li></sc-for></ul></sc-if>
+        <sc-if value="{{mod.isTasks}}" hint-placeholder-val="{{false}}"><ul class="lst"><sc-for list="{{mod.tasks}}" as="t" hint-placeholder-count="2"><li><i class="si-star {{t.cls}}" aria-hidden="true"></i><span class="t"><b>{{t.t}}</b><br>{{t.who}} · {{t.st}}</span><span class="mono">{{t.dur}}</span></li></sc-for></ul></sc-if>
+        <sc-if value="{{mod.none}}" hint-placeholder-val="{{false}}"><p class="p">Nothing here for this session yet.</p></sc-if>
+      </div>
+    </aside></sc-if>
+  </div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+// the sky: the same seeded stars on every load, in three layers
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function layer(n, seed) {
+  const r = rng(seed), out = [];
+  for (let i = 0; i < n; i++) {
+    let c = ''; const k = r();
+    if (k > .93) c = 'warm'; else if (k > .86) c = 'cool'; else if (k > .83) c = 'red';
+    if (r() > .7) c += ' b';
+    let d = '0s'; if (r() > .86) { c += ' tw'; d = (-r() * 5).toFixed(2) + 's'; }
+    out.push({ c, x: (r() * 100).toFixed(2) + '%', y: (r() * 100).toFixed(2) + '%', d });
+  }
+  return out;
+}
+const SKY = { far: layer(170, 7), mid: layer(60, 19), near: layer(14, 31) };
+// parallax: the pointer and the scroll set three numbers on the root; the stylesheet moves each layer by its depth. Nothing re-renders.
+function skyVals(self) {
+  const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const set = (k, v) => { if (self.rootEl) self.rootEl.style.setProperty(k, v); };
+  return {
+    sky: SKY,
+    rootRef: (el) => { self.rootEl = el; },
+    onMove: (e) => { const r = self.rootEl; if (!r || still()) return; const b = r.getBoundingClientRect(); set('--px', (((e.clientX - b.left) / b.width - .5) * 2).toFixed(3)); set('--py', (((e.clientY - b.top) / b.height - .5) * 2).toFixed(3)); },
+    onLeave: () => { set('--px', 0); set('--py', 0); },
+    onScroll: (e) => { if (still()) return; set('--sy', Math.min(1.5, e.currentTarget.scrollTop / 400).toFixed(3)); }
+  };
+}
+const RAIL = ['jarvis', 'action', 'sessions', 'workspaces', 'memory', 'notes', 'artifacts', 'workflows', 'ideas', 'tasks', 'kanban', 'factory', 'settings'];
+function railOf(on) { return Object.fromEntries(RAIL.map((k) => [k, k === on ? 'on' : ''])); }
+const ICON = { chev: 'M6 9l6 6 6-6', back: 'M15 6l-6 6 6 6', plus: 'M12 5v14M5 12h14', check: 'M5 12.5l4.5 4.5L19 7.5', x: 'M6 6l12 12M18 6L6 18', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5' };
+function segs(text) { return String(text).split('`').map((t, i) => ({ t, code: i % 2 === 1, plain: i % 2 === 0 })).filter((g) => g.t); }
+function plainOf(text) { return String(text).replace(/`/g, ''); }
+
+// motion: after each render, slide the tab pill under the selected tab and swap in any status text that changed
+const SWAP = '.card-h .si-pill, .tsq .ft, .pg-bar .sub, .top .si-pill, .top .meta, .slotline b, .ocard .n, .jhead small, .side-h + .side-b > .rowx .si-pill';
+function motionSync(self) {
+  const root = self.rootEl; if (!root || typeof matchMedia !== 'function') return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('.ftabs').forEach((box) => {
+    const pill = box.querySelector('.tabpill'), on = box.querySelector('.si-btn.is-on'); if (!pill || !on) return;
+    const snap = !box.classList.contains('has-pill') || still; if (snap) pill.style.transition = 'none';
+    pill.style.width = on.offsetWidth + 'px'; pill.style.height = on.offsetHeight + 'px'; pill.style.transform = 'translate(' + on.offsetLeft + 'px, ' + on.offsetTop + 'px)';
+    if (snap) { void pill.offsetWidth; pill.style.transition = ''; box.classList.add('has-pill'); }
+  });
+  if (!self.seen) self.seen = new WeakMap();
+  root.querySelectorAll(SWAP).forEach((el) => { const t = el.textContent, was = self.seen.get(el); self.seen.set(el, t); if (still || was === undefined || was === t) return; el.classList.remove('si-swap-in'); void el.offsetWidth; el.classList.add('si-swap-in'); });
+}
+function motionMount(self) {
+  motionSync(self);
+  const again = () => { if (self.rootEl) { self.rootEl.querySelectorAll('.ftabs').forEach((b) => b.classList.remove('has-pill')); motionSync(self); } };
+  self.onResize = again; window.addEventListener('resize', again);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+}
+// ---------- Sessions: every session, grouped by workspace, one open. Everything here is made up. ----------
+const S = (id, harness, agent, t, st, dur, branch, x) => Object.assign({ id, harness, agent, t, st, dur, branch }, x || {});
+const WS = [
+  { id: 'lighthouse', name: 'Lighthouse Web', sessions: [
+    S('s1', 'claude', 'curator', 'Nightly digest: curator drafts the changelog', 'busy', '22:21', 'feat/curator-digest'),
+    S('s1a', 'claude', 'curator', 'Collect merged PRs since Monday', 'done', '3:12', 'feat/curator-digest', { by: 's1' }),
+    S('s1b', 'claude', 'curator', 'Draft changelog entries', 'busy', '6:40', 'feat/curator-digest', { by: 's1' }),
+    S('s2', 'codex', 'implementer', 'Rebase feature onto main and release-2.4', 'busy', '4:55', 'feat/LH-281'),
+    S('s3', 'claude', 'issue', 'Issue Creator', 'attn', '6h 06m', 'main') ] },
+  { id: 'orbit', name: 'Orbit Billing', sessions: [
+    S('s4', 'claude', 'implementer', 'Sticky checkout sessions', 'busy', '2h 33m', 'feat/sticky-checkout'),
+    S('s4a', 'codex', 'implementer', 'Pin the session cookie', 'busy', '41:07', 'feat/sticky-checkout', { by: 's4' }),
+    S('s4b', 'claude', 'reviewer', 'Checkout load test', 'idle', '18:22', 'feat/sticky-checkout', { by: 's4' }),
+    S('s5', 'codex', 'triage', 'ORB-272 - Browser telemetry', 'busy', '1h 53m', 'feat/ORB-272-telemetry'),
+    S('s6', 'pi', 'triage', 'Ticket triage', 'idle', '1:40', 'main'),
+    S('s8', 'pi', 'implementer', 'Filter invoices by date and correlate with refunds', 'idle', '1:02', 'main'),
+    S('s9', 'claude', 'release', 'Move worker pool to private subnets', 'done', '0:34', 'feat/private-workers'),
+    S('s12', 'claude', 'reviewer', 'Cross-tenant access audit', 'idle', '46:18', 'fix/ORB-266'),
+    S('s13', 'claude', 'reviewer', 'Find recent ORB-prefixed pull requests', 'new', '—', 'main') ] },
+  { id: 'fleet', name: 'Fleet Infra Deploy', sessions: [
+    S('s17', 'codex', 'release', 'Refresh image digests', 'busy', '12:08', 'chore/FI-121-digests'),
+    S('s18', 'claude', 'release', 'Move preprod images to the new registry', 'busy', '31:44', 'chore/registry-move'),
+    S('s19', 'pi', 'support', 'Rotate deploy keys', 'idle', '2h 10m', 'main') ] }
+];
+const SST = { busy: ['Working', 'is-run'], attn: ['Waiting on you', 'is-wait'], idle: ['Idle', 'is-idle'], done: ['Done', 'is-done'], new: ['Not started', 'is-idle'] };
+const HARNESS = { claude: 'Claude', codex: 'Codex', pi: 'Pi' };
+const AGENTS = { curator: ['Curator', 'c-comet'], implementer: ['Implementer', ''], issue: ['Issue creator', 'c-moon'], reviewer: ['Reviewer', 'c-aurora'], triage: ['Triage', 'c-moon'], release: ['Release', 'c-comet'], support: ['Support', 'c-moon'] };
+const TASK_OF = { s1: 'LH-274', s2: 'LH-281', s4: 'ORB-260', s5: 'ORB-272', s9: 'FI-118', s12: 'ORB-233', s17: 'FI-121' };
+const KIND = { think: '', read: 'is-past', bash: 'is-now', ask: 'is-now is-wait', edit: 'is-now is-done' };
+const CAP = (id, time, sub, steps) => ({ k: 'cap', id, time, sub, steps: steps.map(([k, detail, t]) => ({ k, label: k === 'think' ? 'thinking' : k, detail, time: t })) });
+const THREADS = {
+  s3: [
+    { k: 'user', text: 'Open an issue for synced cards showing markdown as plain text. Check how local cards render it first.' },
+    CAP('c1', '0:13', '2 LLM calls · 1 tool call', [['think', 'Local vs synced cards share one view; find the branch', '4s'], ['read', 'src/cards/card-detail.tsx', '0.3s']]),
+    { k: 'said', text: 'Line 212 renders markdown but line 180 renders plain text, so I’ll check what separates them.' },
+    CAP('c2', '0:31', '4 LLM calls · 4 tool calls', [['bash', "git log -S'plain text' -- src/cards/card-detail.tsx", '1.1s'], ['read', 'src/ui/markdown-view.tsx', '0.2s'], ['read', 'src/sync/tracker.ts', '0.2s'], ['bash', 'grep -rn "allowRawHtml" src/ | head', '0.4s']]),
+    { k: 'said', text: 'Local cards render markdown, but synced cards from the tracker deliberately show plain text. That is what the ticket needs to change.' },
+    { k: 'slip', title: 'The session wants to run a command', cmd: 'gh issue create --title "Render synced card descriptions as markdown" --label enhancement', why: 'It opens one issue in acme/lighthouse. Nothing in the working tree changes.', after: 'Opened issue #218, “Render synced card descriptions as markdown”, with the two code references and the reason synced cards were left as plain text.', no: 'I did not open the issue. The draft is in the side chat if you want to file it yourself.' } ]
+};
+const REPLY = {
+  s1: 'The curator now writes the digest to docs/changelog/2026-10-30.md and opens a draft PR each night. Two feeds still return 403; I’m retrying them with the service account.',
+  s2: 'Rebased onto origin/main and release-2.4. One conflict in package.json resolved in favour of the release pin. Tests are running.',
+  s4: 'Sticky checkout sessions are enabled on the load balancer with a 12h cookie. Verifying the health check still passes across both zones.',
+  s9: 'Move complete. Both worker pools are on private subnets and the NAT route is in place. Nothing else to do here.',
+  s18: 'Found 14 preprod images tagged with the old registry. Moving them in batches of five so the registry rate limit isn’t hit.'
+};
+const GENERIC = (id) => [
+  { k: 'user', text: 'Pick this up from where the last session left off and summarise the state.' },
+  CAP('g1', '0:21', '3 LLM calls · 2 tool calls', [['think', 'Read the last reply and the working tree first', '6s'], ['read', 'last reply · 1.4k tokens', '0.2s'], ['bash', 'git status --short && git log --oneline -3', '0.9s']]),
+  { k: 'said', text: REPLY[id] || 'Nothing has changed since the last reply. The branch is clean and one step is left on the list.' } ];
+const PRS = {
+  s4: [{ n: 412, t: 'Sticky checkout rollout plan', st: 'Open', head: 'feat/sticky-checkout', base: 'main', at: '2 hours ago', checks: [['build', 'pass', '2m 14s'], ['unit tests', 'pass', '4m 02s'], ['lint', 'pass', '38s'], ['e2e checkout', 'pass', '7m 51s']] },
+    { n: 418, t: 'Cookie TTL guard', st: 'Draft', head: 'feat/cookie-ttl-guard', base: 'feat/sticky-checkout', at: '35 minutes ago', checks: [['build', 'pass', '2m 09s'], ['unit tests', 'fail', '2 failing'], ['lint', 'pass', '36s'], ['e2e checkout', 'run', 'running']] }],
+  s5: [{ n: 377, t: 'Browser telemetry: event batching', st: 'Open', head: 'feat/ORB-272-telemetry', base: 'main', at: '1 hour ago', checks: [['build', 'pass', '2m 31s'], ['unit tests', 'pass', '3m 48s']] }]
+};
+const BG = { s3: [['Issue 218 draft', 'Implementer', 'running', '4:12'], ['Label sweep', 'Triage', 'done', '0:58']], s4: [['e2e suite', 'Implementer', 'running', '12:40']], s5: [['Telemetry docs', 'Curator', 'waiting on you', '—']] };
+const GIT = [['src/cards/card-detail.tsx', 38, 12], ['src/ui/markdown-view.tsx', 6, 1], ['src/lib/safe-link.ts', 41, 0], ['tests/card-detail.test.tsx', 57, 3]];
+const TODOS = { s3: [['Find where synced cards render', true], ['Check why they were left as plain text', true], ['Open the issue', false], ['Link it from the board', false]] };
+const CHK = { pass: 'is-done', fail: 'is-fail', run: 'is-run' };
+
+class Component extends DCLogic {
+  state = { sel: 's3', find: '', filter: 'all', open: {}, mod: null, slip: {}, hasText: false, yolo: false, extra: {} };
+  componentDidMount() { this.toEnd(); }
+  toEnd() { setTimeout(() => { if (this.scrollEl) this.scrollEl.scrollTop = this.scrollEl.scrollHeight; }, 40); }
+  find(id) { for (const w of WS) { const s = w.sessions.find((x) => x.id === id); if (s) return { ...s, ws: w }; } return null; }
+  send() {
+    const ta = this.ta, text = ta ? ta.value.trim() : ''; if (!text) return; const id = this.state.sel;
+    ta.value = ''; this.setState({ hasText: false, extra: { ...this.state.extra, [id]: (this.state.extra[id] || []).concat([{ k: 'user', text }]) } }); this.toEnd();
+  }
+  renderVals() {
+    const st = this.state, q = st.find.trim().toLowerCase();
+    const cur = this.find(st.sel), slipDone = st.slip[cur.id];
+    const status = (s) => (s.id === 's3' && st.slip.s3) ? 'idle' : s.st;
+    const groups = WS.map((w) => {
+      const rows = w.sessions.filter((s) => (!q || s.t.toLowerCase().includes(q)) && (st.filter === 'all' || (st.filter === 'active' && ['busy', 'attn'].includes(status(s))) || (st.filter === 'needs' && status(s) === 'attn')));
+      return { name: w.name, wsCls: 'w-' + w.id, count: String(rows.length), rows: rows.map((s) => { const x = SST[status(s)], on = s.id === st.sel; return { t: s.t, dur: s.dur, stCls: x[1], attn: status(s) === 'attn', wrap: s.by ? 'stem' : '', cls: on ? 'is-on' : '', cur: on ? 'true' : undefined, aria: s.t + ', ' + x[0] + ', ' + w.name, pick: () => { this.setState({ sel: s.id, mod: null }); this.toEnd(); } }; }) };
+    }).filter((g) => g.rows.length);
+    const base = (THREADS[cur.id] || GENERIC(cur.id)).concat(st.extra[cur.id] || []);
+    const items = base.map((x) => {
+      const v = { turnCls: x.k === 'user' ? 'me' : '', isUser: x.k === 'user', isSaid: x.k === 'said', isCap: x.k === 'cap', isSlip: x.k === 'slip' && !slipDone, isDone: x.k === 'slip' && !!slipDone, text: x.text };
+      if (x.k === 'cap') { const key = cur.id + x.id, open = !!st.open[key]; Object.assign(v, { time: x.time, title: x.steps.length + (x.steps.length === 1 ? ' step' : ' steps'), sub: x.sub, open, dots: x.steps.map((s, i) => ({ link: i > 0, cls: 'is-past' })), steps: x.steps.map((s) => ({ ...s, cls: 'is-past' })), toggle: () => this.setState({ open: { ...st.open, [key]: !open } }) }); }
+      if (x.k === 'slip') { const decide = (how) => () => { this.setState({ slip: { ...st.slip, [cur.id]: how } }); this.toEnd(); };
+        Object.assign(v, { title: x.title, cmd: x.cmd, why: x.why, once: decide('once'), always: decide('always'), deny: decide('deny'), cls: slipDone === 'deny' ? 'is-fail' : 'is-done', label: slipDone === 'deny' ? 'Denied' : slipDone === 'always' ? 'Allowed for this session' : 'Allowed once', text: x.cmd }); }
+      return v;
+    });
+    const slip = base.find((x) => x.k === 'slip');
+    if (slip && slipDone) items.push({ turnCls: '', isSaid: true, text: slipDone === 'deny' ? slip.no : slip.after });
+    const x = SST[status(cur)], ag = AGENTS[cur.agent];
+    const prs = PRS[cur.id] || [], bg = BG[cur.id] || [], todos = TODOS[cur.id] || [['Summarise the current state', true], ['Confirm the next step with you', false]];
+    const MODS = [['todos', 'Todos', todos.length], ['prs', 'Pull requests', prs.length], ['git', 'Git changes', GIT.length], ['tasks', 'Background tasks', bg.length]];
+    const mod = st.mod ? { title: MODS.find((m) => m[0] === st.mod)[1], isTodos: st.mod === 'todos', isPrs: st.mod === 'prs' && prs.length > 0, isGit: st.mod === 'git', isTasks: st.mod === 'tasks' && bg.length > 0,
+      none: (st.mod === 'prs' && !prs.length) || (st.mod === 'tasks' && !bg.length),
+      todos: todos.map(([t, d]) => ({ t, cls: d ? 'is-done' : 'is-idle', state: d ? 'done' : 'to do' })),
+      prs: prs.map((p) => ({ ...p, cls: p.st === 'Open' ? 'is-done' : 'is-idle', checks: p.checks.map(([name, r, note]) => ({ name, note, cls: CHK[r] })) })),
+      git: GIT.map(([f, a, d]) => ({ f, a, d })),
+      tasks: bg.map(([t, who, s, dur]) => ({ t, who, st: s, dur, cls: s === 'running' ? 'is-run' : s === 'done' ? 'is-done' : 'is-wait' })) } : {};
+    return {
+      ...skyVals(this), rail: railOf('sessions'),
+      onFind: (e) => this.setState({ find: e.target.value }),
+      filters: [['all', 'All'], ['active', 'Active'], ['needs', 'Needs you']].map(([id, label]) => ({ label, on: st.filter === id, cls: st.filter === id ? 'is-on' : '', pick: () => this.setState({ filter: id }) })),
+      groups,
+      cur: { t: cur.t, harness: HARNESS[cur.harness], hasTask: !!TASK_OF[cur.id], task: TASK_OF[cur.id] || '', stLabel: x[0], stCls: x[1], initial: ag[0].charAt(0), avaCls: ag[1] },
+      mods: MODS.map(([id, label, n]) => ({ label, n: String(n), on: st.mod === id, cls: st.mod === id ? 'is-on' : '', pick: () => this.setState({ mod: st.mod === id ? null : id }) })),
+      hasMod: !!st.mod, mod, closeMod: () => this.setState({ mod: null }),
+      items, working: status(cur) === 'busy', nowLine: cur.id === 's3' ? 'filing the issue…' : 'working…',
+      scrollRef: (el) => { this.scrollEl = el; },
+      chat: { ws: cur.ws.name, branch: cur.branch },
+      compLabel: 'Write to the session', placeholder: 'Write to ' + ag[0] + '…', ctxLeft: '68%', yolo: st.yolo, toggleYolo: () => this.setState({ yolo: !st.yolo }),
+      taRef: (el) => { this.ta = el; }, onInput: (e) => { const has = !!e.target.value.trim(); if (has !== st.hasText) this.setState({ hasText: has }); },
+      onKey: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.send(); } }, send: () => this.send(), sendCls: st.hasText ? '' : 'is-dim'
+    };
+  }
+}
+// motion hooks: run after the screen's own lifecycle
+(function () { const P = Component.prototype, m = P.componentDidMount, u = P.componentDidUpdate, w = P.componentWillUnmount; P.componentDidMount = function () { if (m) m.apply(this, arguments); motionMount(this); }; P.componentDidUpdate = function () { if (u) u.apply(this, arguments); motionSync(this); }; P.componentWillUnmount = function () { if (w) w.apply(this, arguments); window.removeEventListener('resize', this.onResize); }; })();
+</script>
+</body>
+</html>

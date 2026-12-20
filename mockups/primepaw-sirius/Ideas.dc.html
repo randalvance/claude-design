@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Idea board in Sirius</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="design-system-sirius/tokens.css">
+<link rel="stylesheet" href="design-system-sirius/components/bundle.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#05070d}
+a{color:#a9c8ff}a:hover{color:#d6e4ff}
+</style>
+</helmet>
+<div class="si-root" ref="{{rootRef}}" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}">
+<div class="si-sky" aria-hidden="true">
+  <div class="si-layer far"><sc-for list="{{sky.far}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+  <div class="si-layer mid"><sc-for list="{{sky.mid}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for>
+    <svg class="si-fig" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><line x1="1010" y1="150" x2="1110" y2="215"></line><line x1="1110" y1="215" x2="1215" y2="180"></line><line x1="1110" y1="215" x2="1150" y2="345"></line><line x1="1150" y1="345" x2="1290" y2="400"></line><line x1="1150" y1="345" x2="1075" y2="440"></line><line x1="1215" y1="180" x2="1300" y2="120"></line><circle cx="1010" cy="150" r="2"></circle><circle cx="1110" cy="215" r="3"></circle><circle cx="1215" cy="180" r="2"></circle><circle cx="1150" cy="345" r="2.5"></circle><circle cx="1290" cy="400" r="2"></circle><circle cx="1075" cy="440" r="2"></circle><circle cx="1300" cy="120" r="1.5"></circle><line x1="120" y1="640" x2="210" y2="700"></line><line x1="210" y1="700" x2="300" y2="665"></line><line x1="210" y1="700" x2="230" y2="800"></line><circle cx="120" cy="640" r="2"></circle><circle cx="210" cy="700" r="2.5"></circle><circle cx="300" cy="665" r="2"></circle><circle cx="230" cy="800" r="2"></circle></svg>
+  </div>
+  <div class="si-layer near"><sc-for list="{{sky.near}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+</div>
+
+<div class="app">
+<nav class="rail" aria-label="Primary">
+  <a class="rb paw {{rail.jarvis}}" href="Main.dc.html" aria-label="Jarvis, your main agent" title="Jarvis, your main agent"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="paw-l" fill="none" d="M7 13L12.5 7L19.5 7L25 13M7 13L16 21L25 13M12.5 7L16 21L19.5 7"></path><g class="paw-s"><circle cx="7" cy="13" r="2"></circle><circle cx="12.5" cy="7" r="2"></circle><circle cx="19.5" cy="7" r="2"></circle><circle cx="25" cy="13" r="2"></circle><circle cx="16" cy="21" r="3.6"></circle></g></svg><span class="si-badge" aria-hidden="true">2</span></a>
+  <a class="rb {{rail.action}}" href="ActionCenter.dc.html" aria-label="Action Center" title="Action Center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg><span class="si-badge" aria-hidden="true">6</span></a>
+  <a class="rb {{rail.sessions}}" href="Sessions.dc.html" aria-label="Sessions" title="Sessions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.4-4.9A8 8 0 1 1 21 12z"></path></svg><span class="si-badge" aria-hidden="true">1</span></a>
+  <a class="rb {{rail.workspaces}}" href="Workspaces.dc.html" aria-label="Workspaces" title="Workspaces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></a>
+  <a class="rb {{rail.memory}}" href="Memory.dc.html" aria-label="Memory" title="Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18ZM12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18ZM12 5v13"></path></svg></a>
+  <a class="rb {{rail.notes}}" href="Notes.dc.html" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20M9 6h7M9 10h5"></path></svg></a>
+  <a class="rb {{rail.artifacts}}" href="Artifacts.dc.html" aria-label="Artifacts" title="Artifacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v4H8zM8 5H5v16h14V5h-3M9 12h6M9 16h6"></path></svg></a>
+  <a class="rb {{rail.workflows}}" href="Workflows.dc.html" aria-label="Workflows" title="Workflows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"></path></svg></a>
+  <a class="rb {{rail.ideas}}" href="Ideas.dc.html" aria-label="Idea board" title="Idea board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"></path></svg></a>
+  <a class="rb {{rail.tasks}}" href="Tasks.dc.html" aria-label="Tasks" title="Tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5h17v17h-17zM6.5 9H15v8.5H6.5zM9 12.5h3.5V15H9z"></path></svg></a>
+  <a class="rb {{rail.kanban}}" href="Kanban.dc.html" aria-label="Kanban" title="Kanban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v7h-4z"></path></svg></a>
+  <a class="rb {{rail.factory}}" href="Factory.dc.html" aria-label="Factory" title="Factory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V5h3v7l5-3v3l5-3v3l5-3v11zM7.5 16h1M12.5 16h1M17.5 16h1"></path></svg></a>
+  <button class="rb" aria-label="PRs" title="PRs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v6M18 15V9a3 3 0 0 0-3-3h-3M13 3l-3 3 3 3"></path></svg><span class="si-badge" aria-hidden="true">7</span></button>
+  <span class="sp"></span>
+  <a class="rb {{rail.settings}}" href="Settings.dc.html" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.5 1.5M16.2 16.2l1.5 1.5M6.3 17.7l1.5-1.5M16.2 7.8l1.5-1.5"></path></svg></a>
+</nav>
+
+<aside class="panel si-pane" style="width: 270px" aria-label="Idea boards">
+  <div class="ptop"><div class="rowx" style="flex-wrap: nowrap"><h1 class="si-title" style="flex: 1">Idea board</h1></div></div>
+  <div class="sec-h"><span class="si-label">Boards</span></div>
+  <div class="pfix"><sc-for list="{{boards}}" as="b" hint-placeholder-count="3"><button class="si-row {{b.cls}}" onClick="{{b.pick}}" aria-current="{{b.cur}}"><span class="tr-1"><span class="tr-t">{{b.name}}</span><span class="tr-tm">{{b.n}}</span></span></button></sc-for></div>
+  <div class="sec-h"><span class="si-label">Notes on this board</span></div>
+  <div class="plist"><div class="tree"><sc-for list="{{tree}}" as="r" hint-placeholder-count="5"><button class="si-row {{r.cls}}" style="padding-left: {{r.pad}}" onClick="{{r.pick}}"><i class="hue {{r.hue}}" aria-hidden="true"></i><span class="tr-t" style="font-weight: 400">{{r.title}}</span></button></sc-for></div></div>
+</aside>
+<div class="pg">
+  <div class="pg-bar si-pane"><h1>{{boardName}}</h1><span class="sub">{{sub}}</span><sc-if value="{{canUndo}}" hint-placeholder-val="{{false}}"><button class="si-btn is-sm" onClick="{{undo}}">Undo</button></sc-if><span class="grow"></span>
+    <sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}"><div class="rowx" role="radiogroup" aria-label="Note light"><sc-for list="{{hues}}" as="h" hint-placeholder-count="5"><button class="si-ibtn" style="width: 30px; height: 30px" role="radio" aria-checked="{{h.on}}" aria-label="{{h.label}}" onClick="{{h.pick}}"><i class="hue {{h.cls}}" aria-hidden="true"></i></button></sc-for></div><button class="si-btn is-sm" onClick="{{addUnder}}">Add under</button><button class="si-btn is-sm is-danger" onClick="{{bin}}">Throw away</button></sc-if>
+    <button class="si-btn is-light" onClick="{{add}}">New note</button></div>
+  <main class="sheet si-pane"><div class="cork" ref="{{corkRef}}" onMouseMove="{{drag}}" onMouseUp="{{drop}}" onMouseLeave="{{drop}}">
+    <svg aria-hidden="true"><sc-for list="{{twine}}" as="e" hint-placeholder-count="3"><line x1="{{e.x1}}" y1="{{e.y1}}" x2="{{e.x2}}" y2="{{e.y2}}"></line></sc-for></svg>
+    <sc-for list="{{notes}}" as="n" hint-placeholder-count="5"><article class="idea {{n.cls}}" style="left: {{n.x}}; top: {{n.y}}; z-index: {{n.z}}" onMouseDown="{{n.grab}}" aria-label="{{n.title}}">
+      <span class="rowx"><i class="hue {{n.hue}}" aria-hidden="true"></i><span class="si-label">{{n.kind}}</span></span>
+      <h3>{{n.title}}</h3>
+      <sc-for list="{{n.lines}}" as="l" hint-placeholder-count="2"><sc-if value="{{l.isP}}" hint-placeholder-val="{{true}}"><p>{{l.t}}</p></sc-if><sc-if value="{{l.isTodo}}" hint-placeholder-val="{{false}}"><button class="todo {{l.cls}}" role="checkbox" aria-checked="{{l.done}}" onClick="{{l.tick}}"><i aria-hidden="true"></i><span>{{l.t}}</span></button></sc-if></sc-for>
+    </article></sc-for>
+    <sc-if value="{{none}}" hint-placeholder-val="{{false}}"><div class="empty" style="height: 100%"><p class="si-voice">An empty sky.</p><p class="p">New note puts the first one down.</p></div></sc-if>
+  </div></main>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+// the sky: the same seeded stars on every load, in three layers
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function layer(n, seed) {
+  const r = rng(seed), out = [];
+  for (let i = 0; i < n; i++) {
+    let c = ''; const k = r();
+    if (k > .93) c = 'warm'; else if (k > .86) c = 'cool'; else if (k > .83) c = 'red';
+    if (r() > .7) c += ' b';
+    let d = '0s'; if (r() > .86) { c += ' tw'; d = (-r() * 5).toFixed(2) + 's'; }
+    out.push({ c, x: (r() * 100).toFixed(2) + '%', y: (r() * 100).toFixed(2) + '%', d });
+  }
+  return out;
+}
+const SKY = { far: layer(170, 7), mid: layer(60, 19), near: layer(14, 31) };
+// parallax: the pointer and the scroll set three numbers on the root; the stylesheet moves each layer by its depth. Nothing re-renders.
+function skyVals(self) {
+  const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const set = (k, v) => { if (self.rootEl) self.rootEl.style.setProperty(k, v); };
+  return {
+    sky: SKY,
+    rootRef: (el) => { self.rootEl = el; },
+    onMove: (e) => { const r = self.rootEl; if (!r || still()) return; const b = r.getBoundingClientRect(); set('--px', (((e.clientX - b.left) / b.width - .5) * 2).toFixed(3)); set('--py', (((e.clientY - b.top) / b.height - .5) * 2).toFixed(3)); },
+    onLeave: () => { set('--px', 0); set('--py', 0); },
+    onScroll: (e) => { if (still()) return; set('--sy', Math.min(1.5, e.currentTarget.scrollTop / 400).toFixed(3)); }
+  };
+}
+const RAIL = ['jarvis', 'action', 'sessions', 'workspaces', 'memory', 'notes', 'artifacts', 'workflows', 'ideas', 'tasks', 'kanban', 'factory', 'settings'];
+function railOf(on) { return Object.fromEntries(RAIL.map((k) => [k, k === on ? 'on' : ''])); }
+const ICON = { chev: 'M6 9l6 6 6-6', back: 'M15 6l-6 6 6 6', plus: 'M12 5v14M5 12h14', check: 'M5 12.5l4.5 4.5L19 7.5', x: 'M6 6l12 12M18 6L6 18', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5' };
+function segs(text) { return String(text).split('`').map((t, i) => ({ t, code: i % 2 === 1, plain: i % 2 === 0 })).filter((g) => g.t); }
+function plainOf(text) { return String(text).replace(/`/g, ''); }
+
+// motion: after each render, slide the tab pill under the selected tab and swap in any status text that changed
+const SWAP = '.card-h .si-pill, .tsq .ft, .pg-bar .sub, .top .si-pill, .top .meta, .slotline b, .ocard .n, .jhead small, .side-h + .side-b > .rowx .si-pill';
+function motionSync(self) {
+  const root = self.rootEl; if (!root || typeof matchMedia !== 'function') return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('.ftabs').forEach((box) => {
+    const pill = box.querySelector('.tabpill'), on = box.querySelector('.si-btn.is-on'); if (!pill || !on) return;
+    const snap = !box.classList.contains('has-pill') || still; if (snap) pill.style.transition = 'none';
+    pill.style.width = on.offsetWidth + 'px'; pill.style.height = on.offsetHeight + 'px'; pill.style.transform = 'translate(' + on.offsetLeft + 'px, ' + on.offsetTop + 'px)';
+    if (snap) { void pill.offsetWidth; pill.style.transition = ''; box.classList.add('has-pill'); }
+  });
+  if (!self.seen) self.seen = new WeakMap();
+  root.querySelectorAll(SWAP).forEach((el) => { const t = el.textContent, was = self.seen.get(el); self.seen.set(el, t); if (still || was === undefined || was === t) return; el.classList.remove('si-swap-in'); void el.offsetWidth; el.classList.add('si-swap-in'); });
+}
+function motionMount(self) {
+  motionSync(self);
+  const again = () => { if (self.rootEl) { self.rootEl.querySelectorAll('.ftabs').forEach((b) => b.classList.remove('has-pill')); motionSync(self); } };
+  self.onResize = again; window.addEventListener('resize', again);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+}
+// ---------- Idea board: notes pinned anywhere, dragged freely, tied to the notes under them. Everything here is made up. ----------
+const I = (id, board, under, hue, x, y, title, lines) => ({ id, board, under, hue, x, y, title, lines });
+const NOTES0 = [
+  I('a', 'primepaw', null, 'u1', 60, 50, 'A main agent that plans the week', ['Monday: read the board, propose five tasks.', ['Draft the Monday prompt', true], ['Try it on last week', false]]),
+  I('b', 'primepaw', 'a', 'u1', 330, 200, 'It asks before it starts', ['One question sheet, not five slips.']),
+  I('c', 'primepaw', 'a', 'u1', 90, 320, 'It reports on Friday', [['What merged', true], ['What is stuck and why', false], ['What it would do next', false]]),
+  I('d', 'primepaw', null, 'u2', 560, 60, 'Sessions as a timeline', ['Scrub back to any step and branch from there.']),
+  I('e', 'primepaw', null, 'u3', 560, 340, 'Voice notes on the go', ['Dictate a ticket from the phone; the factory picks it up.', ['Does the composer’s mic cover this?', false]]),
+  I('f', 'primepaw', 'd', 'u2', 790, 200, 'Diff two sessions', ['Same ticket, two models, side by side.']),
+  I('g', 'launch', null, 'u4', 80, 60, 'Launch post', [['Outline', true], ['Screens', false]]), I('h', 'launch', null, 'u5', 380, 140, 'Who to tell first', ['The three teams already trying it.']),
+  I('i', 'someday', null, 'u5', 120, 90, 'A plugin market', ['Skills other people wrote.']) ];
+const BOARDS = [['primepaw', 'Primepaw'], ['launch', 'Launch week'], ['someday', 'Someday']];
+const HUES = [['u1', 'Blue-white'], ['u2', 'Cyan'], ['u3', 'Green'], ['u4', 'White'], ['u5', 'Pale']];
+
+class Component extends DCLogic {
+  state = { rev: 0, board: 'primepaw', sel: null, top: [] };
+  list() { if (!this.ns) this.ns = NOTES0.map((n) => ({ ...n, lines: n.lines.map((l) => Array.isArray(l) ? { t: l[0], todo: true, done: l[1] } : { t: l }) })); return this.ns; }
+  bump(x) { this.setState({ rev: this.state.rev + 1, ...(x || {}) }); }
+  renderVals() {
+    const st = this.state, all = this.list(), here = all.filter((n) => n.board === st.board), sel = here.find((n) => n.id === st.sel);
+    const front = (id) => st.top.filter((x) => x !== id).concat([id]);
+    const tree = []; const walk = (under, depth) => here.filter((n) => n.under === under).forEach((n) => { tree.push({ title: n.title, hue: n.hue, pad: 10 + depth * 16 + 'px', cls: n.id === st.sel ? 'is-on' : '', pick: () => this.setState({ sel: n.id, top: front(n.id) }) }); walk(n.id, depth + 1); });
+    walk(null, 0);
+    const add = (under) => () => { const id = 'n' + all.length, p = under ? all.find((n) => n.id === under) : null; all.push({ id, board: st.board, under: under || null, hue: p ? p.hue : 'u1', x: p ? p.x + 60 : 40 + (here.length * 37) % 500, y: p ? p.y + 150 : 40 + (here.length * 53) % 300, title: 'A new idea', lines: [{ t: 'Write it in markdown: headings, lists, todos.' }] }); this.bump({ sel: id, top: front(id) }); };
+    return {
+      ...skyVals(this), rail: railOf('ideas'),
+      boards: BOARDS.map(([id, name]) => ({ name, n: String(all.filter((n) => n.board === id).length), cls: st.board === id ? 'is-on' : '', cur: st.board === id ? 'true' : undefined, pick: () => this.setState({ board: id, sel: null }) })),
+      tree, boardName: BOARDS.find((b) => b[0] === st.board)[1], sub: here.length === 1 ? '1 note' : here.length + ' notes', none: here.length === 0,
+      hasSel: !!sel, hues: HUES.map(([cls, label]) => ({ cls, label, on: !!sel && sel.hue === cls, pick: () => { sel.hue = cls; this.bump(); } })),
+      add: add(null), addUnder: sel ? add(sel.id) : () => {}, canUndo: !!this.binned,
+      bin: () => { if (!sel) return; all.forEach((n) => { if (n.under === sel.id) n.under = sel.under; }); this.binned = sel; this.ns = all.filter((n) => n !== sel); this.bump({ sel: null }); },
+      undo: () => { if (this.binned) { this.ns = this.list().concat([this.binned]); this.binned = null; this.bump(); } },
+      corkRef: (el) => { this.cork = el; },
+      drag: (e) => { const g = this.g; if (!g) return; g.n.x = Math.max(0, g.x0 + e.clientX - g.cx); g.n.y = Math.max(0, g.y0 + e.clientY - g.cy); this.bump(); },
+      drop: () => { this.g = null; },
+      twine: here.filter((n) => n.under).map((n) => { const p = here.find((x) => x.id === n.under); return p ? { x1: p.x + 105, y1: p.y + 50, x2: n.x + 105, y2: n.y + 50 } : null; }).filter(Boolean),
+      notes: here.map((n) => ({ title: n.title, hue: n.hue, kind: n.under ? 'Under ' + (here.find((x) => x.id === n.under) || { title: '' }).title.split(' ').slice(0, 3).join(' ') : 'Note', x: n.x + 'px', y: n.y + 'px', z: 1 + st.top.indexOf(n.id) + 1, cls: n.id === st.sel ? 'on' : '',
+        grab: (e) => { if (e.target.closest && e.target.closest('button')) return; this.g = { n, x0: n.x, y0: n.y, cx: e.clientX, cy: e.clientY }; this.setState({ sel: n.id, top: front(n.id) }); },
+        lines: n.lines.map((l) => ({ t: l.t, isP: !l.todo, isTodo: !!l.todo, done: !!l.done, cls: l.done ? 'done' : '', tick: () => { l.done = !l.done; this.bump(); } })) }))
+    };
+  }
+}
+// motion hooks: run after the screen's own lifecycle
+(function () { const P = Component.prototype, m = P.componentDidMount, u = P.componentDidUpdate, w = P.componentWillUnmount; P.componentDidMount = function () { if (m) m.apply(this, arguments); motionMount(this); }; P.componentDidUpdate = function () { if (u) u.apply(this, arguments); motionSync(this); }; P.componentWillUnmount = function () { if (w) w.apply(this, arguments); window.removeEventListener('resize', this.onResize); }; })();
+</script>
+</body>
+</html>

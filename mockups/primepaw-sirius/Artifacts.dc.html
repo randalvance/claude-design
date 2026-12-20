@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Artifacts in Sirius</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="design-system-sirius/tokens.css">
+<link rel="stylesheet" href="design-system-sirius/components/bundle.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#05070d}
+a{color:#a9c8ff}a:hover{color:#d6e4ff}
+</style>
+</helmet>
+<div class="si-root" ref="{{rootRef}}" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}">
+<div class="si-sky" aria-hidden="true">
+  <div class="si-layer far"><sc-for list="{{sky.far}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+  <div class="si-layer mid"><sc-for list="{{sky.mid}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for>
+    <svg class="si-fig" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><line x1="1010" y1="150" x2="1110" y2="215"></line><line x1="1110" y1="215" x2="1215" y2="180"></line><line x1="1110" y1="215" x2="1150" y2="345"></line><line x1="1150" y1="345" x2="1290" y2="400"></line><line x1="1150" y1="345" x2="1075" y2="440"></line><line x1="1215" y1="180" x2="1300" y2="120"></line><circle cx="1010" cy="150" r="2"></circle><circle cx="1110" cy="215" r="3"></circle><circle cx="1215" cy="180" r="2"></circle><circle cx="1150" cy="345" r="2.5"></circle><circle cx="1290" cy="400" r="2"></circle><circle cx="1075" cy="440" r="2"></circle><circle cx="1300" cy="120" r="1.5"></circle><line x1="120" y1="640" x2="210" y2="700"></line><line x1="210" y1="700" x2="300" y2="665"></line><line x1="210" y1="700" x2="230" y2="800"></line><circle cx="120" cy="640" r="2"></circle><circle cx="210" cy="700" r="2.5"></circle><circle cx="300" cy="665" r="2"></circle><circle cx="230" cy="800" r="2"></circle></svg>
+  </div>
+  <div class="si-layer near"><sc-for list="{{sky.near}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+</div>
+
+<div class="app">
+<nav class="rail" aria-label="Primary">
+  <a class="rb paw {{rail.jarvis}}" href="Main.dc.html" aria-label="Jarvis, your main agent" title="Jarvis, your main agent"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="paw-l" fill="none" d="M7 13L12.5 7L19.5 7L25 13M7 13L16 21L25 13M12.5 7L16 21L19.5 7"></path><g class="paw-s"><circle cx="7" cy="13" r="2"></circle><circle cx="12.5" cy="7" r="2"></circle><circle cx="19.5" cy="7" r="2"></circle><circle cx="25" cy="13" r="2"></circle><circle cx="16" cy="21" r="3.6"></circle></g></svg><span class="si-badge" aria-hidden="true">2</span></a>
+  <a class="rb {{rail.action}}" href="ActionCenter.dc.html" aria-label="Action Center" title="Action Center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg><span class="si-badge" aria-hidden="true">6</span></a>
+  <a class="rb {{rail.sessions}}" href="Sessions.dc.html" aria-label="Sessions" title="Sessions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.4-4.9A8 8 0 1 1 21 12z"></path></svg><span class="si-badge" aria-hidden="true">1</span></a>
+  <a class="rb {{rail.workspaces}}" href="Workspaces.dc.html" aria-label="Workspaces" title="Workspaces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></a>
+  <a class="rb {{rail.memory}}" href="Memory.dc.html" aria-label="Memory" title="Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18ZM12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18ZM12 5v13"></path></svg></a>
+  <a class="rb {{rail.notes}}" href="Notes.dc.html" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20M9 6h7M9 10h5"></path></svg></a>
+  <a class="rb {{rail.artifacts}}" href="Artifacts.dc.html" aria-label="Artifacts" title="Artifacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v4H8zM8 5H5v16h14V5h-3M9 12h6M9 16h6"></path></svg></a>
+  <a class="rb {{rail.workflows}}" href="Workflows.dc.html" aria-label="Workflows" title="Workflows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"></path></svg></a>
+  <a class="rb {{rail.ideas}}" href="Ideas.dc.html" aria-label="Idea board" title="Idea board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"></path></svg></a>
+  <a class="rb {{rail.tasks}}" href="Tasks.dc.html" aria-label="Tasks" title="Tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5h17v17h-17zM6.5 9H15v8.5H6.5zM9 12.5h3.5V15H9z"></path></svg></a>
+  <a class="rb {{rail.kanban}}" href="Kanban.dc.html" aria-label="Kanban" title="Kanban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v7h-4z"></path></svg></a>
+  <a class="rb {{rail.factory}}" href="Factory.dc.html" aria-label="Factory" title="Factory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V5h3v7l5-3v3l5-3v3l5-3v11zM7.5 16h1M12.5 16h1M17.5 16h1"></path></svg></a>
+  <button class="rb" aria-label="PRs" title="PRs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v6M18 15V9a3 3 0 0 0-3-3h-3M13 3l-3 3 3 3"></path></svg><span class="si-badge" aria-hidden="true">7</span></button>
+  <span class="sp"></span>
+  <a class="rb {{rail.settings}}" href="Settings.dc.html" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.5 1.5M16.2 16.2l1.5 1.5M6.3 17.7l1.5-1.5M16.2 7.8l1.5-1.5"></path></svg></a>
+</nav>
+
+<div class="pg">
+  <div class="pg-bar si-pane">
+    <h1>Artifacts</h1><span class="sub">{{sub}}</span>
+    <sc-if value="{{canUndo}}" hint-placeholder-val="{{false}}"><button class="si-btn is-sm" onClick="{{undo}}">Undo unpin</button></sc-if>
+    <span class="grow"></span>
+    <div class="ftabs" role="group" aria-label="Filter by kind"><i class="tabpill" aria-hidden="true"></i><sc-for list="{{kinds}}" as="t" hint-placeholder-count="5"><button class="si-btn {{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}<span class="mono">{{t.n}}</span></button></sc-for></div>
+    <label class="si-field" style="width: 220px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5"></path></svg><input type="search" placeholder="Find by name or session…" aria-label="Find an artifact" onInput="{{onFind}}"></label>
+  </div>
+  <div class="pg-row">
+    <main class="sheet si-pane"><div class="scroll" onScroll="{{onScroll}}">
+      <div class="cards" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr))"><sc-for list="{{pins}}" as="p" hint-placeholder-count="6"><button class="si-card tile {{p.cls}}" onClick="{{p.pick}}" aria-pressed="{{p.on}}" aria-label="{{p.aria}}">
+        <span class="thumb" aria-hidden="true">
+          <sc-if value="{{p.isMd}}" hint-placeholder-val="{{true}}"><sc-for list="{{p.blocks}}" as="b" hint-placeholder-count="3"><span class="{{b.cls}}">{{b.t}}</span></sc-for></sc-if>
+          <sc-if value="{{p.isHtml}}" hint-placeholder-val="{{false}}"><span class="dh">{{p.pt}}</span><span class="stat"><sc-for list="{{p.stats}}" as="s" hint-placeholder-count="3"><span><b>{{s.v}}</b><span class="l">{{s.l}}</span></span></sc-for></span><span class="bars"><sc-for list="{{p.bars}}" as="h" hint-placeholder-count="6"><i style="height: {{h.h}}"></i></sc-for></span></sc-if>
+          <sc-if value="{{p.isImg}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 200 110" preserveAspectRatio="none"><path d="M0 92h200M0 62h200M0 32h200" stroke="rgba(190,205,255,.13)" fill="none"></path><path d="{{p.line}}" stroke="#a9c8ff" stroke-width="2" fill="none" stroke-linejoin="round"></path></svg></sc-if>
+          <sc-if value="{{p.isOther}}" hint-placeholder-val="{{false}}"><span class="stamp">{{p.ext}}</span></sc-if>
+        </span>
+        <h3>{{p.title}}</h3><span class="mono">{{p.meta}}</span>
+        <span class="rowx"><i class="wsd {{p.light}}" aria-hidden="true"></i><span class="mut">{{p.from}}</span></span>
+      </button></sc-for></div>
+      <sc-if value="{{none}}" hint-placeholder-val="{{false}}"><div class="empty"><i class="si-star is-idle" aria-hidden="true"></i><p class="si-voice">Nothing pinned here.</p><p class="p">Pin an artifact in a session’s Artifacts panel and it shows up on this page.</p></div></sc-if>
+    </div></main>
+    <sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}"><aside class="side si-pane" style="width: 460px" aria-label="{{d.title}}">
+      <div class="side-h"><h2>{{d.title}}</h2><button class="si-ibtn" onClick="{{close}}" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+      <div class="side-b">
+        <div class="thumb big">
+          <sc-if value="{{d.isMd}}" hint-placeholder-val="{{true}}"><sc-for list="{{d.blocks}}" as="b" hint-placeholder-count="3"><span class="{{b.cls}}">{{b.t}}</span></sc-for></sc-if>
+          <sc-if value="{{d.isHtml}}" hint-placeholder-val="{{false}}"><span class="mono">{{d.url}}</span><span class="dh">{{d.pt}}</span><span class="dp">{{d.psub}}</span><span class="stat"><sc-for list="{{d.stats}}" as="s" hint-placeholder-count="3"><span><b>{{s.v}}</b><span class="l">{{s.l}}</span></span></sc-for></span><span class="bars" style="min-height: 120px"><sc-for list="{{d.bars}}" as="h" hint-placeholder-count="6"><i style="height: {{h.h}}"></i></sc-for></span></sc-if>
+          <sc-if value="{{d.isImg}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 200 110" preserveAspectRatio="none" role="img" aria-label="{{d.alt}}" style="height: 230px"><path d="M0 92h200M0 62h200M0 32h200" stroke="rgba(190,205,255,.13)" fill="none"></path><path d="{{d.line}}" stroke="#a9c8ff" stroke-width="1.5" fill="none" stroke-linejoin="round"></path></svg></sc-if>
+          <sc-if value="{{d.isOther}}" hint-placeholder-val="{{false}}"><span class="stamp">{{d.ext}}</span><span class="dp" style="text-align: center">{{d.blind}}</span></sc-if>
+        </div>
+        <dl class="kv"><dt>Kind</dt><dd>{{d.meta}}</dd><dt>Session</dt><dd>{{d.session}}</dd><dt>Workspace</dt><dd>{{d.ws}}</dd><dt>Pinned</dt><dd>{{d.when}}</dd></dl>
+        <div class="rowx"><a class="si-btn is-light" href="Sessions.dc.html">Open the session</a><button class="si-btn">Copy</button><button class="si-btn">Download</button><button class="si-btn is-danger" onClick="{{d.unpin}}">Unpin</button></div>
+      </div>
+    </aside></sc-if>
+  </div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+// the sky: the same seeded stars on every load, in three layers
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function layer(n, seed) {
+  const r = rng(seed), out = [];
+  for (let i = 0; i < n; i++) {
+    let c = ''; const k = r();
+    if (k > .93) c = 'warm'; else if (k > .86) c = 'cool'; else if (k > .83) c = 'red';
+    if (r() > .7) c += ' b';
+    let d = '0s'; if (r() > .86) { c += ' tw'; d = (-r() * 5).toFixed(2) + 's'; }
+    out.push({ c, x: (r() * 100).toFixed(2) + '%', y: (r() * 100).toFixed(2) + '%', d });
+  }
+  return out;
+}
+const SKY = { far: layer(170, 7), mid: layer(60, 19), near: layer(14, 31) };
+// parallax: the pointer and the scroll set three numbers on the root; the stylesheet moves each layer by its depth. Nothing re-renders.
+function skyVals(self) {
+  const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const set = (k, v) => { if (self.rootEl) self.rootEl.style.setProperty(k, v); };
+  return {
+    sky: SKY,
+    rootRef: (el) => { self.rootEl = el; },
+    onMove: (e) => { const r = self.rootEl; if (!r || still()) return; const b = r.getBoundingClientRect(); set('--px', (((e.clientX - b.left) / b.width - .5) * 2).toFixed(3)); set('--py', (((e.clientY - b.top) / b.height - .5) * 2).toFixed(3)); },
+    onLeave: () => { set('--px', 0); set('--py', 0); },
+    onScroll: (e) => { if (still()) return; set('--sy', Math.min(1.5, e.currentTarget.scrollTop / 400).toFixed(3)); }
+  };
+}
+const RAIL = ['jarvis', 'action', 'sessions', 'workspaces', 'memory', 'notes', 'artifacts', 'workflows', 'ideas', 'tasks', 'kanban', 'factory', 'settings'];
+function railOf(on) { return Object.fromEntries(RAIL.map((k) => [k, k === on ? 'on' : ''])); }
+const ICON = { chev: 'M6 9l6 6 6-6', back: 'M15 6l-6 6 6 6', plus: 'M12 5v14M5 12h14', check: 'M5 12.5l4.5 4.5L19 7.5', x: 'M6 6l12 12M18 6L6 18', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5' };
+function segs(text) { return String(text).split('`').map((t, i) => ({ t, code: i % 2 === 1, plain: i % 2 === 0 })).filter((g) => g.t); }
+function plainOf(text) { return String(text).replace(/`/g, ''); }
+
+// motion: after each render, slide the tab pill under the selected tab and swap in any status text that changed
+const SWAP = '.card-h .si-pill, .tsq .ft, .pg-bar .sub, .top .si-pill, .top .meta, .slotline b, .ocard .n, .jhead small, .side-h + .side-b > .rowx .si-pill';
+function motionSync(self) {
+  const root = self.rootEl; if (!root || typeof matchMedia !== 'function') return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('.ftabs').forEach((box) => {
+    const pill = box.querySelector('.tabpill'), on = box.querySelector('.si-btn.is-on'); if (!pill || !on) return;
+    const snap = !box.classList.contains('has-pill') || still; if (snap) pill.style.transition = 'none';
+    pill.style.width = on.offsetWidth + 'px'; pill.style.height = on.offsetHeight + 'px'; pill.style.transform = 'translate(' + on.offsetLeft + 'px, ' + on.offsetTop + 'px)';
+    if (snap) { void pill.offsetWidth; pill.style.transition = ''; box.classList.add('has-pill'); }
+  });
+  if (!self.seen) self.seen = new WeakMap();
+  root.querySelectorAll(SWAP).forEach((el) => { const t = el.textContent, was = self.seen.get(el); self.seen.set(el, t); if (still || was === undefined || was === t) return; el.classList.remove('si-swap-in'); void el.offsetWidth; el.classList.add('si-swap-in'); });
+}
+function motionMount(self) {
+  motionSync(self);
+  const again = () => { if (self.rootEl) { self.rootEl.querySelectorAll('.ftabs').forEach((b) => b.classList.remove('has-pill')); motionSync(self); } };
+  self.onResize = again; window.addEventListener('resize', again);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+}
+// ---------- Artifacts: what you pinned in a session's Artifacts panel, newest first. Everything here is made up. ----------
+const WSP = { ob: ['Orbit Billing', 'w-orbit'], lh: ['Lighthouse Web', 'w-lighthouse'], fl: ['Fleet Infra', 'w-fleet'], pp: ['primepaw', 'w-primepaw'] };
+const dh = (t) => ({ cls: 'dh', t }), dp = (t) => ({ cls: 'dp', t });
+const PINS = [
+  { id: 'a41', kind: 'md', title: 'Sticky checkout rollout plan', size: 'Markdown · v2 · 1.1 KB', ws: 'ob', session: 'Sticky checkout sessions', when: '12 min ago',
+    blocks: [dh('Goal'), dp('Keep a shopper on one checkout node for 12 hours so a half-finished cart survives a deploy.'), dh('Steps'), dp('1. Turn on the cookie for 5% of traffic in zone A.'), dp('2. Watch cart errors for one hour, then go to 50%.'), dp('3. Copy the setting to zone B once zone A has run clean overnight.'), dh('Way back'), dp('Clearing the cookie setting returns traffic to round robin within one minute. No shopper loses a cart.')] },
+  { id: 'a43', kind: 'html', title: 'Checkout health page', size: 'HTML · 14 KB', ws: 'ob', session: 'Sticky checkout sessions', when: '12 min ago', url: 'checkout-health.html', pt: 'Checkout health', psub: 'Both zones, last 8 hours', stats: [{ v: '0.08%', l: 'cart errors' }, { v: '11%', l: 'node imbalance' }, { v: '200', l: 'health check' }], bars: [38, 52, 44, 61, 47, 70, 58, 42] },
+  { id: 'a51', kind: 'img', title: 'Cart errors, last 30 days', size: 'PNG · 1600 × 1000', ws: 'ob', session: 'Billing dashboard charts', when: '1h ago', alt: 'A line chart of cart errors over 30 days, falling after the sticky cookie went on', line: 'M0 40L20 36L40 44L60 30L80 38L100 34L120 52L140 70L160 82L180 88L200 90' },
+  { id: 'a42', kind: 'other', ext: 'TF', title: 'sticky_cookie.tf', size: 'Terraform · 17 lines', ws: 'ob', session: 'Sticky checkout sessions', when: '2h ago', blind: 'Code has no preview here. Open the session to read it with its diff.' },
+  { id: 'a60', kind: 'md', title: 'Changelog, 30 October', size: 'Markdown · v1 · 2.4 KB', ws: 'lh', session: 'Nightly digest: curator drafts the changelog', when: 'today 06:02',
+    blocks: [dh('What changed for you'), dp('Saved searches: save the search you are on and find it again under Saved.'), dp('Search results now highlight the words you typed.'), dh('Fixed'), dp('Synced cards show their descriptions as markdown.')] },
+  { id: 'a61', kind: 'other', ext: 'CSV', title: 'refunds-october.csv', size: 'CSV · 312 rows', ws: 'ob', session: 'Filter invoices by date and correlate with refunds', when: 'yesterday', blind: 'A table has no preview here. Download it to open it.' },
+  { id: 'a70', kind: 'html', title: 'Trial banner mock', size: 'HTML · 6 KB', ws: 'pp', session: 'Trial days banner', when: 'yesterday', url: 'trial-banner.html', pt: '12 days left in your trial', psub: 'Two wordings side by side', stats: [{ v: 'A', l: 'counts down' }, { v: 'B', l: 'what you keep' }], bars: [70, 55, 62, 48] },
+  { id: 'a80', kind: 'other', ext: 'PDF', title: 'Registry move runbook.pdf', size: 'PDF · 4 pages', ws: 'fl', session: 'Move preprod images to the new registry', when: 'Mon', blind: 'A PDF has no preview here. Download it to open it.' } ];
+const KINDS = [['all', 'All'], ['md', 'Markdown'], ['html', 'HTML'], ['img', 'Images'], ['other', 'Other']];
+
+class Component extends DCLogic {
+  state = { kind: 'all', find: '', sel: null, gone: [] };
+  renderVals() {
+    const st = this.state, q = st.find.trim().toLowerCase(), live = PINS.filter((p) => !st.gone.includes(p.id));
+    const view = (p) => ({ title: p.title, meta: p.size, isMd: p.kind === 'md', isHtml: p.kind === 'html', isImg: p.kind === 'img', isOther: p.kind === 'other', blocks: p.blocks || [], pt: p.pt || '', psub: p.psub || '', url: p.url || '', stats: p.stats || [], bars: (p.bars || []).map((h) => ({ h: h + '%' })), line: p.line || 'M0 0', alt: p.alt || '', ext: p.ext || '', blind: p.blind || '', session: p.session, ws: WSP[p.ws][0], light: WSP[p.ws][1], when: p.when });
+    const shown = live.filter((p) => (st.kind === 'all' || p.kind === st.kind) && (!q || (p.title + ' ' + p.session + ' ' + WSP[p.ws][0]).toLowerCase().includes(q)));
+    const sel = live.find((p) => p.id === st.sel);
+    return {
+      ...skyVals(this), rail: railOf('artifacts'),
+      sub: live.length + ' pinned', canUndo: st.gone.length > 0, undo: () => this.setState({ gone: st.gone.slice(0, -1) }),
+      kinds: KINDS.map(([id, label]) => ({ label, n: String(id === 'all' ? live.length : live.filter((p) => p.kind === id).length), on: st.kind === id, cls: st.kind === id ? 'is-on' : '', pick: () => this.setState({ kind: id }) })),
+      onFind: (e) => this.setState({ find: e.target.value }),
+      pins: shown.map((p) => ({ ...view(p), blocks: (p.blocks || []).slice(0, 4), from: p.session + ' · ' + WSP[p.ws][0], on: p.id === st.sel, cls: p.id === st.sel ? 'is-on' : '', aria: p.title + ', ' + p.size, pick: () => this.setState({ sel: st.sel === p.id ? null : p.id }) })),
+      none: shown.length === 0, hasSel: !!sel, close: () => this.setState({ sel: null }),
+      d: sel ? { ...view(sel), unpin: () => this.setState({ gone: st.gone.concat([sel.id]), sel: null }) } : {}
+    };
+  }
+}
+// motion hooks: run after the screen's own lifecycle
+(function () { const P = Component.prototype, m = P.componentDidMount, u = P.componentDidUpdate, w = P.componentWillUnmount; P.componentDidMount = function () { if (m) m.apply(this, arguments); motionMount(this); }; P.componentDidUpdate = function () { if (u) u.apply(this, arguments); motionSync(this); }; P.componentWillUnmount = function () { if (w) w.apply(this, arguments); window.removeEventListener('resize', this.onResize); }; })();
+</script>
+</body>
+</html>

@@ -37,12 +37,132 @@
       "title": "Factory page, Overview, in Sirius",
       "expand": "fill",
       "is_interactive": true
+    },
+    "Sessions.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Sessions, in Sirius",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "ActionCenter.dc.html": {
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Action Center, in Sirius",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Workspaces.dc.html": {
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Workspaces, in Sirius",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Memory.dc.html": {
+      "x": 3040,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Memory, in Sirius",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Settings.dc.html": {
+      "x": 4560,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Settings: agents, skills, MCP servers",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Notes.dc.html": {
+      "x": 0,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Notes, in Sirius",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Artifacts.dc.html": {
+      "x": 1520,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Artifacts, in Sirius",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Workflows.dc.html": {
+      "x": 3040,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Workflows, in Sirius",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Tasks.dc.html": {
+      "x": 4560,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Tasks, in Sirius",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Ideas.dc.html": {
+      "x": 0,
+      "y": 3060,
+      "w": 1440,
+      "h": 900,
+      "title": "Idea board, in Sirius",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Kanban.dc.html": {
+      "x": 1520,
+      "y": 3060,
+      "w": 1440,
+      "h": 900,
+      "title": "Kanban, in Sirius",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Setup.dc.html": {
+      "x": 3040,
+      "y": 3060,
+      "w": 1440,
+      "h": 900,
+      "title": "Setting up Primepaw, in Sirius",
+      "expand": "fill",
+      "is_interactive": true
     }
   },
   "order": [
     "Main.dc.html",
     "Factory.dc.html",
-    "FactoryOverview.dc.html"
+    "FactoryOverview.dc.html",
+    "Sessions.dc.html",
+    "ActionCenter.dc.html",
+    "Workspaces.dc.html",
+    "Memory.dc.html",
+    "Settings.dc.html",
+    "Notes.dc.html",
+    "Artifacts.dc.html",
+    "Workflows.dc.html",
+    "Tasks.dc.html",
+    "Ideas.dc.html",
+    "Kanban.dc.html",
+    "Setup.dc.html"
   ],
   "notes": {},
   "designSystems": [
@@ -50,7 +170,7 @@
       "title": "Sirius",
       "namespace": "sirius",
       "artifact": "https://claude.ai/artifact/5vAF71yx5VsCEUqdMw4P7K",
-      "version": "1797687774-19f9",
+      "version": "1797742766-5d28",
       "copiedAt": "2026-12-19T13:45:00Z"
     }
   ]

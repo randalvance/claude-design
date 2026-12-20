@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notes in Sirius</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="design-system-sirius/tokens.css">
+<link rel="stylesheet" href="design-system-sirius/components/bundle.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#05070d}
+a{color:#a9c8ff}a:hover{color:#d6e4ff}
+</style>
+</helmet>
+<div class="si-root" ref="{{rootRef}}" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}">
+<div class="si-sky" aria-hidden="true">
+  <div class="si-layer far"><sc-for list="{{sky.far}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+  <div class="si-layer mid"><sc-for list="{{sky.mid}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for>
+    <svg class="si-fig" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><line x1="1010" y1="150" x2="1110" y2="215"></line><line x1="1110" y1="215" x2="1215" y2="180"></line><line x1="1110" y1="215" x2="1150" y2="345"></line><line x1="1150" y1="345" x2="1290" y2="400"></line><line x1="1150" y1="345" x2="1075" y2="440"></line><line x1="1215" y1="180" x2="1300" y2="120"></line><circle cx="1010" cy="150" r="2"></circle><circle cx="1110" cy="215" r="3"></circle><circle cx="1215" cy="180" r="2"></circle><circle cx="1150" cy="345" r="2.5"></circle><circle cx="1290" cy="400" r="2"></circle><circle cx="1075" cy="440" r="2"></circle><circle cx="1300" cy="120" r="1.5"></circle><line x1="120" y1="640" x2="210" y2="700"></line><line x1="210" y1="700" x2="300" y2="665"></line><line x1="210" y1="700" x2="230" y2="800"></line><circle cx="120" cy="640" r="2"></circle><circle cx="210" cy="700" r="2.5"></circle><circle cx="300" cy="665" r="2"></circle><circle cx="230" cy="800" r="2"></circle></svg>
+  </div>
+  <div class="si-layer near"><sc-for list="{{sky.near}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+</div>
+
+<div class="app">
+<nav class="rail" aria-label="Primary">
+  <a class="rb paw {{rail.jarvis}}" href="Main.dc.html" aria-label="Jarvis, your main agent" title="Jarvis, your main agent"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="paw-l" fill="none" d="M7 13L12.5 7L19.5 7L25 13M7 13L16 21L25 13M12.5 7L16 21L19.5 7"></path><g class="paw-s"><circle cx="7" cy="13" r="2"></circle><circle cx="12.5" cy="7" r="2"></circle><circle cx="19.5" cy="7" r="2"></circle><circle cx="25" cy="13" r="2"></circle><circle cx="16" cy="21" r="3.6"></circle></g></svg><span class="si-badge" aria-hidden="true">2</span></a>
+  <a class="rb {{rail.action}}" href="ActionCenter.dc.html" aria-label="Action Center" title="Action Center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg><span class="si-badge" aria-hidden="true">6</span></a>
+  <a class="rb {{rail.sessions}}" href="Sessions.dc.html" aria-label="Sessions" title="Sessions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.4-4.9A8 8 0 1 1 21 12z"></path></svg><span class="si-badge" aria-hidden="true">1</span></a>
+  <a class="rb {{rail.workspaces}}" href="Workspaces.dc.html" aria-label="Workspaces" title="Workspaces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></a>
+  <a class="rb {{rail.memory}}" href="Memory.dc.html" aria-label="Memory" title="Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18ZM12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18ZM12 5v13"></path></svg></a>
+  <a class="rb {{rail.notes}}" href="Notes.dc.html" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20M9 6h7M9 10h5"></path></svg></a>
+  <a class="rb {{rail.artifacts}}" href="Artifacts.dc.html" aria-label="Artifacts" title="Artifacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v4H8zM8 5H5v16h14V5h-3M9 12h6M9 16h6"></path></svg></a>
+  <a class="rb {{rail.workflows}}" href="Workflows.dc.html" aria-label="Workflows" title="Workflows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"></path></svg></a>
+  <a class="rb {{rail.ideas}}" href="Ideas.dc.html" aria-label="Idea board" title="Idea board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"></path></svg></a>
+  <a class="rb {{rail.tasks}}" href="Tasks.dc.html" aria-label="Tasks" title="Tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5h17v17h-17zM6.5 9H15v8.5H6.5zM9 12.5h3.5V15H9z"></path></svg></a>
+  <a class="rb {{rail.kanban}}" href="Kanban.dc.html" aria-label="Kanban" title="Kanban"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v7h-4z"></path></svg></a>
+  <a class="rb {{rail.factory}}" href="Factory.dc.html" aria-label="Factory" title="Factory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V5h3v7l5-3v3l5-3v3l5-3v11zM7.5 16h1M12.5 16h1M17.5 16h1"></path></svg></a>
+  <button class="rb" aria-label="PRs" title="PRs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9v6M18 15V9a3 3 0 0 0-3-3h-3M13 3l-3 3 3 3"></path></svg><span class="si-badge" aria-hidden="true">7</span></button>
+  <span class="sp"></span>
+  <a class="rb {{rail.settings}}" href="Settings.dc.html" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.5 1.5M16.2 16.2l1.5 1.5M6.3 17.7l1.5-1.5M16.2 7.8l1.5-1.5"></path></svg></a>
+</nav>
+
+<aside class="panel si-pane" style="width: 290px" aria-label="Notes">
+  <div class="ptop">
+    <label class="si-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5"></path></svg><input type="search" placeholder="Names, #tag, type:…" aria-label="Search notes" onInput="{{onFind}}"></label>
+  </div>
+  <div class="plist"><div class="tree" role="tree" aria-label="Files"><sc-for list="{{tree}}" as="r" hint-placeholder-count="8"><button class="si-row {{r.cls}}" role="treeitem" aria-expanded="{{r.exp}}" aria-current="{{r.cur}}" style="padding-left: {{r.pad}}" onClick="{{r.pick}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg><span class="tr-t" style="font-weight: 400">{{r.name}}</span><sc-if value="{{r.hasGit}}" hint-placeholder-val="{{false}}"><span class="gm {{r.gitCls}}" title="{{r.gitTitle}}">{{r.git}}</span></sc-if></button></sc-for></div>
+    <div class="sec-h" style="padding-left: 10px"><span class="si-label">Tags</span></div>
+    <div class="rowx" style="padding: 0 10px 10px"><sc-for list="{{tags}}" as="t" hint-placeholder-count="5"><button class="si-btn is-sm {{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.name}}<span class="mono">{{t.n}}</span></button></sc-for></div>
+  </div>
+</aside>
+<div class="pg">
+  <div class="pg-bar si-pane">
+    <button class="si-btn" onClick="{{sync}}" title="~/notes · main · {{syncLine}}">{{syncLabel}}</button><span class="mono">main · {{syncLine}}</span>
+    <span class="grow"></span>
+    <div class="ftabs" role="tablist" aria-label="View"><i class="tabpill" aria-hidden="true"></i><sc-for list="{{views}}" as="t" hint-placeholder-count="2"><button class="si-btn {{t.cls}}" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+    <button class="si-btn">Ask AI</button><button class="si-btn is-light">New note</button>
+  </div>
+  <main class="sheet si-pane">
+    <sc-if value="{{isNote}}" hint-placeholder-val="{{true}}"><div class="pg-row" style="gap: 0">
+      <div class="scroll" onScroll="{{onScroll}}"><article class="note-col">
+        <div class="rowx"><span class="si-label">{{n.type}}</span><span class="mono">{{n.path}}</span><span class="grow"></span><div class="ftabs" role="group" aria-label="Mode"><i class="tabpill" aria-hidden="true"></i><sc-for list="{{modes}}" as="t" hint-placeholder-count="3"><button class="si-btn is-sm {{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></div>
+        <sc-if value="{{showDoc}}" hint-placeholder-val="{{true}}">
+          <h1>{{n.title}}</h1><p class="p" style="font-size: 15px; line-height: 23px">{{n.desc}}</p>
+          <div class="rowx"><sc-for list="{{n.tags}}" as="t" hint-placeholder-count="2"><span class="si-chip">{{t.t}}</span></sc-for></div>
+          <div class="prose"><sc-for list="{{n.blocks}}" as="b" hint-placeholder-count="5">
+            <sc-if value="{{b.h}}" hint-placeholder-val="{{false}}"><h2 id="{{b.id}}">{{b.x}}</h2></sc-if>
+            <sc-if value="{{b.p}}" hint-placeholder-val="{{true}}"><p>{{b.x}}</p></sc-if>
+            <sc-if value="{{b.q}}" hint-placeholder-val="{{false}}"><blockquote>{{b.x}}</blockquote></sc-if>
+            <sc-if value="{{b.c}}" hint-placeholder-val="{{false}}"><pre>{{b.x}}</pre></sc-if>
+            <sc-if value="{{b.ol}}" hint-placeholder-val="{{false}}"><ol><sc-for list="{{b.items}}" as="i" hint-placeholder-count="3"><li>{{i.t}}</li></sc-for></ol></sc-if>
+            <sc-if value="{{b.ul}}" hint-placeholder-val="{{false}}"><ul><sc-for list="{{b.items}}" as="i" hint-placeholder-count="3"><li>{{i.t}}</li></sc-for></ul></sc-if>
+          </sc-for></div>
+          <sc-if value="{{isEdit}}" hint-placeholder-val="{{false}}"><div class="rowx"><button class="si-btn is-sm">Add a block</button><span class="mut">Drag a block by its grip, or turn it into another kind</span></div></sc-if>
+        </sc-if>
+        <sc-if value="{{isSource}}" hint-placeholder-val="{{false}}"><div class="prose"><pre>{{n.source}}</pre></div></sc-if>
+      </article></div>
+      <aside class="margin" aria-label="About this note">
+        <div><span class="si-label">Outline</span><sc-for list="{{n.outline}}" as="o" hint-placeholder-count="3"><a href="{{o.href}}">{{o.t}}</a></sc-for></div>
+        <div><span class="si-label">Links</span><sc-for list="{{n.links}}" as="o" hint-placeholder-count="2"><button onClick="{{o.pick}}">{{o.t}}</button></sc-for></div>
+        <div><span class="si-label">Backlinks</span><sc-for list="{{n.back}}" as="o" hint-placeholder-count="2"><button onClick="{{o.pick}}">{{o.t}}</button></sc-for><sc-if value="{{n.noBack}}" hint-placeholder-val="{{false}}"><span class="mut">Nothing links here yet.</span></sc-if></div>
+      </aside>
+    </div></sc-if>
+    <sc-if value="{{isGraph}}" hint-placeholder-val="{{false}}"><div class="graph" role="group" aria-label="Notes as a graph">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><sc-for list="{{edges}}" as="e" hint-placeholder-count="6"><line pathLength="1" x1="{{e.x1}}" y1="{{e.y1}}" x2="{{e.x2}}" y2="{{e.y2}}"></line></sc-for></svg>
+      <sc-for list="{{nodes}}" as="g" hint-placeholder-count="8"><button class="gn {{g.cls}}" style="left: {{g.x}}; top: {{g.y}}" onClick="{{g.pick}}"><i aria-hidden="true"></i><span>{{g.title}}</span></button></sc-for>
+    </div></sc-if>
+  </main>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+// the sky: the same seeded stars on every load, in three layers
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function layer(n, seed) {
+  const r = rng(seed), out = [];
+  for (let i = 0; i < n; i++) {
+    let c = ''; const k = r();
+    if (k > .93) c = 'warm'; else if (k > .86) c = 'cool'; else if (k > .83) c = 'red';
+    if (r() > .7) c += ' b';
+    let d = '0s'; if (r() > .86) { c += ' tw'; d = (-r() * 5).toFixed(2) + 's'; }
+    out.push({ c, x: (r() * 100).toFixed(2) + '%', y: (r() * 100).toFixed(2) + '%', d });
+  }
+  return out;
+}
+const SKY = { far: layer(170, 7), mid: layer(60, 19), near: layer(14, 31) };
+// parallax: the pointer and the scroll set three numbers on the root; the stylesheet moves each layer by its depth. Nothing re-renders.
+function skyVals(self) {
+  const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const set = (k, v) => { if (self.rootEl) self.rootEl.style.setProperty(k, v); };
+  return {
+    sky: SKY,
+    rootRef: (el) => { self.rootEl = el; },
+    onMove: (e) => { const r = self.rootEl; if (!r || still()) return; const b = r.getBoundingClientRect(); set('--px', (((e.clientX - b.left) / b.width - .5) * 2).toFixed(3)); set('--py', (((e.clientY - b.top) / b.height - .5) * 2).toFixed(3)); },
+    onLeave: () => { set('--px', 0); set('--py', 0); },
+    onScroll: (e) => { if (still()) return; set('--sy', Math.min(1.5, e.currentTarget.scrollTop / 400).toFixed(3)); }
+  };
+}
+const RAIL = ['jarvis', 'action', 'sessions', 'workspaces', 'memory', 'notes', 'artifacts', 'workflows', 'ideas', 'tasks', 'kanban', 'factory', 'settings'];
+function railOf(on) { return Object.fromEntries(RAIL.map((k) => [k, k === on ? 'on' : ''])); }
+const ICON = { chev: 'M6 9l6 6 6-6', back: 'M15 6l-6 6 6 6', plus: 'M12 5v14M5 12h14', check: 'M5 12.5l4.5 4.5L19 7.5', x: 'M6 6l12 12M18 6L6 18', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5' };
+function segs(text) { return String(text).split('`').map((t, i) => ({ t, code: i % 2 === 1, plain: i % 2 === 0 })).filter((g) => g.t); }
+function plainOf(text) { return String(text).replace(/`/g, ''); }
+
+// motion: after each render, slide the tab pill under the selected tab and swap in any status text that changed
+const SWAP = '.card-h .si-pill, .tsq .ft, .pg-bar .sub, .top .si-pill, .top .meta, .slotline b, .ocard .n, .jhead small, .side-h + .side-b > .rowx .si-pill';
+function motionSync(self) {
+  const root = self.rootEl; if (!root || typeof matchMedia !== 'function') return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('.ftabs').forEach((box) => {
+    const pill = box.querySelector('.tabpill'), on = box.querySelector('.si-btn.is-on'); if (!pill || !on) return;
+    const snap = !box.classList.contains('has-pill') || still; if (snap) pill.style.transition = 'none';
+    pill.style.width = on.offsetWidth + 'px'; pill.style.height = on.offsetHeight + 'px'; pill.style.transform = 'translate(' + on.offsetLeft + 'px, ' + on.offsetTop + 'px)';
+    if (snap) { void pill.offsetWidth; pill.style.transition = ''; box.classList.add('has-pill'); }
+  });
+  if (!self.seen) self.seen = new WeakMap();
+  root.querySelectorAll(SWAP).forEach((el) => { const t = el.textContent, was = self.seen.get(el); self.seen.set(el, t); if (still || was === undefined || was === t) return; el.classList.remove('si-swap-in'); void el.offsetWidth; el.classList.add('si-swap-in'); });
+}
+function motionMount(self) {
+  motionSync(self);
+  const again = () => { if (self.rootEl) { self.rootEl.querySelectorAll('.ftabs').forEach((b) => b.classList.remove('has-pill')); motionSync(self); } };
+  self.onResize = again; window.addEventListener('resize', again);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+}
+// ---------- Notes: markdown in a git repo, as a tree, a note and a graph. Everything here is made up. ----------
+const FOLDERS = [['arch', 'architecture', null, 'c1'], ['decisions', 'decisions', null, 'c2'], ['guides', 'guides', null, 'c3'], ['runbooks', 'runbooks', null, 'c4'], ['billing', 'billing', 'runbooks', 'c4']];
+const H = (x) => ({ t: 'h', x }), P = (x) => ({ t: 'p', x }), Q = (x) => ({ t: 'q', x }), C = (x) => ({ t: 'c', x }), OL = (...items) => ({ t: 'ol', items }), UL = (...items) => ({ t: 'ul', items });
+const N = (id, folder, title, type, git, tags, links, xy, desc, blocks) => ({ id, folder, title, type, git, tags, links, xy, desc, blocks });
+const NOTES = [
+  N('sessions', 'arch', 'How sessions run', 'reference', '', ['#sessions', '#agents'], ['memory', 'main-agent'], [30, 30], 'What happens between pressing send and the first tool call.', [
+    H('The short version'), P('A session is one agent, one branch and one worktree. The main agent starts it with a brief; the session reads memory and the notes repo before its first step.'),
+    H('Order of events'), OL('Pull the notes repo.', 'Read global, workspace and agent memory, inside the 4 KB budget.', 'Create the worktree and the branch.', 'Run the first step, and ask before anything that leaves the machine.'),
+    Q('A session never edits main. It leaves a pull request and a summary.'), H('Where to look'), C('primepaw sessions ls --workspace lighthouse\nprimepaw sessions logs s4 --follow')]),
+  N('memory', 'arch', 'Memory budget', 'reference', 'M', ['#memory'], ['sessions'], [46, 18], 'Why memory stops at 4 KB and what happens at the edge.', [
+    H('The rule'), P('Pinned facts are always sent. The rest go in newest first until 4 KB is used; anything past that waits.'), H('Why 4 KB'), P('It is about a page. More than that and sessions start quoting memory back instead of reading the code.')]),
+  N('main-agent', 'decisions', 'Why a main agent', 'decision', 'A', ['#agents', '#decision'], ['sessions'], [58, 42], 'One personal agent starts and watches every session.', [
+    H('Decision'), P('The developer talks to one agent. It starts sessions, answers for them when allowed, and reports back. It never edits code itself.'), H('What we gave up'), UL('Starting a session by hand is one click further away.', 'The main agent is one more thing that can be wrong.')]),
+  N('kanban-sync', 'decisions', 'Kanban sync is one-way first', 'decision', '', ['#kanban', '#decision'], ['main-agent'], [76, 30], 'Pull from Jira and GitHub before pushing anything back.', [
+    H('Decision'), P('Boards pull every 15 minutes. Local cards push up only when a person moves them.')]),
+  N('refund', 'billing', 'Refund stuck in pending', 'runbook', 'M', ['#billing', '#runbook'], ['dunning', 'sessions'], [34, 66], 'What to do at 2am when a refund will not leave pending.', [
+    H('Check first'), OL('Is the payout batch for that day closed? Open batches hold refunds.', 'Does the ledger line exist? No line means the webhook never arrived.', 'Is the customer on the old gateway? Those refund by hand.'),
+    H('Fix'), C('orbit refunds retry --id rf_2041 --dry-run\norbit refunds retry --id rf_2041'), P('If the retry fails twice, stop and page billing on-call. Do not edit the ledger by hand.')]),
+  N('dunning', 'billing', 'Dunning emails', 'runbook', '', ['#billing'], ['refund'], [54, 78], 'The three payment-failed emails and when each one goes.', [
+    H('Schedule'), UL('Day 0: the card failed, try again.', 'Day 3: update your card.', 'Day 7: the plan pauses tomorrow.')]),
+  N('style', 'guides', 'Writing a good ticket', 'guide', '', ['#guides'], ['main-agent'], [78, 60], 'What a session needs to start without asking.', [
+    H('Include'), UL('What is wrong, in one sentence.', 'Where you saw it.', 'What done looks like.')]) ];
+const IC = { dir: 'M3 7h6l2 2h10v11H3z', open: 'M3 7h6l2 2h10v2H6l-3 9z', file: 'M6 3h9l4 4v14H6zM14 3v5h5' };
+
+class Component extends DCLogic {
+  state = { sel: 'refund', view: 'note', mode: 'edit', open: { arch: true, decisions: true, runbooks: true, billing: true }, find: '', tag: null, synced: false };
+  renderVals() {
+    const st = this.state, q = st.find.trim().toLowerCase(), n = NOTES.find((x) => x.id === st.sel);
+    const hit = (x) => (!q || (x.title + ' ' + x.tags.join(' ') + ' type:' + x.type).toLowerCase().includes(q)) && (!st.tag || x.tags.includes(st.tag));
+    const open = (id) => () => this.setState({ sel: id, view: 'note' });
+    const tree = []; const walk = (parent, depth) => {
+      FOLDERS.filter((f) => f[2] === parent).forEach(([id, name]) => { const isOpen = !!st.open[id] || !!q || !!st.tag;
+        tree.push({ name, icon: isOpen ? IC.open : IC.dir, pad: 10 + depth * 16 + 'px', exp: isOpen, cls: '', pick: () => this.setState({ open: { ...st.open, [id]: !st.open[id] } }) });
+        if (isOpen) { walk(id, depth + 1); NOTES.filter((x) => x.folder === id && hit(x)).forEach((x) => tree.push({ name: x.title + '.md', icon: IC.file, pad: 10 + (depth + 1) * 16 + 'px', cls: x.id === st.sel ? 'is-on' : '', cur: x.id === st.sel ? 'true' : undefined, hasGit: !!x.git, git: x.git, gitCls: x.git === 'A' ? 'a' : '', gitTitle: x.git === 'A' ? 'Added, not committed' : 'Modified, not committed', pick: open(x.id) })); } }); };
+    walk(null, 0);
+    const tagN = {}; NOTES.forEach((x) => x.tags.forEach((t) => { tagN[t] = (tagN[t] || 0) + 1; }));
+    const path = (x) => { const f = FOLDERS.find((y) => y[0] === x.folder); return (f[2] ? f[2] + '/' : '') + f[1] + '/' + x.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.md'; };
+    const hs = n.blocks.filter((b) => b.t === 'h');
+    const src = '---\ntype: ' + n.type + '\ntitle: ' + n.title + '\ndescription: ' + n.desc + '\ntags: [' + n.tags.map((t) => t.slice(1)).join(', ') + ']\nrelated: [' + n.links.join(', ') + ']\n---\n\n' + n.blocks.map((b) => b.t === 'h' ? '## ' + b.x : b.t === 'q' ? '> ' + b.x : b.t === 'c' ? '```bash\n' + b.x + '\n```' : b.t === 'ol' ? b.items.map((x, i) => (i + 1) + '. ' + x).join('\n') : b.t === 'ul' ? b.items.map((x) => '- ' + x).join('\n') : b.x).join('\n\n');
+    const uncommitted = NOTES.filter((x) => x.git).length;
+    return {
+      ...skyVals(this), rail: railOf('notes'),
+      onFind: (e) => this.setState({ find: e.target.value }), tree,
+      tags: Object.entries(tagN).map(([name, c]) => ({ name, n: String(c), on: st.tag === name, cls: st.tag === name ? 'is-on' : '', pick: () => this.setState({ tag: st.tag === name ? null : name }) })),
+      sync: () => this.setState({ synced: true }), syncLabel: st.synced ? 'Synced' : 'Sync', syncLine: st.synced ? 'pushed just now' : uncommitted + ' notes not committed · pushed 12 min ago',
+      views: [['note', 'Note'], ['graph', 'Graph']].map(([id, label]) => ({ label, on: st.view === id, cls: st.view === id ? 'is-on' : '', pick: () => this.setState({ view: id }) })),
+      modes: [['edit', 'Edit'], ['read', 'Read'], ['source', 'Source']].map(([id, label]) => ({ label, on: st.mode === id, cls: st.mode === id ? 'is-on' : '', pick: () => this.setState({ mode: id }) })),
+      isNote: st.view === 'note', isGraph: st.view === 'graph', showDoc: st.mode !== 'source', isEdit: st.mode === 'edit', isSource: st.mode === 'source',
+      n: { type: n.type, path: path(n), title: n.title, desc: n.desc, tags: n.tags.map((t) => ({ t })), source: src,
+        blocks: n.blocks.map((b, i) => ({ id: 'h' + i, x: b.x, h: b.t === 'h', p: b.t === 'p', q: b.t === 'q', c: b.t === 'c', ol: b.t === 'ol', ul: b.t === 'ul', items: (b.items || []).map((t) => ({ t })) })),
+        outline: n.blocks.map((b, i) => ({ b, i })).filter((x) => x.b.t === 'h').map((x) => ({ t: x.b.x, href: '#h' + x.i })),
+        links: n.links.map((id) => ({ t: NOTES.find((x) => x.id === id).title, pick: open(id) })),
+        back: NOTES.filter((x) => x.links.includes(n.id)).map((x) => ({ t: x.title, pick: open(x.id) })), noBack: !NOTES.some((x) => x.links.includes(n.id)) },
+      nodes: NOTES.map((x) => ({ title: x.title, x: x.xy[0] + '%', y: x.xy[1] + '%', cls: FOLDERS.find((f) => f[0] === x.folder)[3] + (x.id === st.sel ? ' on big' : '') + (hit(x) ? '' : ' dim'), pick: open(x.id) })),
+      edges: NOTES.flatMap((x) => x.links.filter((id) => id > x.id || !NOTES.find((y) => y.id === id).links.includes(x.id)).map((id) => { const y = NOTES.find((z) => z.id === id); return { x1: x.xy[0], y1: x.xy[1], x2: y.xy[0], y2: y.xy[1] }; }))
+    };
+  }
+}
+// motion hooks: run after the screen's own lifecycle
+(function () { const P = Component.prototype, m = P.componentDidMount, u = P.componentDidUpdate, w = P.componentWillUnmount; P.componentDidMount = function () { if (m) m.apply(this, arguments); motionMount(this); }; P.componentDidUpdate = function () { if (u) u.apply(this, arguments); motionSync(this); }; P.componentWillUnmount = function () { if (w) w.apply(this, arguments); window.removeEventListener('resize', this.onResize); }; })();
+</script>
+</body>
+</html>

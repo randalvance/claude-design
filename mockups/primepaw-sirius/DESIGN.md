@@ -355,7 +355,7 @@ The star is the system's one drawn shape, and it changes with state:
 `.si-ibtn` is 36px round with a `line` edge and a `moonlight` icon; `is-light` for send, dimmed to 55% until there is text. Always labelled for assistive tech.
 
 ### Toggles
-`.si-switch` is a labelled pill (`role="switch"`): a 22px track, an 8px knob, the name in spaced mono. On, it lights `sol`, because the switches that exist here (YOLO) hand decisions over to the agent.
+`.si-switch` is a labelled pill (`role="switch"`): a 22px track, an 8px knob, the name in spaced mono. On, it lights `sol` when it hands a decision over (YOLO, an ask-me-before gate); add `is-calm` for an ordinary on/off, which lights `sirius`.
 
 ### Panes and Cards
 `.si-pane` is the outer sheet: `pane` fill, `line` edge, `radius-xl`, `pane-edge`. `.si-card` is glass on glass: `pane-raised`, `radius-lg`, no shadow. A card never holds a card. A card header is one row: a workspace light (an 8px glowing dot), the workspace name, the branch in a chip, the model in `dust`, and the state pill pushed right.
@@ -378,7 +378,17 @@ The rail is icons on open sky, 44px tiles, `dust` at rest and `starlight` on hov
 - **The question card**: a waiting card with a `sol` edge, the question as a heading, options as radio rows (the chosen one on `sol-wash`), and one `is-sol` button.
 
 ### Motion
-The sky eases over 0.7s on `cubic-bezier(.2, .7, .2, 1)`. Stars twinkle on a 4.8s cycle; a working star pulses on 1.8s. Hovers and presses are 150ms, glows 200ms. Nothing else loops. Under `prefers-reduced-motion` the layers are still, nothing twinkles or pulses, and the pointer and scroll stop setting the parallax variables.
+Motion says what just changed, and stops. Every value is a token in the `pace` family of `tokens.json` (the front matter has no place for them): `dur-quick` 150ms, `dur-base` 250ms, `dur-panel` 400ms, `ease-out` cubic-bezier(0.22, 1, 0.36, 1), `ease-swap` ease-in-out, `ease-spring` cubic-bezier(0.34, 1.56, 0.64, 1), `move-sm` 4px, `move-md` 8px, `blur-soft` 2px.
+
+- **Arriving.** A pane or side panel rises `move-md` out of `blur-soft` over `dur-panel` on `ease-out`. A dialog scales up from 96% over `dur-base`. A new turn, an unfolded activity row or step rises over `dur-base`. Things leave at once.
+- **Sliding.** The selected tab is one pill (`.tabpill`) that slides under the tab you pick over `dur-base`.
+- **Swapping.** A state or count that changes where it stands (`.si-swap-in`) rises `move-sm` out of `blur-soft` over `dur-quick` on `ease-swap`.
+- **Pressing.** Hover fades in over `dur-quick` and out over `dur-base`; a button dips to 97% while held; a switch knob and a badge land with `ease-spring`.
+- **Working.** A thinking line (`.si-shimmer`) carries a light sweeping across its words every 2s; a working star pulses on 1.8s.
+- **Refusing.** A field that will not take its value shakes once over 320ms and turns `antares`.
+- **The sky.** It eases over 0.7s on cubic-bezier(.2, .7, .2, 1); stars twinkle on a 4.8s cycle.
+
+Three things loop and nothing else: twinkling stars, a working star, the thinking sweep. Animate `transform`, `opacity` and `filter`, name the properties in every transition, never `transition: all`. Under `prefers-reduced-motion` nothing arrives, slides, swaps, sweeps, twinkles or pulses, and the pointer and scroll stop setting the parallax variables.
 
 ## Do's and Don'ts
 
@@ -403,4 +413,5 @@ The sky eases over 0.7s on `cubic-bezier(.2, .7, .2, 1)`. Stars twinkle on a 4.8
 - **Don't** draw a constellation over content for effect; free-standing figures belong in the sky, at most two per screen, where a pane holds no text.
 - **Don't** thicken or dash a line, and don't type labels in capitals.
 - **Don't** write space puns into product copy: no missions, launches or orbits for sessions and tasks.
-- **Don't** rely on colour alone, and don't let a looping animation run that is not a star twinkling or a working star pulsing.
+- **Don't** rely on colour alone, and don't let anything loop except a twinkling star, a working star and the thinking sweep.
+- **Don't** animate an exit, use `transition: all`, or hard-code a duration or curve outside the `pace` tokens.

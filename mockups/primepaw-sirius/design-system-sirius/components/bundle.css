@@ -121,13 +121,38 @@
 .si-switch[aria-checked="true"]{color:var(--sol);border-color:rgba(255,210,122,.5);background:var(--sol-wash)}
 .si-switch[aria-checked="true"] i{background:rgba(255,210,122,.3)}
 .si-switch[aria-checked="true"] i::after{transform:translateX(10px);background:var(--sol);box-shadow:0 0 8px var(--sol)}
+.si-switch.is-calm[aria-checked="true"]{color:var(--sirius);border-color:rgba(169,200,255,.5);background:var(--sirius-wash)}
+.si-switch.is-calm[aria-checked="true"] i{background:rgba(169,200,255,.3)}
+.si-switch.is-calm[aria-checked="true"] i::after{background:var(--sirius-bright);box-shadow:0 0 8px var(--sirius)}
 .si-slots{display:inline-flex;gap:6px;align-items:center}
 .si-slots i{width:8px;height:8px;border-radius:50%;background:var(--sky-400);flex:none}
 .si-slots i.on{background:var(--sirius-bright);box-shadow:0 0 8px var(--sirius)}
 .si-slots i.wait{background:var(--sol);box-shadow:0 0 8px var(--sol)}
 .si-slots i.fail{background:var(--antares)}
 
+/* ---------- motion: every value from the pace tokens ---------- */
+@keyframes si-reveal{from{opacity:0;transform:translateY(var(--move-md));filter:blur(var(--blur-soft))}}
+@keyframes si-reveal-x{from{opacity:0;transform:translateX(16px);filter:blur(var(--blur-soft))}}
+@keyframes si-pop{from{opacity:0;transform:scale(.96)}}
+@keyframes si-rise{from{opacity:0;transform:translateY(var(--move-md))}}
+@keyframes si-fade{from{opacity:0}}
+@keyframes si-swap{from{opacity:0;transform:translateY(var(--move-sm));filter:blur(var(--blur-soft))}}
+@keyframes si-badge{from{opacity:0;transform:scale(.6)}}
+@keyframes si-shimmer{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes si-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.si-pane{animation:si-reveal var(--dur-panel) var(--ease-out) both}
+.si-btn,.si-ibtn,.si-row{transition:background var(--dur-base) var(--ease-out),border-color var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),transform var(--dur-quick) var(--ease-out)}
+.si-btn:hover,.si-ibtn:hover,.si-row:hover{transition-duration:var(--dur-quick)}
+.si-btn:active,.si-ibtn:active{transform:scale(.97)}
+.si-switch i::after{transition:transform var(--dur-base) var(--ease-spring),background var(--dur-base) var(--ease-out)}
+.si-node,.si-link{transition:background var(--dur-base) var(--ease-out),border-color var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)}
+.si-badge{animation:si-badge var(--dur-base) var(--ease-spring) both}
+.si-shimmer{background:linear-gradient(90deg,var(--dust) 0 42%,var(--starlight) 50%,var(--dust) 58% 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--moonlight);animation:si-shimmer 2s linear infinite}
+.si-swap-in{display:inline-flex;animation:si-swap var(--dur-quick) var(--ease-swap)}
+
 @media (prefers-reduced-motion: reduce){
   .si-layer{transition:none;transform:none !important}
-  .si-s.tw,.si-star.is-run::before{animation:none}
+  .si-s.tw,.si-star.is-run::before,.si-pane,.si-badge,.si-swap-in{animation:none}
+  .si-shimmer{animation:none;background:none;-webkit-text-fill-color:currentColor}
+  .si-btn,.si-ibtn,.si-row,.si-node,.si-link,.si-switch i::after{transition:none}
 }

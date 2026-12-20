@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Setting up Primepaw, in Sirius</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="design-system-sirius/tokens.css">
+<link rel="stylesheet" href="design-system-sirius/components/bundle.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#05070d}
+a{color:#a9c8ff}a:hover{color:#d6e4ff}
+</style>
+</helmet>
+<div class="si-root" ref="{{rootRef}}" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}">
+<div class="si-sky" aria-hidden="true">
+  <div class="si-layer far"><sc-for list="{{sky.far}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+  <div class="si-layer mid"><sc-for list="{{sky.mid}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for>
+    <svg class="si-fig" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><line x1="1010" y1="150" x2="1110" y2="215"></line><line x1="1110" y1="215" x2="1215" y2="180"></line><line x1="1110" y1="215" x2="1150" y2="345"></line><line x1="1150" y1="345" x2="1290" y2="400"></line><line x1="1150" y1="345" x2="1075" y2="440"></line><line x1="1215" y1="180" x2="1300" y2="120"></line><circle cx="1010" cy="150" r="2"></circle><circle cx="1110" cy="215" r="3"></circle><circle cx="1215" cy="180" r="2"></circle><circle cx="1150" cy="345" r="2.5"></circle><circle cx="1290" cy="400" r="2"></circle><circle cx="1075" cy="440" r="2"></circle><circle cx="1300" cy="120" r="1.5"></circle><line x1="120" y1="640" x2="210" y2="700"></line><line x1="210" y1="700" x2="300" y2="665"></line><line x1="210" y1="700" x2="230" y2="800"></line><circle cx="120" cy="640" r="2"></circle><circle cx="210" cy="700" r="2.5"></circle><circle cx="300" cy="665" r="2"></circle><circle cx="230" cy="800" r="2"></circle></svg>
+  </div>
+  <div class="si-layer near"><sc-for list="{{sky.near}}" as="s" hint-placeholder-count="3"><i class="si-s {{s.c}}" style="left: {{s.x}}; top: {{s.y}}; animation-delay: {{s.d}}"></i></sc-for></div>
+</div>
+
+<div class="app" style="padding-left: 16px"><main class="sheet" style="overflow-y: auto" onScroll="{{onScroll}}"><div class="setup" style="padding: 32px 0">
+  <span class="si-label">Setting up Primepaw</span>
+  <h1 class="hello-h" style="font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 64px; line-height: 1; margin: 0">{{headline}}</h1>
+  <p class="p" style="font-size: 15px; line-height: 23px; max-width: 560px">{{lede}}</p>
+  <div class="rowx"><span class="si-const" aria-hidden="true"><sc-for list="{{dots}}" as="n" hint-placeholder-count="6"><sc-if value="{{n.link}}" hint-placeholder-val="{{true}}"><i class="si-link {{n.linkCls}}"></i></sc-if><i class="si-node {{n.cls}}"></i></sc-for></span><span class="mut">{{progress}}</span></div>
+  <sc-for list="{{steps}}" as="s" hint-placeholder-count="6"><section class="si-pane sstep" aria-label="{{s.title}}">
+    <button class="sstep-h" onClick="{{s.toggle}}" aria-expanded="{{s.open}}"><i class="si-star {{s.star}}" aria-hidden="true"></i><span class="t">{{s.title}}</span><span class="mut">{{s.note}}</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <sc-if value="{{s.showMeet}}" hint-placeholder-val="{{false}}"><div class="sstep-b">
+      <div class="fl"><label for="mn">Name</label><input id="mn" class="inp" placeholder="Jarvis" value="{{name}}" onInput="{{onName}}" aria-invalid="{{nameBad}}" aria-describedby="mn-e"><sc-if value="{{nameBad}}" hint-placeholder-val="{{false}}"><span id="mn-e" style="font-size: 13px; color: #ff7d6b">It needs a name.</span></sc-if></div>
+      <div class="fl"><span class="lab">Its constellation</span><div class="faces" role="radiogroup" aria-label="Portrait"><sc-for list="{{faces}}" as="f" hint-placeholder-count="5"><button class="face-b {{f.cls}}" role="radio" aria-checked="{{f.on}}" onClick="{{f.pick}}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="{{f.d}}" fill="none" stroke="rgba(200,214,255,.42)" stroke-width="1"></path><sc-for list="{{f.stars}}" as="p" hint-placeholder-count="5"><circle cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" fill="currentColor"></circle></sc-for></svg>{{f.name}}</button></sc-for></div></div>
+      <div class="fl"><span class="lab">Model</span><div class="rowx"><button class="si-switch is-calm" role="switch" aria-checked="{{useDefault}}" onClick="{{toggleDefault}}"><i></i>GLOBAL DEFAULT</button><sc-if value="{{pickModel}}" hint-placeholder-val="{{false}}"><sc-for list="{{models}}" as="m" hint-placeholder-count="4"><button class="si-btn is-sm {{m.cls}}" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.name}}</button></sc-for></sc-if></div></div>
+      <p class="mut">It starts work for you and never edits code itself.</p>
+      <div><button class="si-btn is-light" onClick="{{create}}">Create</button></div>
+    </div></sc-if>
+    <sc-if value="{{s.showBody}}" hint-placeholder-val="{{false}}"><div class="sstep-b"><p class="p">{{s.body}}</p><div><button class="si-btn" onClick="{{s.act}}">{{s.btn}}</button></div></div></sc-if>
+  </section></sc-for>
+  <div class="rowx"><a class="si-btn {{openCls}}" href="Main.dc.html" aria-disabled="{{notReady}}">Open Primepaw</a><span class="mut">{{openNote}}</span></div>
+</div></main></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+// the sky: the same seeded stars on every load, in three layers
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function layer(n, seed) {
+  const r = rng(seed), out = [];
+  for (let i = 0; i < n; i++) {
+    let c = ''; const k = r();
+    if (k > .93) c = 'warm'; else if (k > .86) c = 'cool'; else if (k > .83) c = 'red';
+    if (r() > .7) c += ' b';
+    let d = '0s'; if (r() > .86) { c += ' tw'; d = (-r() * 5).toFixed(2) + 's'; }
+    out.push({ c, x: (r() * 100).toFixed(2) + '%', y: (r() * 100).toFixed(2) + '%', d });
+  }
+  return out;
+}
+const SKY = { far: layer(170, 7), mid: layer(60, 19), near: layer(14, 31) };
+// parallax: the pointer and the scroll set three numbers on the root; the stylesheet moves each layer by its depth. Nothing re-renders.
+function skyVals(self) {
+  const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const set = (k, v) => { if (self.rootEl) self.rootEl.style.setProperty(k, v); };
+  return {
+    sky: SKY,
+    rootRef: (el) => { self.rootEl = el; },
+    onMove: (e) => { const r = self.rootEl; if (!r || still()) return; const b = r.getBoundingClientRect(); set('--px', (((e.clientX - b.left) / b.width - .5) * 2).toFixed(3)); set('--py', (((e.clientY - b.top) / b.height - .5) * 2).toFixed(3)); },
+    onLeave: () => { set('--px', 0); set('--py', 0); },
+    onScroll: (e) => { if (still()) return; set('--sy', Math.min(1.5, e.currentTarget.scrollTop / 400).toFixed(3)); }
+  };
+}
+const RAIL = ['jarvis', 'action', 'sessions', 'workspaces', 'memory', 'notes', 'artifacts', 'workflows', 'ideas', 'tasks', 'kanban', 'factory', 'settings'];
+function railOf(on) { return Object.fromEntries(RAIL.map((k) => [k, k === on ? 'on' : ''])); }
+const ICON = { chev: 'M6 9l6 6 6-6', back: 'M15 6l-6 6 6 6', plus: 'M12 5v14M5 12h14', check: 'M5 12.5l4.5 4.5L19 7.5', x: 'M6 6l12 12M18 6L6 18', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5' };
+function segs(text) { return String(text).split('`').map((t, i) => ({ t, code: i % 2 === 1, plain: i % 2 === 0 })).filter((g) => g.t); }
+function plainOf(text) { return String(text).replace(/`/g, ''); }
+
+// motion: after each render, slide the tab pill under the selected tab and swap in any status text that changed
+const SWAP = '.card-h .si-pill, .tsq .ft, .pg-bar .sub, .top .si-pill, .top .meta, .slotline b, .ocard .n, .jhead small, .side-h + .side-b > .rowx .si-pill';
+function motionSync(self) {
+  const root = self.rootEl; if (!root || typeof matchMedia !== 'function') return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('.ftabs').forEach((box) => {
+    const pill = box.querySelector('.tabpill'), on = box.querySelector('.si-btn.is-on'); if (!pill || !on) return;
+    const snap = !box.classList.contains('has-pill') || still; if (snap) pill.style.transition = 'none';
+    pill.style.width = on.offsetWidth + 'px'; pill.style.height = on.offsetHeight + 'px'; pill.style.transform = 'translate(' + on.offsetLeft + 'px, ' + on.offsetTop + 'px)';
+    if (snap) { void pill.offsetWidth; pill.style.transition = ''; box.classList.add('has-pill'); }
+  });
+  if (!self.seen) self.seen = new WeakMap();
+  root.querySelectorAll(SWAP).forEach((el) => { const t = el.textContent, was = self.seen.get(el); self.seen.set(el, t); if (still || was === undefined || was === t) return; el.classList.remove('si-swap-in'); void el.offsetWidth; el.classList.add('si-swap-in'); });
+}
+function motionMount(self) {
+  motionSync(self);
+  const again = () => { if (self.rootEl) { self.rootEl.querySelectorAll('.ftabs').forEach((b) => b.classList.remove('has-pill')); motionSync(self); } };
+  self.onResize = again; window.addEventListener('resize', again);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+}
+// ---------- Setup: the six-step checklist a new install opens on. Only Meet your Main Agent has to be done. Everything here is made up. ----------
+const STEPS = [
+  ['restore', 'Restore a backup', 'Bring back workspaces, memory and your main agent from another machine.', 'Choose a backup file'],
+  ['meet', 'Meet your Main Agent', '', ''],
+  ['github', 'Sign in to GitHub', 'So sessions can open pull requests and read your repos.', 'Sign in to GitHub'],
+  ['kb', 'Clone your KB', 'Notes are markdown in a git repo, pulled before every session.', 'Pick a repo or a folder'],
+  ['ona', 'Sign in to Ona', 'Run sessions in cloud environments as well as on this Mac.', 'Sign in to Ona'],
+  ['mcps', 'Set up MCPs', 'Give agents the tools they need: GitHub, Jira, Slack and your own servers.', 'Add a server'] ];
+// each character is a small constellation: points [x, y, r] and the path that joins them
+const FACES = [
+  ['The dog', [[7, 13, 2], [12.5, 7, 2], [19.5, 7, 2], [25, 13, 2], [16, 21, 3.6]], 'M7 13L12.5 7L19.5 7L25 13M7 13L16 21L25 13M12.5 7L16 21L19.5 7'],
+  ['The puppy', [[9, 10, 2], [23, 10, 2], [16, 17, 3], [11, 25, 1.8], [21, 25, 1.8]], 'M9 10L16 17L23 10M16 17L11 25M16 17L21 25'],
+  ['The cat', [[7, 6, 2], [25, 6, 2], [16, 14, 2.6], [8, 20, 1.8], [24, 20, 1.8], [16, 27, 2]], 'M7 6L16 14L25 6M16 14L8 20L16 27L24 20L16 14'],
+  ['The pug', [[8, 12, 2.4], [24, 12, 2.4], [16, 9, 1.8], [16, 20, 3], [10, 26, 1.6], [22, 26, 1.6]], 'M8 12L16 9L24 12L16 20L8 12M10 26L16 20L22 26'],
+  ['The kitten', [[10, 7, 1.8], [22, 7, 1.8], [16, 13, 2.4], [16, 22, 2], [24, 26, 1.6]], 'M10 7L16 13L22 7M16 13L16 22L24 26'] ];
+const MODELS = ['Fable 5.1', 'Opus 5.5', 'Sonnet 5.5', 'Haiku 5.5'];
+
+class Component extends DCLogic {
+  state = { open: 'meet', done: {}, name: '', bad: false, face: 0, useDefault: true, model: 'Sonnet 5.5' };
+  renderVals() {
+    const st = this.state, made = !!st.done.meet, n = STEPS.filter((s) => st.done[s[0]]).length, who = st.name.trim() || 'your main agent';
+    return {
+      ...skyVals(this),
+      headline: made ? 'Welcome. ' + st.name.trim() + ' is ready.' : 'Six steps, one that matters.', lede: made ? 'The rest of the list waits in Settings. You can open Primepaw now.' : 'Meet your Main Agent is the only step Primepaw needs before it opens. Everything else can wait.',
+      dots: STEPS.map((s, i) => ({ link: i > 0, linkCls: st.done[s[0]] ? 'is-past' : '', cls: st.done[s[0]] ? 'is-now is-done' : s[0] === 'meet' ? 'is-now' : '' })), progress: n + ' of 6 done',
+      steps: STEPS.map(([id, title, body, btn]) => { const done = !!st.done[id], open = st.open === id;
+        return { title, open, star: done ? 'is-done' : id === 'meet' ? 'is-wait' : 'is-idle', note: done ? (id === 'meet' ? 'Welcome, ' + who : 'Done') : id === 'meet' ? 'Needed before Primepaw opens' : 'Can wait',
+          toggle: () => this.setState({ open: open ? null : id }), showMeet: open && id === 'meet' && !done, showBody: open && (id !== 'meet' || done), body: id === 'meet' ? who + ' is your main agent. It starts work for you and reports back on Home.' : body, btn: id === 'meet' ? 'Rename' : done ? 'Done' : btn, act: id === 'meet' ? () => this.setState({ done: { ...st.done, meet: false } }) : () => this.setState({ done: { ...st.done, [id]: true } }) }; }),
+      name: st.name, onName: (e) => this.setState({ name: e.target.value, bad: false }), nameBad: st.bad,
+      faces: FACES.map(([name, pts, d], i) => ({ name, d, stars: pts.map(([x, y, r]) => ({ x, y, r })), on: st.face === i, cls: st.face === i ? 'on' : '', pick: () => this.setState({ face: i }) })),
+      useDefault: st.useDefault, toggleDefault: () => this.setState({ useDefault: !st.useDefault }), pickModel: !st.useDefault,
+      models: MODELS.map((name) => ({ name, on: st.model === name, cls: st.model === name ? 'is-on' : '', pick: () => this.setState({ model: name }) })),
+      create: () => { if (!st.name.trim()) return this.setState({ bad: true }); this.setState({ done: { ...st.done, meet: true }, open: null }); },
+      openCls: made ? 'is-light' : '', notReady: !made, openNote: made ? '' : 'Meet your Main Agent first.'
+    };
+  }
+}
+// motion hooks: run after the screen's own lifecycle
+(function () { const P = Component.prototype, m = P.componentDidMount, u = P.componentDidUpdate, w = P.componentWillUnmount; P.componentDidMount = function () { if (m) m.apply(this, arguments); motionMount(this); }; P.componentDidUpdate = function () { if (u) u.apply(this, arguments); motionSync(this); }; P.componentWillUnmount = function () { if (w) w.apply(this, arguments); window.removeEventListener('resize', this.onResize); }; })();
+</script>
+</body>
+</html>

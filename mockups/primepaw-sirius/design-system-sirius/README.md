@@ -44,9 +44,17 @@ Line icons, 24px grid, 1.9px stroke, round caps and joins, drawn in `currentColo
 
 ## Motion
 
-- The sky eases toward the pointer over 0.7s. Stars twinkle on a 4.8s cycle, about one in seven, out of phase.
-- A working star pulses on a 1.8s cycle. Nothing else loops.
-- Under Reduce Motion the sky is still, nothing twinkles or pulses, and every state is still told by colour, shape and words.
+Motion says what just changed, and stops. Every value is a `pace` token: `dur-quick` 150ms, `dur-base` 250ms, `dur-panel` 400ms, the `ease-out` curve for anything that enters or slides, `ease-swap` for text changing in place, `ease-spring` for the one overshoot, `move-sm` and `move-md` for travel, `blur-soft` for the blur things arrive out of.
+
+- **Arriving.** A pane or side panel rises `move-md` out of `blur-soft` over `dur-panel`. A dialog scales up from 96% over `dur-base`. A new turn in a thread, an opened activity row or an unfolded step rises over `dur-base`. Things leave at once: nothing lingers on its way out.
+- **Sliding.** The selected tab is marked by one pill that slides to the tab you pick over `dur-base`.
+- **Swapping.** When a state or a count changes where it stands (Waiting on you becomes Working, 3 things become 2), the new text rises `move-sm` out of `blur-soft` over `dur-quick`.
+- **Pressing.** Hover fades in over `dur-quick` and out over `dur-base`. A button dips to 97% while held. A switch knob lands with `ease-spring`; so does a badge popping in.
+- **Working.** While an agent thinks, its status line carries a light sweeping across the words every 2s, and a working star pulses on 1.8s.
+- **Refusing.** A field that will not accept its value shakes once, 320ms, and turns `antares`.
+- **The sky.** It eases toward the pointer over 0.7s; about one star in seven twinkles on a 4.8s cycle, out of phase.
+
+Only three things loop: twinkling stars, a working star, and the thinking sweep. Animate `transform`, `opacity` and `filter`, name the properties in every transition, and never use `transition: all`. Under Reduce Motion nothing arrives, slides, swaps, sweeps, twinkles or pulses: everything is simply where it ends up, and every state is still told by colour, shape and words.
 
 ## Building a screen
 
