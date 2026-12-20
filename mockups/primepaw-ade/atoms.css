@@ -1,0 +1,100 @@
+/* Primepaw ADE mockup: the look of the @primepaw/ui parts, written on the system's tokens (ds/primepaw/tokens.css).
+   Text styles come from tokens.css (.body-medium, .caption, .section-title, .title, .micro, .code-sm …). */
+.pp, .pp * { box-sizing: border-box; }
+.pp { font: 400 14px/20px var(--font-sans); color: var(--foreground); background: var(--background); -webkit-font-smoothing: antialiased; }
+.pp button { font-family: inherit; margin: 0; cursor: pointer; }
+.pp a { color: var(--link); text-decoration: none; }
+.pp a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pp h1, .pp h2, .pp h3, .pp p { margin: 0; }
+.pp svg.i { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pp .num { font-variant-numeric: tabular-nums; }
+.pp .mut { color: var(--muted-foreground); }
+.pp .trunc { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp .grow { flex: 1 1 0; min-width: 0; }
+.pp :focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
+
+/* Button: default, outline, secondary, ghost, destructive, link; sizes md 32, sm 28, xs 24; icon and round */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: var(--control-md); padding: 0 10px; border: 1px solid transparent; border-radius: var(--radius-lg); background: var(--primary); color: var(--primary-foreground); font: 500 14px/20px var(--font-sans); white-space: nowrap; flex-shrink: 0; transition: background-color .15s, color .15s, transform .15s; }
+.btn:hover { background: color-mix(in oklab, var(--primary) 80%, transparent); }
+.btn:active { transform: translateY(1px); }
+.btn.outline { border-color: var(--input); background: color-mix(in oklab, var(--input-fill) 30%, transparent); color: var(--foreground); }
+.btn.outline:hover { background: color-mix(in oklab, var(--input-fill) 50%, transparent); }
+.btn.secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.btn.secondary:hover { background: color-mix(in oklch, var(--secondary), var(--foreground) 5%); }
+.btn.ghost { background: transparent; color: var(--foreground); }
+.btn.ghost:hover { background: color-mix(in oklab, var(--muted) 50%, transparent); }
+.btn.destructive { background: color-mix(in oklab, var(--destructive) 20%, transparent); color: var(--destructive-foreground); }
+.btn.destructive:hover { background: color-mix(in oklab, var(--destructive) 30%, transparent); }
+.btn.sm { height: var(--control-sm); gap: 4px; border-radius: var(--radius-md); font-size: 12.8px; line-height: 16px; }
+.btn.sm svg.i { width: 14px; height: 14px; }
+.btn.xs { height: var(--control-xs); gap: 4px; padding: 0 8px; border-radius: var(--radius-md); font-size: 12px; line-height: 16px; }
+.btn.xs svg.i { width: 12px; height: 12px; }
+.btn.icon { width: var(--control-md); padding: 0; }
+.btn.icon.sm { width: var(--control-sm); }
+.btn.icon.xs { width: var(--control-xs); }
+.btn.round { border-radius: var(--radius-full); }
+.btn.mutfg { color: var(--muted-foreground); }
+.btn.on { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); }
+
+/* Badge */
+.badge { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 20px; padding: 2px 8px; border: 1px solid transparent; border-radius: var(--radius-4xl); background: var(--primary); color: var(--primary-foreground); font: 500 12px/16px var(--font-sans); white-space: nowrap; flex-shrink: 0; }
+.badge svg.i { width: 12px; height: 12px; }
+.badge.secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.badge.outline { background: transparent; border-color: var(--border); color: var(--foreground); }
+.badge.dashed { background: transparent; border: 1px dashed var(--input); color: var(--muted-foreground); }
+.badge.destructive { background: color-mix(in oklab, var(--destructive) 20%, transparent); color: var(--destructive-foreground); }
+.badge.warning { background: color-mix(in oklab, var(--warning) 16%, transparent); color: var(--warning-foreground); }
+.badge.success { background: color-mix(in oklab, var(--success) 18%, transparent); color: var(--success-foreground); }
+.badge.info { background: color-mix(in oklab, var(--info) 16%, transparent); color: var(--info); }
+.badge.count { padding: 0 6px; font-weight: 400; font-variant-numeric: tabular-nums; }
+
+/* StatusDot, Spinner, Shimmer */
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: var(--radius-full); flex-shrink: 0; background: color-mix(in oklab, var(--muted-foreground) 40%, transparent); }
+.dot.running { background: var(--info); animation: pp-pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; }
+.dot.needs { background: var(--warning); }
+.dot.done { background: var(--success); }
+.dot.error { background: var(--destructive); }
+.spin { animation: pp-spin 1s linear infinite; }
+.shimmer { background: linear-gradient(90deg, var(--muted-foreground) 35%, var(--foreground) 50%, var(--muted-foreground) 65%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: pp-shimmer 2s linear infinite; }
+@keyframes pp-pulse { 50% { opacity: .5; } }
+@keyframes pp-spin { to { transform: rotate(360deg); } }
+@keyframes pp-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .dot.running, .spin, .shimmer { animation: none; } .btn { transition: none; } }
+
+/* AgentAvatar (initials on the agent's accent) and EntityIcon (glyph on a 20% tint); set --c */
+.av { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: var(--radius-full); color: #fff; font: 600 9px/1 var(--font-sans); flex-shrink: 0; user-select: none; background: linear-gradient(135deg, var(--c), color-mix(in oklab, var(--c) 55%, black)); }
+.av.md { width: 28px; height: 28px; font-size: 11px; }
+.av .dot { position: absolute; right: -2px; bottom: -2px; box-shadow: 0 0 0 2px var(--background); }
+.ent { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 4px; background: color-mix(in oklab, var(--c) 20%, transparent); color: var(--c); flex-shrink: 0; }
+.ent svg.i { width: 12px; height: 12px; }
+.ent.md { width: 28px; height: 28px; border-radius: var(--radius-md); }
+.ent.md svg.i { width: 16px; height: 16px; }
+
+/* Input, Switch, Tabs */
+.input { display: flex; align-items: center; gap: 8px; height: var(--control-md); width: 100%; padding: 4px 10px; border: 1px solid var(--input); border-radius: var(--radius-lg); background: color-mix(in oklab, var(--input-fill) 30%, transparent); color: var(--muted-foreground); }
+.input input { flex: 1 1 0; min-width: 0; border: 0; outline: 0; background: none; padding: 0; font: 400 14px/20px var(--font-sans); color: var(--foreground); }
+.input input::placeholder { color: var(--muted-foreground); }
+.input:focus-within { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
+.switch { position: relative; display: inline-flex; align-items: center; width: 32px; height: 18.4px; padding: 0; border: 1px solid transparent; border-radius: var(--radius-full); background: var(--input); flex-shrink: 0; transition: background-color .15s; }
+.switch span { display: block; width: 16px; height: 16px; border-radius: var(--radius-full); background: var(--foreground); transition: transform .15s; }
+.switch[aria-checked="true"] { background: var(--primary); }
+.switch[aria-checked="true"] span { background: var(--primary-foreground); transform: translateX(14px); }
+.tabs { display: inline-flex; align-items: center; height: var(--control-md); padding: 3px; border-radius: var(--radius-lg); background: var(--muted); color: var(--muted-foreground); flex-shrink: 0; }
+.tab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 100%; padding: 2px 8px; border: 1px solid transparent; border-radius: var(--radius-md); background: none; color: inherit; font: 500 14px/20px var(--font-sans); white-space: nowrap; }
+.tab:hover { color: var(--foreground); }
+.tab[aria-selected="true"] { border-color: var(--input); background: color-mix(in oklab, var(--input-fill) 30%, transparent); color: var(--foreground); }
+.tabs.sm { height: var(--control-sm); }
+.tabs.sm .tab { font-size: 12px; line-height: 16px; padding: 2px 8px; }
+
+/* Surfaces: Section (bordered card), list rows, the icon rail */
+.section { border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--card); color: var(--card-foreground); }
+.row { display: flex; align-items: center; gap: 8px; width: 100%; min-height: var(--control-sm); padding: 4px 8px; border: 1px solid transparent; border-radius: var(--radius-md); background: none; color: var(--sidebar-foreground); font: 400 13px/18px var(--font-sans); text-align: left; }
+.row:hover { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); }
+.row[aria-current="true"] { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); font-weight: 500; }
+.rail { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 48px; flex-shrink: 0; padding: 10px 0; background: var(--sidebar); border-right: 1px solid var(--sidebar-border); }
+.rail .btn { position: relative; color: var(--muted-foreground); }
+.rail .btn:hover, .rail .btn.on { color: var(--sidebar-accent-foreground); background: var(--sidebar-accent); }
+.rail .n { position: absolute; top: -3px; right: -3px; min-width: 14px; height: 14px; padding: 0 3px; border-radius: var(--radius-full); background: var(--primary); color: var(--primary-foreground); font: 500 10px/14px var(--font-sans); text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--sidebar); }
+.rail .n.warn { background: var(--warning); color: #1f1f1f; }
+.codebox { border-radius: var(--radius-md); background: color-mix(in oklab, var(--muted) 50%, transparent); padding: 8px 10px; font: 400 12px/16px var(--font-mono); color: var(--syntax-foreground); overflow-x: auto; white-space: pre; }
+.scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--secondary) transparent; }
